@@ -3,8 +3,8 @@
   "short_title": "ProxyEditor",
   "author": "Yuanhong Zheng",
   "affiliation": "北京大学",
-  "canonical": "https://yuanhong-zheng.github.io/code-guided-video-editing/",
-  "repository": "https://github.com/Yuanhong-Zheng/code-guided-video-editing",
+  "canonical": "https://yuanhong-zheng.github.io/proxyeditor/",
+  "repository": "https://github.com/Yuanhong-Zheng/proxyeditor",
   "categories": [
     {
       "id": "temporal",

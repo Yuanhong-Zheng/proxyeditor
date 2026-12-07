@@ -3,33 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f8f8f3">
+  <meta name="theme-color" content="#0c1513">
   <title>ProxyEditor · 基于编辑局部可执行三维代理的任务无关视频编辑</title>
   <meta name="description" content="ProxyEditor 通过编辑局部可执行三维代理将开放世界时空规划与像素渲染解耦。在 OmniEdit-Bench 上浏览 12 组五路同步视频对比（含 H3-Open 量化版与 Wan 3.0）。">
-  <link rel="canonical" href="https://yuanhong-zheng.github.io/code-guided-video-editing/zh.html">
-  <link rel="alternate" hreflang="en" href="https://yuanhong-zheng.github.io/code-guided-video-editing/">
-  <link rel="alternate" hreflang="zh-CN" href="https://yuanhong-zheng.github.io/code-guided-video-editing/zh.html">
+  <link rel="canonical" href="https://yuanhong-zheng.github.io/proxyeditor/zh.html">
+  <link rel="alternate" hreflang="en" href="https://yuanhong-zheng.github.io/proxyeditor/">
+  <link rel="alternate" hreflang="zh-CN" href="https://yuanhong-zheng.github.io/proxyeditor/zh.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ProxyEditor：基于编辑局部可执行三维代理的任务无关视频编辑">
   <meta property="og:description" content="编辑局部三维代理编译器（$0.28/条，降本 20.2 倍）+ 单轨训练结构流渲染器，零样本泛化并超越闭源商业视频编辑模型。">
-  <meta property="og:image" content="https://yuanhong-zheng.github.io/code-guided-video-editing/assets/social.jpg">
-  <meta property="og:url" content="https://yuanhong-zheng.github.io/code-guided-video-editing/zh.html">
+  <meta property="og:image" content="https://yuanhong-zheng.github.io/proxyeditor/assets/social.jpg">
+  <meta property="og:url" content="https://yuanhong-zheng.github.io/proxyeditor/zh.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=84d0009c10c6">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2250f2f704c3">
+  <link rel="stylesheet" href="styles.css?v=0ab6249aa838">
   <script type="application/json" id="ui-copy">{"play": "播放", "pause": "暂停", "playAll": "播放全部五路视频", "pauseAll": "暂停全部五路视频", "timeUnit": "秒", "clipboardSuccess": "BibTeX 已复制到剪贴板", "clipboardError": "当前浏览器无法访问剪贴板"}</script>
-  <script src="app.js?v=5ee22f01ae34" defer></script>
+  <script src="app.js?v=b90c2b63c815" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#results">跳至视频对比</a>
   <header class="site-header">
     <nav class="nav-shell" aria-label="主导航">
-      <a class="wordmark" href="#top" aria-label="ProxyEditor 首页">
-        <img src="assets/project-logo.svg?v=84d0009c10c6" width="36" height="36" alt="" aria-hidden="true">
-        <span>PROXYEDITOR <b>编辑局部三维代理</b></span>
-      </a>
+      <a class="brand logo-lockup header-mark" href="#top" aria-label="ProxyEditor 首页"><span class="logo-proxy" aria-hidden="true">Pr<span class="glyph-o" aria-hidden="true"><svg class="proxy-cube-svg" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><polygon class="cube-face-top" points="32,8 56,22 32,36 8,22"/><polygon class="cube-face-left" points="8,22 32,36 32,64 8,50"/><polygon class="cube-face-right" points="56,22 56,50 32,64 32,36"/><polygon class="cube-outline" points="32,8 56,22 56,50 32,64 8,50 8,22"/><path class="cube-inner" d="M8,22 L32,36 L56,22 M32,36 L32,64"/><circle class="cube-vertex" cx="32" cy="36" r="5"/></svg></span>xy</span><span class="logo-editor" aria-hidden="true">Editor</span></a>
       <div class="nav-links">
         <a href="#method">方法原理</a>
         <a href="#results">对比展示</a>
@@ -40,16 +37,23 @@
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-kicker"><span></span> 开源权重视频编辑 · 单轨训练，零样本跨域泛化</div>
-      <h1>ProxyEditor：基于<em>编辑局部三维代理</em>的<br>任务无关视频编辑</h1>
-      <div class="author-line"><a href="https://github.com/Yuanhong-Zheng">Yuanhong Zheng</a><span>北京大学</span></div>
-      <p class="hero-description">将开放世界时空规划与像素合成解耦。<br class="desktop-break"> 编辑局部代理编译器以 $0.28/条（降本 20.2 倍）生成极简三维代理；仅在时序数据集 ProxyTemp-5K 上微调的量化版开源 MiniMax-H3 即可零样本泛化至推理、参考图与空间任务，并超越闭源商业编辑模型。</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#results">查看对比案例 <span aria-hidden="true">↓</span></a>
-        <a class="button button-paper" href="assets/paper.pdf?v=765b9578d9c6" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z"/><path d="M12 2v5h4M8 10h5M8 13h5"/></svg> Paper <span aria-hidden="true">↗</span></a>
-        <a class="button button-github" href="https://github.com/Yuanhong-Zheng/code-guided-video-editing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub <span class="button-status">Coming soon</span><span aria-hidden="true">↗</span></a>
+  <main>
+    <section class="hero" id="top" aria-labelledby="paper-title">
+      <div class="proxy-wall" aria-hidden="true"><div class="proxy-tile" data-kind="render"><img src="assets/cases/ref-cube/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/ref-starry/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/sp-petal/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/re-knots/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/sp-sketch/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/te-delay/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/ref-cube/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/ref-starry/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/re-knots/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/re-hourglass/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/te-trajectory/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/ref-turtle/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/te-growth/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/sp-sketch/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/re-bowling/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/sp-boat/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow"><span aria-hidden="true"></span>编辑局部可执行三维代理<span aria-hidden="true"></span></p>
+        <h1 id="paper-title">
+          <span class="logo-lockup hero-mark" role="img" aria-label="ProxyEditor"><span class="logo-proxy" aria-hidden="true">Pr<span class="glyph-o" aria-hidden="true"><svg class="proxy-cube-svg" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><polygon class="cube-face-top" points="32,8 56,22 32,36 8,22"/><polygon class="cube-face-left" points="8,22 32,36 32,64 8,50"/><polygon class="cube-face-right" points="56,22 56,50 32,64 32,36"/><polygon class="cube-outline" points="32,8 56,22 56,50 32,64 8,50 8,22"/><path class="cube-inner" d="M8,22 L32,36 L56,22 M32,36 L32,64"/><circle class="cube-vertex" cx="32" cy="36" r="5"/></svg></span>xy</span><span class="logo-editor" aria-hidden="true">Editor</span></span>
+          <span class="paper-title">基于编辑局部可执行三维代理的任务无关视频编辑</span>
+        </h1>
+        <div class="author-line"><a href="https://github.com/Yuanhong-Zheng" target="_blank" rel="noopener">Yuanhong Zheng</a><span class="author-sep" aria-hidden="true">·</span><span>北京大学</span></div>
+        <p class="hero-description">将开放世界时空规划与像素合成解耦。<br class="desktop-break"> 编辑局部代理编译器以 $0.28/条（降本 20.2 倍）生成极简三维代理；仅在时序数据集 ProxyTemp-5K 上微调的量化版开源 MiniMax-H3 即可零样本泛化至推理、参考图与空间任务，并超越闭源商业编辑模型。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#results">查看对比案例 <span aria-hidden="true">↓</span></a>
+          <a class="button button-paper" href="assets/paper.pdf?v=765b9578d9c6" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z"/><path d="M12 2v5h4M8 10h5M8 13h5"/></svg> Paper <span aria-hidden="true">↗</span></a>
+          <a class="button button-github" href="https://github.com/Yuanhong-Zheng/proxyeditor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
@@ -62,8 +66,8 @@
         </div>
       </div>
       <figure class="method-figure figure-card" id="method-figure">
-        <a class="method-figure-image" title="以高清矢量 PDF 查看 ProxyEditor 方法架构图" href="assets/method-overview.pdf?v=4786690e107c" target="_blank" rel="noopener" aria-label="以高清矢量 PDF 查看 ProxyEditor 方法架构图">
-          <img src="assets/method-overview.webp?v=65664a96b63d" width="2600" height="1030" loading="lazy" decoding="async" alt="ProxyEditor 两阶段方法架构图：第一阶段编辑局部代理编译器基于带坐标标尺的源视频帧完成规划、借助可复用三维模块库编译与范围审计、渲染局部三维代理，并通过成对帧视觉检验与精确差异补丁迭代修复（$5.65 降至 $0.28/条，降低 20.2 倍）；第二阶段在量化后的开源 MiniMax-H3 上通过 ProxyTemp-5K 单轨微调轻量级 LoRA，采用前 5 步代理引导与全程源视频条件，实现零样本跨域泛化。">
+        <a class="method-figure-image" title="以高清矢量 PDF 查看 ProxyEditor 方法架构图" href="assets/method-overview.pdf?v=f90f0d3b0ae3" target="_blank" rel="noopener" aria-label="以高清矢量 PDF 查看 ProxyEditor 方法架构图">
+          <img src="assets/method-overview.webp?v=f2d9bda6410e" width="2600" height="1050" loading="lazy" decoding="async" alt="ProxyEditor 两阶段方法架构图：第一阶段编辑局部代理编译器基于带坐标标尺的源视频帧完成规划、借助可复用三维模块库编译与范围审计、渲染局部三维代理，并通过成对帧视觉检验与精确差异补丁迭代修复（$5.65 降至 $0.28/条，降低 20.2 倍）；第二阶段在量化后的开源 MiniMax-H3 上通过 ProxyTemp-5K 单轨微调轻量级 LoRA，采用前 5 步代理引导与全程源视频条件，实现零样本跨域泛化。">
         </a>
       </figure>
     </section>
@@ -847,7 +851,7 @@
       </div>
 
       <aside class="release-note" aria-labelledby="release-title">
-        <div><p class="eyebrow">代码与权重发布</p><h3 id="release-title">ProxyEditor 开源发布</h3><p>编辑局部代理编译器、ProxyTemp-5K 元数据与训练好的 MiniMax-H3 结构渲染器权重将在 GitHub 开源。</p></div>
+        <div><p class="eyebrow">代码与权重发布</p><h3 id="release-title">ProxyEditor 开源发布</h3><p>编辑局部代理编译器与训练好的 MiniMax-H3 结构渲染器权重将在 GitHub 开源。</p></div>
         <span class="release-status"><i aria-hidden="true"></i>Coming soon</span>
       </aside>
     </section>

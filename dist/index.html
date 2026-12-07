@@ -3,33 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f8f8f3">
+  <meta name="theme-color" content="#0c1513">
   <title>ProxyEditor · Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies</title>
   <meta name="description" content="ProxyEditor decouples open-world spatio-temporal planning from pixel synthesis via edit-local executable 3D proxies. Explore 12 five-way OmniEdit-Bench comparisons alongside H3-Open (Quantized) and Wan 3.0.">
-  <link rel="canonical" href="https://yuanhong-zheng.github.io/code-guided-video-editing/">
-  <link rel="alternate" hreflang="en" href="https://yuanhong-zheng.github.io/code-guided-video-editing/">
-  <link rel="alternate" hreflang="zh-CN" href="https://yuanhong-zheng.github.io/code-guided-video-editing/zh.html">
+  <link rel="canonical" href="https://yuanhong-zheng.github.io/proxyeditor/">
+  <link rel="alternate" hreflang="en" href="https://yuanhong-zheng.github.io/proxyeditor/">
+  <link rel="alternate" hreflang="zh-CN" href="https://yuanhong-zheng.github.io/proxyeditor/zh.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies">
   <meta property="og:description" content="Edit-local 3D proxy compiler ($0.28/clip, 20.2x cheaper) + single-track structural flow renderer surpassing closed-source video editors zero-shot on OmniEdit-Bench.">
-  <meta property="og:image" content="https://yuanhong-zheng.github.io/code-guided-video-editing/assets/social.jpg">
-  <meta property="og:url" content="https://yuanhong-zheng.github.io/code-guided-video-editing/">
+  <meta property="og:image" content="https://yuanhong-zheng.github.io/proxyeditor/assets/social.jpg">
+  <meta property="og:url" content="https://yuanhong-zheng.github.io/proxyeditor/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=84d0009c10c6">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2250f2f704c3">
+  <link rel="stylesheet" href="styles.css?v=0ab6249aa838">
   <script type="application/json" id="ui-copy">{"play": "Play", "pause": "Pause", "playAll": "Play all five videos", "pauseAll": "Pause all five videos", "timeUnit": "s", "clipboardSuccess": "BibTeX copied to clipboard", "clipboardError": "Clipboard unavailable in this browser"}</script>
-  <script src="app.js?v=5ee22f01ae34" defer></script>
+  <script src="app.js?v=b90c2b63c815" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#results">Skip to video comparisons</a>
   <header class="site-header">
     <nav class="nav-shell" aria-label="Main navigation">
-      <a class="wordmark" href="#top" aria-label="ProxyEditor home">
-        <img src="assets/project-logo.svg?v=84d0009c10c6" width="36" height="36" alt="" aria-hidden="true">
-        <span>PROXYEDITOR <b>EDIT-LOCAL 3D PROXIES</b></span>
-      </a>
+      <a class="brand logo-lockup header-mark" href="#top" aria-label="ProxyEditor home"><span class="logo-proxy" aria-hidden="true">Pr<span class="glyph-o" aria-hidden="true"><svg class="proxy-cube-svg" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><polygon class="cube-face-top" points="32,8 56,22 32,36 8,22"/><polygon class="cube-face-left" points="8,22 32,36 32,64 8,50"/><polygon class="cube-face-right" points="56,22 56,50 32,64 32,36"/><polygon class="cube-outline" points="32,8 56,22 56,50 32,64 8,50 8,22"/><path class="cube-inner" d="M8,22 L32,36 L56,22 M32,36 L32,64"/><circle class="cube-vertex" cx="32" cy="36" r="5"/></svg></span>xy</span><span class="logo-editor" aria-hidden="true">Editor</span></a>
       <div class="nav-links">
         <a href="#method">Method</a>
         <a href="#results">Results</a>
@@ -40,16 +37,23 @@
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-kicker"><span></span> Open-Weight Video Editing · Single-Track Training, Zero-Shot Transfer</div>
-      <h1>ProxyEditor: Learning <em>Task-Agnostic</em><br>Video Editing <span class="title-connector">via</span> Edit-Local<br>Executable 3D Proxies</h1>
-      <div class="author-line"><a href="https://github.com/Yuanhong-Zheng">Yuanhong Zheng</a><span>Peking University</span></div>
-      <p class="hero-description">Decouple open-world spatio-temporal planning from pixel synthesis.<br class="desktop-break"> An Edit-Local Proxy Compiler turns instructions into minimal 3D proxies at $0.28/clip, while a quantized MiniMax-H3 renderer trained solely on temporal clips transfers zero-shot across unseen tracks—surpassing closed-source editors.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#results">Explore the results <span aria-hidden="true">↓</span></a>
-        <a class="button button-paper" href="assets/paper.pdf?v=765b9578d9c6" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z"/><path d="M12 2v5h4M8 10h5M8 13h5"/></svg> Paper <span aria-hidden="true">↗</span></a>
-        <a class="button button-github" href="https://github.com/Yuanhong-Zheng/code-guided-video-editing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub <span class="button-status">Coming soon</span><span aria-hidden="true">↗</span></a>
+  <main>
+    <section class="hero" id="top" aria-labelledby="paper-title">
+      <div class="proxy-wall" aria-hidden="true"><div class="proxy-tile" data-kind="render"><img src="assets/cases/ref-cube/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/ref-starry/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/sp-petal/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/re-knots/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/sp-sketch/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/te-delay/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/ref-cube/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/ref-starry/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/re-knots/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/re-hourglass/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/te-trajectory/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/ref-turtle/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/te-growth/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/sp-sketch/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="proxy"><img src="assets/cases/re-bowling/proxy.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div><div class="proxy-tile" data-kind="render"><img src="assets/cases/sp-boat/proxyeditor.jpg" width="960" height="544" alt="" loading="eager" decoding="async"></div></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow"><span aria-hidden="true"></span>EDIT-LOCAL EXECUTABLE 3D PROXIES<span aria-hidden="true"></span></p>
+        <h1 id="paper-title">
+          <span class="logo-lockup hero-mark" role="img" aria-label="ProxyEditor"><span class="logo-proxy" aria-hidden="true">Pr<span class="glyph-o" aria-hidden="true"><svg class="proxy-cube-svg" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><polygon class="cube-face-top" points="32,8 56,22 32,36 8,22"/><polygon class="cube-face-left" points="8,22 32,36 32,64 8,50"/><polygon class="cube-face-right" points="56,22 56,50 32,64 32,36"/><polygon class="cube-outline" points="32,8 56,22 56,50 32,64 8,50 8,22"/><path class="cube-inner" d="M8,22 L32,36 L56,22 M32,36 L32,64"/><circle class="cube-vertex" cx="32" cy="36" r="5"/></svg></span>xy</span><span class="logo-editor" aria-hidden="true">Editor</span></span>
+          <span class="paper-title">Learning Task-Agnostic Video Editing<br class="desktop-break"> via Edit-Local Executable 3D Proxies</span>
+        </h1>
+        <div class="author-line"><a href="https://github.com/Yuanhong-Zheng" target="_blank" rel="noopener">Yuanhong Zheng</a><span class="author-sep" aria-hidden="true">·</span><span>Peking University</span></div>
+        <p class="hero-description">Decouple open-world spatio-temporal planning from pixel synthesis.<br class="desktop-break"> An Edit-Local Proxy Compiler turns instructions into minimal 3D proxies at $0.28/clip, while a quantized MiniMax-H3 renderer trained solely on temporal clips transfers zero-shot across unseen tracks—surpassing closed-source editors.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#results">Explore the results <span aria-hidden="true">↓</span></a>
+          <a class="button button-paper" href="assets/paper.pdf?v=765b9578d9c6" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z"/><path d="M12 2v5h4M8 10h5M8 13h5"/></svg> Paper <span aria-hidden="true">↗</span></a>
+          <a class="button button-github" href="https://github.com/Yuanhong-Zheng/proxyeditor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
 
@@ -62,8 +66,8 @@
         </div>
       </div>
       <figure class="method-figure figure-card" id="method-figure">
-        <a class="method-figure-image" title="Open the ProxyEditor architecture diagram as a vector PDF" href="assets/method-overview.pdf?v=4786690e107c" target="_blank" rel="noopener" aria-label="Open the ProxyEditor architecture diagram as a vector PDF">
-          <img src="assets/method-overview.webp?v=65664a96b63d" width="2600" height="1030" loading="lazy" decoding="async" alt="Two-stage ProxyEditor architecture diagram: Stage 1 Edit-Local Proxy Compiler plans from coordinate-annotated source frames, compiles with reusable 3D runtime modules and scope auditing, renders an edit-local 3D proxy, and refines errors via paired-frame verification and exact diff-patches ($5.65 to $0.28 per clip, 20.2x reduction). Stage 2 Structural Flow Renderer adapts quantized MiniMax-H3 with LoRA on ProxyTemp-5K using early-step proxy conditioning (steps 1-5) and continuous source conditioning (steps 1-20), generalizing zero-shot to Reasoning, Reference, and Spatial tracks.">
+        <a class="method-figure-image" title="Open the ProxyEditor architecture diagram as a vector PDF" href="assets/method-overview.pdf?v=f90f0d3b0ae3" target="_blank" rel="noopener" aria-label="Open the ProxyEditor architecture diagram as a vector PDF">
+          <img src="assets/method-overview.webp?v=f2d9bda6410e" width="2600" height="1050" loading="lazy" decoding="async" alt="Two-stage ProxyEditor architecture diagram: Stage 1 Edit-Local Proxy Compiler plans from coordinate-annotated source frames, compiles with reusable 3D runtime modules and scope auditing, renders an edit-local 3D proxy, and refines errors via paired-frame verification and exact diff-patches ($5.65 to $0.28 per clip, 20.2x reduction). Stage 2 Structural Flow Renderer adapts quantized MiniMax-H3 with LoRA on ProxyTemp-5K using early-step proxy conditioning (steps 1-5) and continuous source conditioning (steps 1-20), generalizing zero-shot to Reasoning, Reference, and Spatial tracks.">
         </a>
       </figure>
     </section>
@@ -847,7 +851,7 @@
       </div>
 
       <aside class="release-note" aria-labelledby="release-title">
-        <div><p class="eyebrow">CODE &amp; CHECKPOINTS</p><h3 id="release-title">ProxyEditor Open Release</h3><p>Edit-Local Proxy Compiler, ProxyTemp-5K metadata, and trained MiniMax-H3 structural renderer weights will be released on GitHub.</p></div>
+        <div><p class="eyebrow">CODE &amp; CHECKPOINTS</p><h3 id="release-title">ProxyEditor Open Release</h3><p>Edit-Local Proxy Compiler and trained MiniMax-H3 structural renderer weights will be released on GitHub.</p></div>
         <span class="release-status"><i aria-hidden="true"></i>Coming soon</span>
       </aside>
     </section>

@@ -110,11 +110,14 @@ def main():
         require("ProxyEditor" in document and "Wan 3.0" in document and "H3-Open" in document, "Core ProxyEditor entities missing")
         require("INT8" not in document, "Raw INT8 label should be replaced with quantized wording")
         require("3.34" in document and "3.06" in document and "3.02" in document and "2.62" in document, "Core Table 1 numbers missing")
-        # Paper button must NOT say Coming soon; GitHub button MUST say Coming soon
+        # Hero Paper & GitHub buttons should both be clean (no Coming soon pill)
         paper_btn = re.search(r'<a class="button button-paper"[^>]*>(.*?)</a>', document, re.S)
         github_btn = re.search(r'<a class="button button-github"[^>]*>(.*?)</a>', document, re.S)
         require(paper_btn and "Coming soon" not in paper_btn.group(1), "Paper button must serve live PDF without Coming soon")
-        require(github_btn and "Coming soon" in github_btn.group(1), "GitHub button must retain Coming soon status")
+        require(github_btn and "Coming soon" not in github_btn.group(1), "GitHub hero button must not contain Coming soon pill")
+        require("https://github.com/Yuanhong-Zheng/proxyeditor" in document, "GitHub URL must point to proxyeditor repo")
+        require("https://yuanhong-zheng.github.io/proxyeditor/" in document, "Canonical URL must point to proxyeditor page")
+        require("code-guided-video-editing" not in document, "Old code-guided-video-editing URL still present")
 
     # Benchmark JSON sync
     require(benchmark == json.loads((DIST / "data/benchmark.json").read_text()), "Published benchmark differs from source")

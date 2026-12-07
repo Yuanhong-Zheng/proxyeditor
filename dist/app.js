@@ -10,6 +10,17 @@ function syncLanguageLinks() {
 syncLanguageLinks();
 addEventListener("hashchange", syncLanguageLinks);
 
+const siteHeader = document.querySelector(".site-header");
+const heroSection = document.querySelector(".hero");
+function updateHeaderScroll() {
+  if (!siteHeader) return;
+  const threshold = heroSection
+    ? Math.max(72, heroSection.offsetHeight - siteHeader.offsetHeight - 36)
+    : 72;
+  siteHeader.classList.toggle("scrolled", window.scrollY >= threshold);
+}
+updateHeaderScroll();
+
 const PLAY_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg>';
 const PAUSE_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v12H4zM10 2h3v12h-3z"/></svg>';
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -212,6 +223,7 @@ let viewportUpdate = 0;
 
 function updateViewport() {
   viewportUpdate = 0;
+  updateHeaderScroll();
   const headerBottom = document.querySelector(".site-header").getBoundingClientRect().bottom;
   const center = (innerHeight + headerBottom) / 2;
   const geometry = comparisons.map(comparison => {
@@ -263,7 +275,7 @@ const citation = `@misc{zheng2026proxyeditor,
   author = {Zheng, Yuanhong},
   year = {2026},
   note = {Preprint},
-  url = {https://yuanhong-zheng.github.io/code-guided-video-editing/}
+  url = {https://yuanhong-zheng.github.io/proxyeditor/}
 }`;
 let toastTimer;
 function showToast(message) {

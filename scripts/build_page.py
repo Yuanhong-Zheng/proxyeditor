@@ -21,6 +21,60 @@ ROLES = {
 PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg>'
 RESTART = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg>'
 
+# Self-contained isometric 3D proxy cube glyph for the "o" in ProxyEditor.
+# Easily swappable later with finalized vector artwork from the Brand Designer.
+PROXY_GLYPH_O_SVG = (
+    '<svg class="proxy-cube-svg" viewBox="0 0 64 72" aria-hidden="true" focusable="false">'
+    '<polygon class="cube-face-top" points="32,8 56,22 32,36 8,22"/>'
+    '<polygon class="cube-face-left" points="8,22 32,36 32,64 8,50"/>'
+    '<polygon class="cube-face-right" points="56,22 56,50 32,64 32,36"/>'
+    '<polygon class="cube-outline" points="32,8 56,22 56,50 32,64 8,50 8,22"/>'
+    '<path class="cube-inner" d="M8,22 L32,36 L56,22 M32,36 L32,64"/>'
+    '<circle class="cube-vertex" cx="32" cy="36" r="5"/>'
+    '</svg>'
+)
+
+# 4x4 checkerboard of existing local case posters alternating photorealistic renders and 3D proxies.
+HERO_WALL_TILES = [
+    ("ref-cube", "proxyeditor"),
+    ("ref-starry", "proxy"),
+    ("sp-petal", "proxyeditor"),
+    ("re-knots", "proxy"),
+    ("sp-sketch", "proxy"),
+    ("te-delay", "proxyeditor"),
+    ("ref-cube", "proxy"),
+    ("ref-starry", "proxyeditor"),
+    ("re-knots", "proxyeditor"),
+    ("re-hourglass", "proxy"),
+    ("te-trajectory", "proxyeditor"),
+    ("ref-turtle", "proxy"),
+    ("te-growth", "proxy"),
+    ("sp-sketch", "proxyeditor"),
+    ("re-bowling", "proxy"),
+    ("sp-boat", "proxyeditor"),
+]
+
+
+def logo_lockup_inner():
+    return (
+        f'<span class="logo-proxy" aria-hidden="true">'
+        f'Pr<span class="glyph-o" aria-hidden="true">{PROXY_GLYPH_O_SVG}</span>xy'
+        f'</span><span class="logo-editor" aria-hidden="true">Editor</span>'
+    )
+
+
+def hero_wall():
+    tiles = []
+    for slug, role in HERO_WALL_TILES:
+        kind = "proxy" if role == "proxy" else "render"
+        src = f"assets/cases/{slug}/{role}.jpg"
+        tiles.append(
+            f'<div class="proxy-tile" data-kind="{kind}">'
+            f'<img src="{src}" width="960" height="544" alt="" loading="eager" decoding="async">'
+            f'</div>'
+        )
+    return "".join(tiles)
+
 
 def text(ui, key, **values):
     return escape(ui[key].format(**values), quote=True)
@@ -208,6 +262,8 @@ def edition(content, media, benchmark, ui, lang, output):
         "CATEGORY_COUNT": str(len(content["categories"])),
         "CASE_COUNT": str(case_count),
         "SHOWCASES": "\n".join(sections),
+        "LOGO_LOCKUP_INNER": logo_lockup_inner(),
+        "HERO_WALL": hero_wall(),
         "LANGUAGE_SWITCH": language_switch(lang, ui),
         "BENCHMARK_HIGHLIGHTS": benchmark_highlights(benchmark, ui),
         "BENCHMARK_MAIN_TABLE": benchmark_main_table(benchmark, ui),
@@ -224,6 +280,8 @@ def edition(content, media, benchmark, ui, lang, output):
     })
     raw = {
         "SHOWCASES",
+        "LOGO_LOCKUP_INNER",
+        "HERO_WALL",
         "LANGUAGE_SWITCH",
         "RUNTIME_COPY",
         "BENCHMARK_HIGHLIGHTS",
