@@ -21,16 +21,15 @@ ROLES = {
 PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg>'
 RESTART = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg>'
 
-# Self-contained isometric 3D proxy cube glyph for the "o" in ProxyEditor.
-# Easily swappable later with finalized vector artwork from the Brand Designer.
+# Finalized pure-vector rounded-hexagonal isometric 3D proxy cube glyph for the "o" in ProxyEditor.
 PROXY_GLYPH_O_SVG = (
-    '<svg class="proxy-cube-svg" viewBox="0 0 64 72" aria-hidden="true" focusable="false">'
-    '<polygon class="cube-face-top" points="32,8 56,22 32,36 8,22"/>'
-    '<polygon class="cube-face-left" points="8,22 32,36 32,64 8,50"/>'
-    '<polygon class="cube-face-right" points="56,22 56,50 32,64 32,36"/>'
-    '<polygon class="cube-outline" points="32,8 56,22 56,50 32,64 8,50 8,22"/>'
-    '<path class="cube-inner" d="M8,22 L32,36 L56,22 M32,36 L32,64"/>'
-    '<circle class="cube-vertex" cx="32" cy="36" r="5"/>'
+    '<svg class="proxy-cube-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+    '<polygon points="32.00,7.55 54.02,19.77 32.00,32.00 9.98,19.77" fill="currentColor" fill-opacity="0.22"/>'
+    '<polygon points="9.98,19.77 32.00,32.00 32.00,56.45 9.98,44.23" fill="currentColor" fill-opacity="0.07"/>'
+    '<path d="M 9.98,19.77 L 32.00,32.00 L 54.02,19.77 M 32.00,32.00 L 32.00,56.45" fill="none" stroke="currentColor" stroke-width="2.70" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.76"/>'
+    '<path d="M 27.45,8.52 Q 32.00,6.00 36.55,8.52 L 50.87,16.48 Q 55.42,19.00 55.42,24.20 L 55.42,39.80 Q 55.42,45.00 50.87,47.52 L 36.55,55.48 Q 32.00,58.00 27.45,55.48 L 13.13,47.52 Q 8.58,45.00 8.58,39.80 L 8.58,24.20 Q 8.58,19.00 13.13,16.48 Z" fill="none" stroke="currentColor" stroke-width="6.40" stroke-linejoin="round"/>'
+    '<circle cx="32.00" cy="32.00" r="4.70" fill="var(--pe-o-node, #f0c475)"/>'
+    '<circle cx="30.95" cy="30.95" r="1.65" fill="#fff7de" fill-opacity="0.75"/>'
     '</svg>'
 )
 

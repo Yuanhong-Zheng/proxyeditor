@@ -35,25 +35,17 @@ button{cursor:pointer}
 /* ProxyEditor Artistic Wordmark Lockup */
 .logo-lockup{display:inline-flex;align-items:baseline;font-family:Inter,Arial,sans-serif;line-height:1;letter-spacing:-.042em;white-space:nowrap;user-select:none}
 .logo-lockup .logo-proxy{display:inline-flex;align-items:baseline;font-weight:750;letter-spacing:-.048em;color:#f7f9f5}
-.logo-lockup .logo-editor{font-weight:340;letter-spacing:-.035em;margin-left:.018em;color:#9be8cb}
-.logo-lockup .glyph-o{display:inline-flex;align-items:center;justify-content:center;width:.62em;height:.70em;margin:0 .028em -.082em .004em;vertical-align:baseline;position:relative;flex-shrink:0}
+.logo-lockup .logo-editor{font-weight:340;letter-spacing:-.035em;margin-left:.018em;color:#8de8c5}
+.logo-lockup .glyph-o{display:inline-flex;align-items:center;justify-content:center;width:.65em;height:.65em;margin:0 .024em -.06em .010em;color:#8de8c5;--pe-o-node:#f0c475;vertical-align:baseline;position:relative;flex-shrink:0}
 .logo-lockup .proxy-cube-svg{display:block;width:100%;height:100%;overflow:visible}
-.logo-lockup .cube-face-top{fill:rgba(155,232,203,.30)}
-.logo-lockup .cube-face-left{fill:rgba(72,196,156,.18)}
-.logo-lockup .cube-face-right{fill:rgba(155,232,203,.10)}
-.logo-lockup .cube-outline{fill:none;stroke:#9be8cb;stroke-width:4.8;stroke-linejoin:round;stroke-linecap:round}
-.logo-lockup .cube-inner{fill:none;stroke:#9be8cb;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;opacity:.86}
-.logo-lockup .cube-vertex{fill:#f3be6a;stroke:#0c1513;stroke-width:1.4}
 
-.header-mark{font-size:21px;transition:opacity .2s ease}
+.header-mark{font-size:21px;align-items:center;transition:opacity .2s ease}
+.header-mark .header-emblem{width:24px;height:24px;flex:0 0 24px;margin-right:9px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.28))}
 .header-mark:hover{color:inherit;opacity:.88}
+.site-header.scrolled .header-mark .header-emblem{filter:none}
 .site-header.scrolled .header-mark .logo-proxy{color:var(--ink)}
 .site-header.scrolled .header-mark .logo-editor{color:var(--green)}
-.site-header.scrolled .header-mark .cube-face-top{fill:rgba(23,108,92,.24)}
-.site-header.scrolled .header-mark .cube-face-left{fill:rgba(23,108,92,.14)}
-.site-header.scrolled .header-mark .cube-face-right{fill:rgba(23,108,92,.07)}
-.site-header.scrolled .header-mark .cube-outline,.site-header.scrolled .header-mark .cube-inner{stroke:var(--green)}
-.site-header.scrolled .header-mark .cube-vertex{fill:#c7862c;stroke:#f8f8f3}
+.site-header.scrolled .header-mark .glyph-o{color:var(--green);--pe-o-node:#b78238}
 
 .nav-links{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:500}
 .nav-links>a{color:rgba(241,247,244,.86);transition:color .18s,background .18s,border-color .18s}

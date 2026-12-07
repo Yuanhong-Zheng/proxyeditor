@@ -1,75 +1,59 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
-  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="72pt" height="72pt" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <title>Code-Guided Video Editing project logo</title>
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:title>Code-Guided Video Editing project logo</dc:title>
-    <dc:description>Code brackets and a play symbol within a video frame.</dc:description>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Code-Guided Video Editing</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 72
-L 72 72
-L 72 0
-L 0 0
-L 0 72
-z
-" style="fill: none; opacity: 0"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 15.1875 11.25
-L 56.8125 11.25
-Q 66.9375 11.25 66.9375 21.375
-L 66.9375 50.625
-Q 66.9375 60.75 56.8125 60.75
-L 15.1875 60.75
-Q 5.0625 60.75 5.0625 50.625
-L 5.0625 21.375
-Q 5.0625 11.25 15.1875 11.25
-L 15.1875 11.25
-z
-" clip-path="url(#p427d5736da)" style="fill: none; stroke: #182d42; stroke-width: 2.8125; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_3">
-    <path d="M 32.0625 27.5625
-L 44.4375 36
-L 32.0625 44.4375
-z
-" clip-path="url(#p427d5736da)" style="fill: #d27850"/>
-   </g>
-   <g id="line2d_1">
-    <path d="M 24.75 24.75
-L 15.75 36
-L 24.75 47.25
-" clip-path="url(#p427d5736da)" style="fill: none; stroke: #167b80; stroke-width: 3.9375; stroke-linecap: round"/>
-   </g>
-   <g id="line2d_2">
-    <path d="M 47.25 24.75
-L 56.25 36
-L 47.25 47.25
-" clip-path="url(#p427d5736da)" style="fill: none; stroke: #167b80; stroke-width: 3.9375; stroke-linecap: round"/>
-   </g>
-  </g>
- </g>
- <defs>
-  <clipPath id="p427d5736da">
-   <rect x="0" y="0" width="72" height="72"/>
-  </clipPath>
- </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="pef_tile" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17352e"/>
+      <stop offset="55%" stop-color="#102420"/>
+      <stop offset="100%" stop-color="#0a1815"/>
+    </linearGradient>
+    <linearGradient id="pef_tilerim" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8de8c5" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#38b896" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="pef_bg" x1="32.00" y1="7.60" x2="32.00" y2="56.40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2ea888"/>
+      <stop offset="100%" stop-color="#113931"/>
+    </linearGradient>
+    <linearGradient id="pef_rim" x1="32.00" y1="7.60" x2="32.00" y2="56.40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b4f8e0" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#38b896" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#2ea888" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="pef_top" x1="16.14" y1="11.26" x2="47.86" y2="33.22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#aaf6dc"/>
+      <stop offset="54%" stop-color="#5cdab3"/>
+      <stop offset="100%" stop-color="#31b490"/>
+    </linearGradient>
+    <linearGradient id="pef_left" x1="12.48" y1="23.46" x2="32.00" y2="56.40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#249882"/>
+      <stop offset="100%" stop-color="#145e50"/>
+    </linearGradient>
+    <linearGradient id="pef_right" x1="32.00" y1="23.46" x2="52.74" y2="52.74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1f6356"/>
+      <stop offset="100%" stop-color="#154339"/>
+    </linearGradient>
+    <linearGradient id="pef_play" x1="35.42" y1="25.66" x2="49.57" y2="43.22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde7ad"/>
+      <stop offset="46%" stop-color="#ebb455"/>
+      <stop offset="100%" stop-color="#cf8d30"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="url(#pef_tile)" stroke="url(#pef_tilerim)" stroke-width="1.5"/>
+  <!-- Machined Isometric 3D Proxy Cube Silhouette -->
+  <path d="M 29.23,9.20 Q 32.00,7.60 34.77,9.20 L 50.36,18.20 Q 53.13,19.80 53.13,23.00 L 53.13,41.00 Q 53.13,44.20 50.36,45.80 L 34.77,54.80 Q 32.00,56.40 29.23,54.80 L 13.64,45.80 Q 10.87,44.20 10.87,41.00 L 10.87,23.00 Q 10.87,19.80 13.64,18.20 Z" fill="url(#pef_bg)" stroke="url(#pef_rim)" stroke-width="0.88"/>
+  <!-- Concentric Rounded Architectural Facets -->
+  <path d="M 30.40,9.23 Q 32.00,8.30 33.60,9.23 L 50.32,18.87 Q 51.92,19.80 50.32,20.73 L 33.60,30.37 Q 32.00,31.30 30.40,30.37 L 13.68,20.73 Q 12.08,19.80 13.68,18.87 Z" fill="url(#pef_top)"/>
+  <path d="M 11.47,22.70 Q 11.47,20.85 13.08,21.77 L 29.79,31.42 Q 31.39,32.35 31.39,34.20 L 31.39,53.50 Q 31.39,55.35 29.79,54.43 L 13.08,44.78 Q 11.47,43.85 11.47,42.00 Z" fill="url(#pef_left)"/>
+  <path d="M 32.61,34.20 Q 32.61,32.35 34.21,31.42 L 50.92,21.77 Q 52.53,20.85 52.53,22.70 L 52.53,42.00 Q 52.53,43.85 50.92,44.78 L 34.21,54.43 Q 32.61,55.35 32.61,53.50 Z" fill="url(#pef_right)"/>
+  <!-- Parallel Edge Bevel Specular Highlights -->
+  <line x1="14.26" y1="22.46" x2="28.61" y2="30.74" stroke="#9cf0d2" stroke-width="0.72" stroke-linecap="round" stroke-opacity="0.38"/>
+  <line x1="35.39" y1="30.74" x2="49.74" y2="22.46" stroke="#8de8c5" stroke-width="0.72" stroke-linecap="round" stroke-opacity="0.30"/>
+  <!-- Edit-Local 3D Proxy Reticle & Keyframe Vertices on Top Plane -->
+  <path d="M 31.27,14.85 Q 32.00,14.43 32.73,14.85 L 40.57,19.38 Q 41.30,19.80 40.57,20.22 L 32.73,24.75 Q 32.00,25.17 31.27,24.75 L 23.43,20.22 Q 22.70,19.80 23.43,19.38 Z" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-width="1.22" stroke-opacity="0.80"/>
+  <circle cx="32.00" cy="14.43" r="1.14" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="41.30" cy="19.80" r="1.14" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="22.70" cy="19.80" r="1.14" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="32.00" cy="25.17" r="1.81" fill="#fae09e"/>
+  <circle cx="31.62" cy="24.79" r="0.63" fill="#fffaf0" fill-opacity="0.85"/>
+  <!-- Isometric Warm-Amber Video Play Facet on Right Plane -->
+  <path d="M 38.71,34.21 Q 37.28,34.20 37.28,35.63 L 37.28,46.67 Q 37.28,48.10 38.21,47.02 L 48.18,35.40 Q 49.12,34.32 47.69,34.30 Z" fill="url(#pef_play)"/>
 </svg>

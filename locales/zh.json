@@ -1,7 +1,7 @@
 {
   "PAGE_TITLE": "ProxyEditor · 基于编辑局部可执行三维代理的任务无关视频编辑",
   "META_DESCRIPTION": "ProxyEditor 通过编辑局部可执行三维代理将开放世界时空规划与像素渲染解耦。在 OmniEdit-Bench 上浏览 {case_count} 组五路同步视频对比（含 H3-Open 量化版与 Wan 3.0）。",
-  "OG_DESCRIPTION": "编辑局部三维代理编译器（$0.28/条，降本 20.2 倍）+ 单轨训练结构流渲染器，零样本泛化并超越闭源商业视频编辑模型。",
+  "OG_DESCRIPTION": "显著降低合成成本的编辑局部三维代理编译器 + 单轨训练结构流渲染器，零样本泛化并超越闭源商业视频编辑模型。",
   "SKIP_LINK": "跳至视频对比",
   "NAV_LABEL": "主导航",
   "HOME_LABEL": "ProxyEditor 首页",
@@ -16,7 +16,7 @@
   "HERO_EYEBROW": "编辑局部可执行三维代理",
   "HERO_TITLE_HTML": "ProxyEditor：基于<em>编辑局部三维代理</em>的<br>任务无关视频编辑",
   "HERO_SUBTITLE_HTML": "基于编辑局部可执行三维代理的任务无关视频编辑",
-  "HERO_DESCRIPTION_HTML": "将开放世界时空规划与像素合成解耦。<br class=\"desktop-break\"> 编辑局部代理编译器以 $0.28/条（降本 20.2 倍）生成极简三维代理；仅在时序数据集 ProxyTemp-5K 上微调的量化版开源 MiniMax-H3 即可零样本泛化至推理、参考图与空间任务，并超越闭源商业编辑模型。",
+  "HERO_DESCRIPTION_HTML": "将开放世界时空规划与像素合成解耦。<br class=\"desktop-break\"> 编辑局部代理编译器以显著更低的成本生成极简三维代理；仅在时序数据集 ProxyTemp-5K 上微调的量化版开源 MiniMax-H3 即可零样本泛化至推理、参考图与空间任务，并超越闭源商业编辑模型。",
   "EXPLORE_RESULTS": "查看对比案例",
   "READ_PAPER": "Paper",
   "GITHUB_STATUS": "Coming soon",

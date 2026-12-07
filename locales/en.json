@@ -1,7 +1,7 @@
 {
   "PAGE_TITLE": "ProxyEditor · Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies",
   "META_DESCRIPTION": "ProxyEditor decouples open-world spatio-temporal planning from pixel synthesis via edit-local executable 3D proxies. Explore {case_count} five-way OmniEdit-Bench comparisons alongside H3-Open (Quantized) and Wan 3.0.",
-  "OG_DESCRIPTION": "Edit-local 3D proxy compiler ($0.28/clip, 20.2x cheaper) + single-track structural flow renderer surpassing closed-source video editors zero-shot on OmniEdit-Bench.",
+  "OG_DESCRIPTION": "Edit-local 3D proxy compiler with drastically lower synthesis cost + single-track structural flow renderer surpassing closed-source video editors zero-shot on OmniEdit-Bench.",
   "SKIP_LINK": "Skip to video comparisons",
   "NAV_LABEL": "Main navigation",
   "HOME_LABEL": "ProxyEditor home",
@@ -16,7 +16,7 @@
   "HERO_EYEBROW": "EDIT-LOCAL EXECUTABLE 3D PROXIES",
   "HERO_TITLE_HTML": "ProxyEditor: Learning <em>Task-Agnostic</em><br>Video Editing <span class=\"title-connector\">via</span> Edit-Local<br>Executable 3D Proxies",
   "HERO_SUBTITLE_HTML": "Learning Task-Agnostic Video Editing<br class=\"desktop-break\"> via Edit-Local Executable 3D Proxies",
-  "HERO_DESCRIPTION_HTML": "Decouple open-world spatio-temporal planning from pixel synthesis.<br class=\"desktop-break\"> An Edit-Local Proxy Compiler turns instructions into minimal 3D proxies at $0.28/clip, while a quantized MiniMax-H3 renderer trained solely on temporal clips transfers zero-shot across unseen tracks—surpassing closed-source editors.",
+  "HERO_DESCRIPTION_HTML": "Decouple open-world spatio-temporal planning from pixel synthesis.<br class=\"desktop-break\"> An Edit-Local Proxy Compiler turns instructions into minimal 3D proxies at dramatically lower cost, while a quantized MiniMax-H3 renderer trained solely on temporal clips transfers zero-shot across unseen tracks—surpassing closed-source editors.",
   "EXPLORE_RESULTS": "Explore the results",
   "READ_PAPER": "Paper",
   "GITHUB_STATUS": "Coming soon",
