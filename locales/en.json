@@ -17,7 +17,6 @@
   "HERO_DESCRIPTION_HTML": "Decouple open-world spatio-temporal planning from pixel synthesis.<br class=\"desktop-break\"> An Edit-Local Proxy Compiler turns instructions into minimal 3D blueprints at $0.28/clip, while an INT8 MiniMax-H3 renderer trained solely on temporal clips transfers zero-shot across unseen tracks—surpassing closed-source editors.",
   "EXPLORE_RESULTS": "Explore the results",
   "READ_PAPER": "Paper",
-  "PAPER_BADGE": "Preprint PDF",
   "GITHUB_STATUS": "Coming soon",
   "GALLERY_CONTENTS": "Benchmark highlights",
   "FACT_TRACKS": "OmniEdit-Bench tracks",

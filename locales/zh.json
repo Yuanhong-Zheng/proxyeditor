@@ -17,7 +17,6 @@
   "HERO_DESCRIPTION_HTML": "将开放世界时空规划与像素合成解耦。<br class=\"desktop-break\"> 编辑局部代理编译器以 $0.28/条（降本 20.2 倍）生成极简三维蓝图；仅在时序数据集 ProxyTemp-5K 上微调的开源 INT8 MiniMax-H3 即可零样本泛化至推理、参考图与空间任务，并超越闭源商业编辑模型。",
   "EXPLORE_RESULTS": "查看对比案例",
   "READ_PAPER": "Paper",
-  "PAPER_BADGE": "预印本 PDF",
   "GITHUB_STATUS": "Coming soon",
   "GALLERY_CONTENTS": "评测亮点",
   "FACT_TRACKS": "大 OmniEdit 赛道",
