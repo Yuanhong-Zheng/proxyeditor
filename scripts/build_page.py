@@ -21,15 +21,14 @@ ROLES = {
 PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg>'
 RESTART = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg>'
 
-# Finalized pure-vector rounded-hexagonal isometric 3D proxy cube glyph for the "o" in ProxyEditor.
+# Finalized Plan A v2 pure-vector rounded-hexagonal 3D proxy cube + centered video play icon for the "o" in ProxyEditor.
 PROXY_GLYPH_O_SVG = (
     '<svg class="proxy-cube-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
     '<polygon points="32.00,7.55 54.02,19.77 32.00,32.00 9.98,19.77" fill="currentColor" fill-opacity="0.22"/>'
     '<polygon points="9.98,19.77 32.00,32.00 32.00,56.45 9.98,44.23" fill="currentColor" fill-opacity="0.07"/>'
-    '<path d="M 9.98,19.77 L 32.00,32.00 L 54.02,19.77 M 32.00,32.00 L 32.00,56.45" fill="none" stroke="currentColor" stroke-width="2.70" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.76"/>'
+    '<path d="M 9.98,19.77 L 19.93,25.30 M 54.02,19.77 L 43.02,25.88 M 32.00,56.45 L 32.00,44.60" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78"/>'
     '<path d="M 27.45,8.52 Q 32.00,6.00 36.55,8.52 L 50.87,16.48 Q 55.42,19.00 55.42,24.20 L 55.42,39.80 Q 55.42,45.00 50.87,47.52 L 36.55,55.48 Q 32.00,58.00 27.45,55.48 L 13.13,47.52 Q 8.58,45.00 8.58,39.80 L 8.58,24.20 Q 8.58,19.00 13.13,16.48 Z" fill="none" stroke="currentColor" stroke-width="6.40" stroke-linejoin="round"/>'
-    '<circle cx="32.00" cy="32.00" r="4.70" fill="var(--pe-o-node, #f0c475)"/>'
-    '<circle cx="30.95" cy="30.95" r="1.65" fill="#fff7de" fill-opacity="0.75"/>'
+    '<path d="M 27.49,24.01 Q 25.43,22.97 25.43,25.28 L 25.43,38.72 Q 25.43,41.03 27.49,39.99 L 41.22,33.04 Q 43.28,32.00 41.22,30.96 Z" fill="var(--pe-o-node, #f0c475)"/>'
     '</svg>'
 )
 
@@ -270,6 +269,7 @@ def edition(content, media, benchmark, ui, lang, output):
         "RUNTIME_COPY": json.dumps({
             "play": ui["PLAY"],
             "pause": ui["PAUSE"],
+            "loading": ui["LOADING"],
             "playAll": ui["PLAY_ALL"],
             "pauseAll": ui["PAUSE_ALL"],
             "timeUnit": ui["TIME_UNIT"],

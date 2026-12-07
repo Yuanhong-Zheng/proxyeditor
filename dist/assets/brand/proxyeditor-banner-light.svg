@@ -22,7 +22,7 @@
       <stop offset="0%" stop-color="#1c5b4f"/>
       <stop offset="100%" stop-color="#123b32"/>
     </linearGradient>
-    <linearGradient id="gbe_light_play" x1="171.64" y1="48.99" x2="193.97" y2="76.71" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gbe_light_play" x1="173.18" y1="56.69" x2="192.43" y2="80.56" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fde7ad"/>
       <stop offset="46%" stop-color="#ebb455"/>
       <stop offset="100%" stop-color="#cf8d30"/>
@@ -94,7 +94,7 @@
 
   </defs>
 
-  <!-- ProxyEditor 3D Proxy Emblem -->
+  <!-- ProxyEditor Three-Face Semantic 3D Proxy Emblem -->
   <!-- Machined Isometric 3D Proxy Cube Silhouette -->
   <path d="M 161.88,23.02 Q 166.25,20.50 170.62,23.02 L 195.23,37.23 Q 199.60,39.75 199.60,44.79 L 199.60,73.21 Q 199.60,78.25 195.23,80.77 L 170.62,94.98 Q 166.25,97.50 161.88,94.98 L 137.28,80.77 Q 132.91,78.25 132.91,73.21 L 132.91,44.79 Q 132.91,39.75 137.28,37.23 Z" fill="url(#gbe_light_bg)" stroke="url(#gbe_light_rim)" stroke-width="1.39"/>
   <!-- Concentric Rounded Architectural Facets -->
@@ -104,15 +104,24 @@
   <!-- Parallel Edge Bevel Specular Highlights -->
   <line x1="138.27" y1="43.95" x2="160.90" y2="57.01" stroke="#9cf0d2" stroke-width="1.13" stroke-linecap="round" stroke-opacity="0.38"/>
   <line x1="171.61" y1="57.01" x2="194.24" y2="43.95" stroke="#8de8c5" stroke-width="1.13" stroke-linecap="round" stroke-opacity="0.30"/>
-  <!-- Edit-Local 3D Proxy Reticle & Keyframe Vertices on Top Plane -->
+  <!-- Top Face: Edit-Local 3D Proxy Reticle & Keyframe Vertices -->
   <path d="M 165.10,31.94 Q 166.25,31.28 167.40,31.94 L 179.77,39.09 Q 180.92,39.75 179.77,40.41 L 167.40,47.56 Q 166.25,48.22 165.10,47.56 L 152.73,40.41 Q 151.58,39.75 152.73,39.09 Z" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-width="1.93" stroke-opacity="0.80"/>
   <circle cx="166.25" cy="31.28" r="1.79" fill="#ffffff" fill-opacity="0.92"/>
   <circle cx="180.92" cy="39.75" r="1.79" fill="#ffffff" fill-opacity="0.92"/>
   <circle cx="151.58" cy="39.75" r="1.79" fill="#ffffff" fill-opacity="0.92"/>
   <circle cx="166.25" cy="48.22" r="2.85" fill="#fae09e"/>
   <circle cx="165.66" cy="47.62" r="1.00" fill="#fffaf0" fill-opacity="0.85"/>
-  <!-- Isometric Warm-Amber Video Play Facet on Right Plane -->
-  <path d="M 176.85,62.49 Q 174.59,62.47 174.59,64.72 L 174.59,82.15 Q 174.59,84.41 176.06,82.70 L 191.79,64.37 Q 193.26,62.66 191.00,62.63 Z" fill="url(#gbe_light_play)"/>
+  <!-- Left Face: Executable Code (</>) -->
+  <path d="M 144.41,61.62 L 138.83,65.94 L 144.41,73.04 M 154.76,64.21 L 160.34,71.31 L 154.76,75.63" fill="none" stroke="#e8fef6" stroke-width="2.99" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 151.64,62.24 L 147.39,74.98" fill="none" stroke="#b5f7e0" stroke-width="2.75" stroke-linecap="round"/>
+  <!-- Right Face: Video Editing (Filmstrip Sprockets + Upright Golden Play + Timeline Scrubber) -->
+  <path d="M 170.92,61.08 Q 170.92,60.35 171.55,59.98 L 176.29,57.25 Q 176.92,56.88 176.92,57.61 L 176.92,59.23 Q 176.92,59.96 176.29,60.33 L 171.55,63.06 Q 170.92,63.43 170.92,62.70 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 179.92,55.88 Q 179.92,55.15 180.56,54.78 L 185.29,52.05 Q 185.93,51.68 185.93,52.42 L 185.93,54.03 Q 185.93,54.77 185.29,55.13 L 180.56,57.86 Q 179.92,58.23 179.92,57.50 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 188.93,50.68 Q 188.93,49.95 189.56,49.59 L 194.30,46.85 Q 194.93,46.49 194.93,47.22 L 194.93,48.84 Q 194.93,49.57 194.30,49.93 L 189.56,52.67 Q 188.93,53.03 188.93,52.30 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <line x1="170.92" y1="89.22" x2="194.93" y2="75.36" stroke="#baf6e1" stroke-width="1.99" stroke-linecap="round" stroke-opacity="0.36"/>
+  <line x1="170.92" y1="89.22" x2="184.26" y2="81.52" stroke="#f4c76e" stroke-width="1.99" stroke-linecap="round" stroke-opacity="0.90"/>
+  <line x1="184.26" y1="79.02" x2="184.26" y2="84.03" stroke="#fff5d8" stroke-width="1.93" stroke-linecap="round" stroke-opacity="0.96"/>
+  <path d="M 179.29,61.22 Q 177.22,60.18 177.22,62.50 L 177.22,74.19 Q 177.22,76.51 179.17,75.26 L 189.60,68.59 Q 191.55,67.34 189.48,66.30 Z" fill="url(#gbe_light_play)"/>
 
   <!-- Architectural Hairline Divider & Amber Precision Node -->
   <line x1="222.60" y1="20" x2="222.60" y2="98" stroke="url(#div_light)" stroke-width="1.2"/>
@@ -165,17 +174,16 @@
 </g>
 
 
-  <!-- Custom 3D Wireframe Proxy Cube Glyph replacing 'o' in Pr[o]xyEditor -->
+  <!-- Custom 3D Wireframe Cube + Play Glyph replacing 'o' in Pr[o]xyEditor -->
   <!-- Translucent 3D Proxy Facet Tints (Cleanly Inset Inside Outer Stroke — Zero ID Collisions) -->
   <polygon points="319.52,33.90 331.65,40.64 319.52,47.38 307.38,40.64" fill="#176c5c" fill-opacity="0.22"/>
   <polygon points="307.38,40.64 319.52,47.38 319.52,60.85 307.38,54.11" fill="#176c5c" fill-opacity="0.07"/>
-  <!-- Internal Isometric Cube Y-Axes -->
-  <path d="M 307.38,40.64 L 319.52,47.38 L 331.65,40.64 M 319.52,47.38 L 319.52,60.85" fill="none" stroke="#176c5c" stroke-width="1.49" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.76"/>
+  <!-- Internal Isometric Cube Y-Ribs with Precision Knockout Clearance Around Center Play Icon -->
+  <path d="M 307.38,40.64 L 312.87,43.68 M 331.65,40.64 L 325.59,44.00 M 319.52,60.85 L 319.52,54.32" fill="none" stroke="#176c5c" stroke-width="1.52" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78"/>
   <!-- Outer Rounded Hexagonal Wireframe (Reads Effortlessly as Lowercase 'o') -->
   <path d="M 317.01,34.44 Q 319.52,33.04 322.02,34.44 L 329.92,38.82 Q 332.42,40.21 332.42,43.08 L 332.42,51.67 Q 332.42,54.54 329.92,55.93 L 322.02,60.31 Q 319.52,61.71 317.01,60.31 L 309.12,55.93 Q 306.61,54.54 306.61,51.67 L 306.61,43.08 Q 306.61,40.21 309.12,38.82 Z" fill="none" stroke="#176c5c" stroke-width="3.53" stroke-linejoin="round"/>
-  <!-- Luminous Warm-Amber Keyframe Origin Node -->
-  <circle cx="319.52" cy="47.38" r="2.59" fill="#c88a32"/>
-  <circle cx="318.94" cy="46.80" r="0.91" fill="#fff7de" fill-opacity="0.75"/>
+  <!-- Optically Centered Upright Warm-Amber Video Play Icon -->
+  <path d="M 317.03,42.97 Q 315.90,42.40 315.90,43.67 L 315.90,51.08 Q 315.90,52.35 317.03,51.78 L 324.60,47.95 Q 325.73,47.38 324.60,46.80 Z" fill="#c88a32"/>
 
   <!-- Precision Accent Hairline & Tagline Keyframe Dot -->
   <line x1="247.60" y1="80.00" x2="547.09" y2="80.00" stroke="url(#rule_light)" stroke-width="1.0"/>

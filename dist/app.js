@@ -1,4 +1,4 @@
-/* Five aligned views per case; only nearby cases acquire media sources. */
+/* Five aligned views per case; videos load and play strictly on user click. */
 "use strict";
 
 const messages = JSON.parse(document.getElementById("ui-copy").textContent);
@@ -40,8 +40,9 @@ class Comparison {
     this.ready = false;
     this.visible = false;
     this.playing = false;
-    this.userPaused = false;
+    this.userPaused = true;
     this.failed = false;
+    this.lastActive = 0;
     this.playEpoch = 0;
     this.animation = 0;
     this.lastCorrection = 0;
@@ -64,16 +65,19 @@ class Comparison {
     this.playButton.addEventListener("click", () => this.toggle());
     card.querySelector('[data-action="restart"]').addEventListener("click", () => {
       this.setPosition(0);
-      this.load();
-      this.tryPlay();
+      this.activate();
     });
-    this.seek.addEventListener("input", () => this.setPosition(Number(this.seek.value)));
+    this.seek.addEventListener("input", () => {
+      this.setPosition(Number(this.seek.value));
+      if (!this.loaded && !this.failed) {
+        this.load();
+      }
+    });
     card.querySelector('[data-action="retry"]').addEventListener("click", () => {
       this.unload();
       this.failed = false;
-      this.userPaused = false;
       this.card.classList.remove("has-error");
-      this.load();
+      this.activate();
     });
     this.card.dataset.state = "idle";
     this.renderControls();
@@ -124,19 +128,43 @@ class Comparison {
 
   setVisible(visible) {
     this.visible = visible;
-    if (!visible || document.hidden) this.pause();
-    else this.tryPlay();
+    if (!visible || document.hidden) {
+      this.userPaused = true;
+      this.pause();
+    }
+    this.renderControls();
+  }
+
+  activate() {
+    this.visible = true;
+    this.lastActive = Date.now();
+    for (const other of comparisons) {
+      if (other !== this) {
+        other.userPaused = true;
+        other.pause();
+      }
+    }
+    // Keep at most 2 loaded cases in memory so GitHub Pages bandwidth goes 100% to the clicked case.
+    const loadedOthers = comparisons
+      .filter(other => other !== this && other.loaded)
+      .sort((a, b) => b.lastActive - a.lastActive);
+    for (const stale of loadedOthers.slice(1)) {
+      stale.unload();
+    }
+    this.userPaused = false;
+    this.load();
+    this.tryPlay();
     this.renderControls();
   }
 
   toggle() {
-    this.userPaused = !this.userPaused;
-    if (this.userPaused) this.pause();
-    else {
-      this.load();
-      this.tryPlay();
+    if (this.userPaused) {
+      this.activate();
+    } else {
+      this.userPaused = true;
+      this.pause();
+      this.renderControls();
     }
-    this.renderControls();
   }
 
   async tryPlay() {
@@ -205,9 +233,13 @@ class Comparison {
 
   renderControls() {
     const active = !this.userPaused && this.visible && !this.failed;
-    this.playButton.innerHTML = `${active ? PAUSE_ICON : PLAY_ICON}<span>${active ? messages.pause : messages.play}</span>`;
+    const loading = this.loaded && !this.ready && !this.failed && !this.userPaused;
+    const label = loading ? (messages.loading || "Loading…") : (active ? messages.pause : messages.play);
+    this.playButton.innerHTML = `${active ? PAUSE_ICON : PLAY_ICON}<span>${label}</span>`;
     this.playButton.setAttribute("aria-label", active ? messages.pauseAll : messages.playAll);
     this.playButton.setAttribute("aria-pressed", String(active));
+    this.playButton.classList.toggle("is-playing", active && !loading);
+    this.playButton.classList.toggle("is-loading", loading);
   }
 
   renderTime() {
@@ -225,31 +257,15 @@ function updateViewport() {
   viewportUpdate = 0;
   updateHeaderScroll();
   const headerBottom = document.querySelector(".site-header").getBoundingClientRect().bottom;
-  const center = (innerHeight + headerBottom) / 2;
-  const geometry = comparisons.map(comparison => {
+  for (const comparison of comparisons) {
     const rect = comparison.grid.getBoundingClientRect();
     const shown = Math.max(0, Math.min(rect.bottom, innerHeight) - Math.max(rect.top, headerBottom));
-    return {
-      comparison,
-      visible: shown >= Math.min(60, rect.height * 0.22),
-      nearby: rect.bottom > headerBottom - 180 && rect.top < innerHeight + 180,
-      distance: Math.abs((rect.top + rect.bottom) / 2 - center),
-    };
-  });
-  const visible = geometry.filter(item => item.visible);
-  const selected = new Set(visible.map(item => item.comparison));
-  const limit = Math.max(3, selected.size);
-  for (const item of geometry.filter(item => item.nearby).sort((a, b) => a.distance - b.distance)) {
-    if (selected.size >= limit) break;
-    selected.add(item.comparison);
-  }
-  for (const { comparison, visible: isVisible } of geometry) {
+    const isVisible = shown >= Math.min(60, rect.height * 0.22);
+    const farAway = rect.bottom < headerBottom - 900 || rect.top > innerHeight + 900;
     comparison.setVisible(isVisible);
-    if (!selected.has(comparison)) comparison.unload();
-  }
-  for (const comparison of selected) {
-    comparison.load();
-    comparison.tryPlay();
+    if (farAway && comparison.loaded && !comparison.playing) {
+      comparison.unload();
+    }
   }
 }
 

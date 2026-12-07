@@ -31,7 +31,7 @@
   <sup>1</sup>Peking University
 </p>
 
-> **ProxyEditor** decouples open-world spatio-temporal planning from pixel synthesis via **edit-local executable 3D proxies**. A structured Stage 1 *Edit-Local Proxy Compiler* synthesizes minimal structural-delta 3D proxies at **20× lower cost** than full-scene reconstruction (`92.9%` visual verification pass rate), while a Stage 2 structural flow renderer trained exclusively on **ProxyTemp-5K** (`5,352` temporal edits) transfers zero-shot across Reasoning, Reference, and Spatial tracks on **OmniEdit-Bench** (`690` visual tasks), surpassing closed-source commercial editors.
+> **ProxyEditor** decouples open-world spatio-temporal planning from pixel synthesis via **edit-local executable 3D proxies**. A structured Stage 1 *Edit-Local Proxy Compiler* synthesizes minimal structural-delta 3D proxies at **20× lower cost** than full-scene reconstruction, while a Stage 2 structural flow renderer trained exclusively on **ProxyTemp-5K** transfers zero-shot across Reasoning, Reference, and Spatial tracks on **OmniEdit-Bench**, surpassing closed-source commercial editors.
 
 ## Method Architecture
 
@@ -46,21 +46,18 @@
 
 Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temporal `200`, Reasoning `50`, Reference `200`; `0–5` scale, Gemini-3.1-Pro). **Bold** and <u>underline</u> denote the best and second-best scores.
 
-| Method | Category | Overall | Spatial | Temporal | Reasoning | Reference |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Grok Imagine | Closed-Source | 1.22 | 2.59 | 0.75 | 0.90 | 0.66 |
-| Runway Aleph | Closed-Source | 1.33 | 2.71 | 0.83 | 1.02 | 0.76 |
-| Seedance 2.0 | Closed-Source | 1.87 | 2.85 | 1.26 | 1.49 | – |
-| KlingV3-Omni | Closed-Source | 1.89 | 2.98 | 0.93 | 1.15 | 2.50 |
-| Wan2.7-Edit | Closed-Source | 2.12 | 3.49 | 1.45 | 1.23 | 2.32 |
-| Seedance 2.5 | Closed-Source | 2.56 | 3.72 | 1.31 | 1.60 | 2.63 |
-| Wan 3.0 | Closed-Source | 3.02 | **4.09** | <u>2.09</u> | 1.67 | 3.00 |
-| H3-Proprietary | Closed-Source | <u>3.06</u> | 3.94 | 2.00 | <u>2.50</u> | <u>3.37</u> |
-| VideoCoF | Open-Source | 0.91 | 1.28 | 0.58 | 0.45 | – |
-| Kiwi-Edit | Open-Source | 1.45 | 2.15 | 0.82 | 0.66 | 1.39 |
-| JoyAI-Video-Edit 1.1 | Open-Source | 2.03 | 3.02 | 0.85 | 1.36 | 2.57 |
-| H3-Open (Quantized) | Open-Weight H3 | 2.62 | 3.76 | 1.30 | 1.98 | 2.77 |
-| **ProxyEditor (Ours)** | **Open-Weight H3** | **3.34** | <u>4.03</u> | **2.51** | **2.88** | **3.47** |
+| Method | Overall | Spatial | Temporal | Reasoning | Reference |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Grok Imagine | 1.22 | 2.59 | 0.75 | 0.90 | 0.66 |
+| Runway Aleph | 1.33 | 2.71 | 0.83 | 1.02 | 0.76 |
+| Seedance 2.0 | 1.87 | 2.85 | 1.26 | 1.49 | – |
+| KlingV3-Omni | 1.89 | 2.98 | 0.93 | 1.15 | 2.50 |
+| Wan2.7-Edit | 2.12 | 3.49 | 1.45 | 1.23 | 2.32 |
+| Seedance 2.5 | 2.56 | 3.72 | 1.31 | 1.60 | 2.63 |
+| Wan 3.0 | 3.02 | **4.09** | <u>2.09</u> | 1.67 | 3.00 |
+| H3-Proprietary | <u>3.06</u> | 3.94 | 2.00 | <u>2.50</u> | <u>3.37</u> |
+| H3-Open (Quantized) | 2.62 | 3.76 | 1.30 | 1.98 | 2.77 |
+| **ProxyEditor (Ours)** | **3.34** | <u>4.03</u> | **2.51** | **2.88** | **3.47** |
 
 ## Sample-Efficiency Scaling & Controlled Ablations
 

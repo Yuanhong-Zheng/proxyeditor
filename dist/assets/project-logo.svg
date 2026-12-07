@@ -22,7 +22,7 @@
       <stop offset="0%" stop-color="#1c5b4f"/>
       <stop offset="100%" stop-color="#123b32"/>
     </linearGradient>
-    <linearGradient id="pe_play" x1="36.06" y1="24.46" x2="52.88" y2="45.34" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pe_play" x1="37.22" y1="30.26" x2="51.72" y2="48.24" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fde7ad"/>
       <stop offset="46%" stop-color="#ebb455"/>
       <stop offset="100%" stop-color="#cf8d30"/>
@@ -37,13 +37,22 @@
   <!-- Parallel Edge Bevel Specular Highlights -->
   <line x1="10.92" y1="20.66" x2="27.97" y2="30.50" stroke="#9cf0d2" stroke-width="0.85" stroke-linecap="round" stroke-opacity="0.38"/>
   <line x1="36.03" y1="30.50" x2="53.08" y2="20.66" stroke="#8de8c5" stroke-width="0.85" stroke-linecap="round" stroke-opacity="0.30"/>
-  <!-- Edit-Local 3D Proxy Reticle & Keyframe Vertices on Top Plane -->
+  <!-- Top Face: Edit-Local 3D Proxy Reticle & Keyframe Vertices -->
   <path d="M 31.13,11.62 Q 32.00,11.12 32.87,11.62 L 42.18,17.00 Q 43.05,17.50 42.18,18.00 L 32.87,23.38 Q 32.00,23.88 31.13,23.38 L 21.82,18.00 Q 20.95,17.50 21.82,17.00 Z" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-width="1.45" stroke-opacity="0.80"/>
   <circle cx="32.00" cy="11.12" r="1.35" fill="#ffffff" fill-opacity="0.92"/>
   <circle cx="43.05" cy="17.50" r="1.35" fill="#ffffff" fill-opacity="0.92"/>
   <circle cx="20.95" cy="17.50" r="1.35" fill="#ffffff" fill-opacity="0.92"/>
   <circle cx="32.00" cy="23.88" r="2.15" fill="#fae09e"/>
   <circle cx="31.55" cy="23.43" r="0.75" fill="#fffaf0" fill-opacity="0.85"/>
-  <!-- Isometric Warm-Amber Video Play Facet on Right Plane -->
-  <path d="M 39.98,34.63 Q 38.28,34.61 38.28,36.31 L 38.28,49.44 Q 38.28,51.14 39.39,49.85 L 51.24,36.04 Q 52.34,34.75 50.64,34.74 Z" fill="url(#pe_play)"/>
+  <!-- Left Face: Executable Code (</>) -->
+  <path d="M 15.54,33.98 L 11.34,37.23 L 15.54,42.58 M 23.34,35.92 L 27.54,41.27 L 23.34,44.52" fill="none" stroke="#e8fef6" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 20.99,34.44 L 17.79,44.04" fill="none" stroke="#b5f7e0" stroke-width="2.07" stroke-linecap="round"/>
+  <!-- Right Face: Video Editing (Filmstrip Sprockets + Upright Golden Play + Timeline Scrubber) -->
+  <path d="M 35.52,33.56 Q 35.52,33.02 35.99,32.74 L 39.56,30.68 Q 40.04,30.41 40.04,30.96 L 40.04,32.18 Q 40.04,32.73 39.56,33.00 L 35.99,35.06 Q 35.52,35.34 35.52,34.79 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 42.30,29.65 Q 42.30,29.10 42.77,28.83 L 46.34,26.77 Q 46.82,26.49 46.82,27.04 L 46.82,28.26 Q 46.82,28.81 46.34,29.09 L 42.77,31.15 Q 42.30,31.42 42.30,30.87 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 49.08,25.74 Q 49.08,25.19 49.55,24.91 L 53.12,22.85 Q 53.60,22.58 53.60,23.13 L 53.60,24.35 Q 53.60,24.90 53.12,25.17 L 49.55,27.23 Q 49.08,27.51 49.08,26.96 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <line x1="35.52" y1="54.77" x2="53.60" y2="44.33" stroke="#baf6e1" stroke-width="1.50" stroke-linecap="round" stroke-opacity="0.36"/>
+  <line x1="35.52" y1="54.77" x2="45.56" y2="48.97" stroke="#f4c76e" stroke-width="1.50" stroke-linecap="round" stroke-opacity="0.90"/>
+  <line x1="45.56" y1="47.08" x2="45.56" y2="50.85" stroke="#fff5d8" stroke-width="1.45" stroke-linecap="round" stroke-opacity="0.96"/>
+  <path d="M 41.82,33.67 Q 40.26,32.89 40.26,34.64 L 40.26,43.44 Q 40.26,45.19 41.73,44.25 L 49.58,39.23 Q 51.06,38.28 49.49,37.50 Z" fill="url(#pe_play)"/>
 </svg>
