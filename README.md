@@ -31,7 +31,7 @@
   <sup>1</sup>Peking University
 </p>
 
-> **ProxyEditor** decouples open-world spatio-temporal planning from pixel synthesis via **edit-local executable 3D proxies**. A structured Stage 1 *Edit-Local Proxy Compiler* synthesizes minimal structural-delta 3D proxies at `$0.28 / clip` (**20.2×** cheaper than full-scene reconstruction, `92.9%` visual verification pass rate), while a Stage 2 structural flow renderer trained exclusively on **ProxyTemp-5K** (`5,352` temporal edits) transfers zero-shot across Reasoning, Reference, and Spatial tracks on **OmniEdit-Bench** (`690` visual tasks), surpassing closed-source commercial editors.
+> **ProxyEditor** decouples open-world spatio-temporal planning from pixel synthesis via **edit-local executable 3D proxies**. A structured Stage 1 *Edit-Local Proxy Compiler* synthesizes minimal structural-delta 3D proxies at **20× lower cost** than full-scene reconstruction (`92.9%` visual verification pass rate), while a Stage 2 structural flow renderer trained exclusively on **ProxyTemp-5K** (`5,352` temporal edits) transfers zero-shot across Reasoning, Reference, and Spatial tracks on **OmniEdit-Bench** (`690` visual tasks), surpassing closed-source commercial editors.
 
 ## Method Architecture
 
