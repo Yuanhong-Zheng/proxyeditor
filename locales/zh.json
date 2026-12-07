@@ -19,6 +19,7 @@
   "HERO_DESCRIPTION_HTML": "将开放世界时空规划与像素合成解耦。<br class=\"desktop-break\"> 编辑局部代理编译器将三维代理合成成本降低 20 倍；仅在时序数据集 ProxyTemp-5K 上微调的量化版开源 MiniMax-H3 即可零样本泛化至推理、参考图与空间任务，并超越闭源商业编辑模型。",
   "EXPLORE_RESULTS": "查看对比案例",
   "READ_PAPER": "Paper",
+  "PAPER_STATUS": "Coming soon",
   "GITHUB_STATUS": "Coming soon",
   "METHOD_EYEBROW": "方法架构",
   "METHOD_TITLE_HTML": "三维代码做规划。<br>一次学习，跨任务渲染。",

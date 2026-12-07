@@ -50,12 +50,18 @@ button{cursor:pointer}
 .nav-links{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:500}
 .nav-links>a{color:rgba(241,247,244,.86);transition:color .18s,background .18s,border-color .18s}
 .nav-links>a:hover{color:#9be8cb}
-.nav-links>.nav-paper{padding:7px 15px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.09);color:#f5faf7;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav-links>.nav-paper{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.09);color:#f5faf7;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .nav-links>.nav-paper:hover{background:rgba(155,232,203,.16);border-color:rgba(155,232,203,.48);color:#fff}
+.nav-links>.nav-paper.is-coming-soon{cursor:default;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(241,247,244,.86)}
+.nav-links>.nav-paper.is-coming-soon:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(241,247,244,.86)}
+.nav-links>.nav-paper .nav-status{font-size:10px;line-height:1.35;font-weight:520;letter-spacing:.015em;padding:1.5px 7px;border-radius:99px;background:rgba(155,232,203,.12);border:1px solid rgba(155,232,203,.28);color:#c3f0de}
 .site-header.scrolled .nav-links>a{color:#32423d}
 .site-header.scrolled .nav-links>a:hover{color:var(--green)}
 .site-header.scrolled .nav-links>.nav-paper{background:#fff;border-color:var(--line);color:var(--ink);backdrop-filter:none}
 .site-header.scrolled .nav-links>.nav-paper:hover{border-color:#9bb3a5;color:var(--green)}
+.site-header.scrolled .nav-links>.nav-paper.is-coming-soon{background:#f5f8f6;border-color:var(--line);color:#485a54}
+.site-header.scrolled .nav-links>.nav-paper.is-coming-soon:hover{border-color:var(--line);color:#485a54}
+.site-header.scrolled .nav-links>.nav-paper .nav-status{background:var(--green-light);border-color:#c6dfd4;color:var(--green)}
 
 .language-switch{display:flex;gap:2px;align-items:center;padding:3px;border:1px solid rgba(255,255,255,.20);border-radius:7px;background:rgba(12,21,19,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap;transition:background .25s,border-color .25s}
 .language-switch a{display:block;min-width:36px;padding:4px 8px;text-align:center;border-radius:4px;font-size:11px;line-height:1.5;font-weight:550;color:rgba(240,245,242,.82);transition:background .15s,color .15s}
@@ -108,7 +114,7 @@ button{cursor:pointer}
 .button-paper svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.45}
 .button-github{background:#24292f;border-color:#24292f;color:#fff}
 .button-github svg{width:17px;height:17px;flex:0 0 17px;fill:currentColor}
-.button-github .button-status{font-size:10px;line-height:1.4;font-weight:520;letter-spacing:.015em;padding:2px 7px;background:#ffffff15;border:1px solid #ffffff24;border-radius:99px;color:#d5e1d9}
+.button .button-status{font-size:10.5px;line-height:1.4;font-weight:520;letter-spacing:.015em;padding:2px 8px;background:#ffffff15;border:1px solid #ffffff24;border-radius:99px;color:#d5e1d9}
 
 /* Dark Hero Frosted-Glass Buttons */
 .hero .button{min-height:46px;padding:10px 22px;font-size:13.5px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -117,7 +123,9 @@ button{cursor:pointer}
 .hero .button-primary:hover{background:#b4f1da;border-color:#b4f1da;color:#071a15;transform:translateY(-2px);box-shadow:0 12px 30px rgba(155,232,203,.28)}
 .hero .button-paper,.hero .button-github{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#f3f8f5;box-shadow:0 6px 20px rgba(0,0,0,.22)}
 .hero .button-paper:hover,.hero .button-github:hover{background:rgba(255,255,255,.17);border-color:rgba(155,232,203,.50);color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
-.hero .button-github .button-status{background:rgba(155,232,203,.12);border-color:rgba(155,232,203,.28);color:#c3f0de}
+.hero .button-paper.is-coming-soon{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(243,248,245,.88);cursor:default;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.hero .button-paper.is-coming-soon:hover,.hero .button-paper.is-coming-soon:active{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(243,248,245,.88);transform:none;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.hero .button .button-status{background:rgba(155,232,203,.12);border-color:rgba(155,232,203,.28);color:#c3f0de}
 
 /* Method */
 .eyebrow{font-size:10px;font-weight:650;letter-spacing:.14em;color:var(--green);margin:0 0 11px;text-transform:uppercase}

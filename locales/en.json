@@ -19,6 +19,7 @@
   "HERO_DESCRIPTION_HTML": "Decouple open-world spatio-temporal planning from pixel synthesis.<br class=\"desktop-break\"> An Edit-Local Proxy Compiler turns instructions into minimal 3D proxies at 20× lower cost, while a quantized MiniMax-H3 renderer trained solely on temporal clips transfers zero-shot across unseen tracks—surpassing closed-source editors.",
   "EXPLORE_RESULTS": "Explore the results",
   "READ_PAPER": "Paper",
+  "PAPER_STATUS": "Coming soon",
   "GITHUB_STATUS": "Coming soon",
   "METHOD_EYEBROW": "METHOD OVERVIEW",
   "METHOD_TITLE_HTML": "Plan in 3D code.<br>Render once across tasks.",
