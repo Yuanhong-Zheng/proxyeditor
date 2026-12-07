@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the expanded gallery, local assets, and frozen media provenance."""
+"""Verify ProxyEditor bilingual pages, 5-way OmniEdit-Bench videos, benchmark tables, and privacy hygiene."""
 
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -33,29 +33,34 @@ def main():
     content = json.loads((ROOT / "content.json").read_text())
     media = json.loads((DIST / "data/media.json").read_text())
     provenance = json.loads((DIST / "data/media-provenance.json").read_text())
+    benchmark = json.loads((ROOT / "benchmark.json").read_text())
+
     categories = content["categories"]
     cases = [case for category in categories for case in category["cases"]]
     ids = [attrs["id"] for _, attrs in page.elements if "id" in attrs]
     require(len(ids) == len(set(ids)), "Duplicate HTML IDs")
-    require(len(categories) == 8 and 0 < len(cases) <= 16, "Expected eight tasks and up to sixteen reviewed cases")
+    require(len(categories) == 4 and len(cases) == 12, "Expected 4 OmniEdit-Bench tracks and 12 curated cases")
     require(len({case["id"] for case in cases}) == len(cases), "Duplicate selected cases")
     require(set(media["cases"]) == {case["id"] for case in cases}, "Media case mismatch")
+    require(set(provenance["cases"]) == set(media["cases"]), "Provenance selection mismatch")
+
     for category in categories:
-        require(len(category["cases"]) <= 2, "At most two reviewed cases per task")
-        require(category["id"] in ids, "Task section is missing")
+        require(len(category["cases"]) == 3, f"Expected 3 cases in track {category['id']}")
+        require(category["id"] in ids, f"Track section missing: {category['id']}")
         for case in category["cases"]:
-            require(f"case-{case['id']}" in ids, "Expanded case is missing")
+            require(f"case-{case['id']}" in ids, f"Expanded case missing: {case['id']}")
+
     videos = [attrs for tag, attrs in page.elements if tag == "video"]
-    require(len(videos) == 4 * len(cases), "Expected four video elements per case")
+    require(len(videos) == 5 * len(cases), "Expected five video elements per case")
     expected_videos = {item["src"] for case in media["cases"].values() for item in case["media"]}
     actual_videos = {path.relative_to(DIST).as_posix() for path in (DIST / "assets/cases").rglob("*.mp4")}
     require(actual_videos == expected_videos, "Unselected or missing published video files")
-    require(set(provenance["cases"]) == set(media["cases"]), "Provenance selection mismatch")
+
     for attrs in videos:
         require("src" not in attrs, "Video eagerly acquires a source")
         require(all(key in attrs for key in ["muted", "playsinline", "loop", "data-src"]), "Playback attributes missing")
         require(attrs.get("preload") == "none", "Video preload must be none before activation")
-    require(not any(tag == "select" or attrs.get("role") == "tab" for tag, attrs in page.elements), "Gallery must have no case/category selector")
+
     for _, attrs in page.elements:
         for key in ["href", "src", "data-src"]:
             value = attrs.get(key)
@@ -71,7 +76,8 @@ def main():
                 require(path.is_file(), f"Missing published file: {url.path}")
             elif url.fragment:
                 require(url.fragment in ids, f"Unresolved page anchor: {url.fragment}")
-    # Both static language editions share the same cases, media and anchors.
+
+    # Bilingual parity checks
     require(source.index('id="method"') < source.index('id="results"'), "Method must precede results")
     chinese_source = (DIST / "zh.html").read_text()
     chinese_page = Page()
@@ -83,36 +89,9 @@ def main():
     chinese_videos = [attrs for tag, attrs in chinese_page.elements if tag == "video"]
     require({v["data-src"] for v in chinese_videos} == {v["data-src"] for v in videos}, "Language media differs")
     require(len(chinese_videos) == len(videos), "Chinese comparison views missing")
-    benchmark = json.loads((ROOT / 'benchmark.json').read_text())
-    require(benchmark == json.loads((DIST / 'data/benchmark.json').read_text()), 'Published benchmark differs from source')
-    require(benchmark['model'] == 'google/gemini-3.1-pro-preview', 'Wrong benchmark evaluator')
-    require(benchmark['repeats_per_video'] == 3, 'Wrong repeated evaluation protocol')
-    require(len(benchmark['categories']) == 8, 'Wrong category coverage')
-    require(benchmark['primary_metric'] == 'category_equal_macro_average', 'Archived evaluation definition changed')
-    require(round(benchmark['macro']['without_proxy'], 2) == 2.74 and round(benchmark['macro']['with_proxy'], 2) == 2.84, 'Archived aggregate changed')
-    for document in [source, chinese_source]:
-        require(not any(value in document for value in ['Sample micro', '样本微平均', 'Category macro', '类别宏平均', 'primary-row', '2.74', '2.84']), 'Page must display task scores without an aggregate headline or row')
-        require('<tfoot>' not in document, 'An aggregate footer remains')
-        for cid in ['subtitle_edit', 'camera_edit', 'local_add']:
-            highlighted = re.search(r'data-highlight-category="' + cid + r'"[^>]*>(.*?)<span class="benchmark-highlight-note">[^<]*</span>\s*</div>', document, re.S)
-            require(highlighted, 'Missing task improvement highlight')
-            values = next(r for r in benchmark['categories'] if r['id'] == cid)
-            delta = round(values['with_proxy'], 2) - round(values['without_proxy'], 2)
-            require(f'{delta:+.2f}' in highlighted.group(1), 'Incorrect task improvement highlight')
-        require(document.index('id="benchmark"') > max(document.index(f'id="{c["id"]}"') for c in categories), 'Benchmark must follow all showcases')
-        require(document.index('id="benchmark"') < document.index('class="citation-section'), 'Benchmark must precede citation')
-        require('Gemini 2.5' not in document and 'gemini-2.5' not in document, 'Only Gemini 3.1 results should be displayed')
-        require('ProxyEdit-H3' in document and 'Coming soon' in document, 'Release name or Paper status missing')
-        require('November 2026' not in document and '2026年11月' not in document, 'Release date must say this month')
-        require('Read the paper' not in document, 'Hero paper label must be Paper')
-        for r in benchmark['categories']:
-            row = re.search(r'<tr[^>]*data-category="' + r['id'] + r'"[^>]*>(.*?)</tr>', document, re.S)
-            require(row, 'Missing task score row')
-            values = re.findall(r'<td[^>]*>(.*?)</td>', row.group(1), re.S)
-            expected = [f'{r["without_proxy"]:.2f}', f'{r["with_proxy"]:.2f}']
-            require(len(values) == 3 and values[:2] == expected, f'Incorrect published task scores: {r["id"]}')
     require(all("src" not in v and v.get("preload") == "none" for v in chinese_videos), "Chinese videos load eagerly")
-    require("{{" not in source and "{{" not in chinese_source, "Unresolved template copy")
+    require("{{" not in source and "{{" not in chinese_source, "Unresolved template token")
+
     for document, parsed, current_language in [(source, page, "en"), (chinese_source, chinese_page, "zh-CN")]:
         links = [a for tag, a in parsed.elements if tag == "a" and "data-language-page" in a]
         require({a["href"] for a in links} == {"index.html", "zh.html"}, "Language switch missing")
@@ -123,43 +102,69 @@ def main():
                 if url.scheme or url.netloc or not url.path:
                     continue
                 path = (DIST / unquote(url.path)).resolve()
-                require(path.is_relative_to(DIST) and path.is_file(), "Missing language edition asset")
+                require(path.is_relative_to(DIST) and path.is_file(), f"Missing language asset: {url.path}")
+        require(document.index('id="benchmark"') > max(document.index(f'id="{c["id"]}"') for c in categories), "Benchmark must follow showcases")
+        require(document.index('id="benchmark"') < document.index('class="citation-section'), "Benchmark must precede citation")
+        # Ensure deprecated OpenVE prototype labels are gone and ProxyEditor key markers exist
+        require("OpenVE-Bench" not in document, "Deprecated OpenVE-Bench copy still present")
+        require("ProxyEditor" in document and "Wan 3.0" in document and "H3-Open (INT8)" in document, "Core ProxyEditor entities missing")
+        require("3.34" in document and "3.06" in document and "3.02" in document and "2.62" in document, "Core Table 1 numbers missing")
+        # Paper button must NOT say Coming soon; GitHub button MUST say Coming soon
+        paper_btn = re.search(r'<a class="button button-paper"[^>]*>(.*?)</a>', document, re.S)
+        github_btn = re.search(r'<a class="button button-github"[^>]*>(.*?)</a>', document, re.S)
+        require(paper_btn and "Coming soon" not in paper_btn.group(1), "Paper button must serve live PDF without Coming soon")
+        require(github_btn and "Coming soon" in github_btn.group(1), "GitHub button must retain Coming soon status")
 
+    # Benchmark JSON sync
+    require(benchmark == json.loads((DIST / "data/benchmark.json").read_text()), "Published benchmark differs from source")
+    require(benchmark["benchmark"] == "OmniEdit-Bench" and benchmark["tasks_total"] == 690, "Wrong benchmark metadata")
+
+    # Media provenance integrity
+    expected_roles = ["source", "proxy", "h3-open", "wan3", "proxyeditor"]
     for cid, case in provenance["cases"].items():
-        guided = case["conditioning_validation"]["with-proxy"]
-        require(guided["proxy_condition_steps"] == list(range(1, 6)), f"Wrong proxy schedule: {cid}")
-        require(guided["source_condition_steps"] == list(range(1, 21)), f"Wrong source schedule: {cid}")
-        require(guided["actual_sampling_trace_verified"] or (
-            guided.get("conditioning_metadata_verified") and
-            guided.get("schedule_evidence") == "native_conditioning_record"
-        ), f"Unverified early-step evidence: {cid}")
-        if guided.get("conditioning_metadata_verified"):
-            require(guided.get("same_source_reference_verified"), f"Unmatched source reference: {cid}")
-            require(guided["source_reference_sha256"] ==
-                    case["conditioning_validation"]["without-proxy"]["source_reference_sha256"],
-                    f"Source reference hashes differ: {cid}")
-        dimensions = set()
+        roles = [m["role"] for m in case["media"]]
+        require(roles == expected_roles, f"Wrong view roles for {cid}: {roles}")
+        sched = case["proxy_schedule"]
+        require(sched["proxy_condition_steps"] == list(range(1, 6)), f"Wrong proxy schedule: {cid}")
+        require(sched["source_condition_steps"] == list(range(1, 21)), f"Wrong source schedule: {cid}")
         for item in case["media"]:
             video = DIST / item["src"]
-            require(sha256(video.read_bytes()).hexdigest() == item["published_file_sha256"], f"Video changed: {item['src']}")
-            require(item["source_video_packet_sha256"] == item["published_video_packet_sha256"], "Encoded video content changed")
-            require(item["all_encoded_streams_preserved"] and item["faststart"], "Invalid remux")
-            dimensions.add((item["width"], item["height"], item["fps"], item["frames"]))
-            require(item["width"] > 0 and item["height"] > 0 and item["fps"] > 0, "Invalid native media format")
+            require(sha256(video.read_bytes()).hexdigest() == item["published_file_sha256"], f"Video hash mismatch: {item['src']}")
+            require(item["width"] == 960 and item["height"] == 544 and item["fps"] == 24, f"Unexpected video geometry: {item['src']}")
+            require(item["faststart"], f"Missing faststart: {item['src']}")
             poster = item["poster"]
-            require(sha256((DIST / poster["src"]).read_bytes()).hexdigest() == poster["sha256"], "Poster changed")
-        require(len(dimensions) == 1, f"Four views have different formats or timelines: {cid}")
-        width, height, fps, frames = next(iter(dimensions))
-        require(media["cases"][cid].get("fps", 24) == fps, f"Playback FPS differs from source: {cid}")
-        require(abs(media["cases"][cid]["duration"] - frames / fps) < 1e-8, f"Playback timeline differs from source: {cid}")
-    # Runtime artifacts and private infrastructure must never enter the site.
-    private_patterns = [r"/ytech[^\s\"']+", r"\b(?:olp_|gho_)[A-Za-z0-9]{12,}", r"\b(?:sk-|AIza)[A-Za-z0-9_-]{16,}", r"https?://(?:10\.|127\.|localhost)"]
+            require(sha256((DIST / poster["src"]).read_bytes()).hexdigest() == poster["sha256"], f"Poster hash mismatch: {poster['src']}")
+        if case["track"] == "reference":
+            ref = case.get("reference")
+            require(ref and sha256((DIST / ref["src"]).read_bytes()).hexdigest() == ref["sha256"], f"Missing or changed reference image: {cid}")
+
+    # Privacy & GitHub size guards
+    private_patterns = [
+        r"/ytech[^\s\"']+",
+        r"\b(?:olp_|gho_)[A-Za-z0-9]{12,}",
+        r"\b(?:sk-|AIza)[A-Za-z0-9_-]{16,}",
+        r"https?://(?:10\.|127\.|localhost)",
+        r"2987061232@qq\.com",
+    ]
     for path in DIST.rglob("*"):
+        if path.is_file():
+            require(path.stat().st_size < 50 * 1024 * 1024, f"File exceeds 50MB GitHub limit: {path.relative_to(DIST)}")
         if path.suffix in {".html", ".js", ".css", ".json", ".svg"}:
-            text = path.read_text()
-            require(not any(re.search(pattern, text) for pattern in private_patterns), f"Private data in {path.relative_to(DIST)}")
+            body = path.read_text()
+            require(not any(re.search(pattern, body) for pattern in private_patterns), f"Private data leak in {path.relative_to(DIST)}")
+
     size = sum(path.stat().st_size for path in DIST.rglob("*") if path.is_file())
-    print(json.dumps({"languages": ["en", "zh-CN"], "categories": 8, "cases": len(cases), "videos": len(videos), "empty_categories": [c["id"] for c in categories if not c["cases"]], "verified_media": True, "benchmark_repeats": 3, "trained_model_release": "ProxyEdit-H3 / this month", "published_bytes": size, "all_cases_expanded": True}, indent=2))
+    print(json.dumps({
+        "project": "ProxyEditor",
+        "languages": ["en", "zh-CN"],
+        "tracks": len(categories),
+        "cases": len(cases),
+        "videos": len(videos),
+        "paper_pdf_bytes": (DIST / "assets/paper.pdf").stat().st_size,
+        "published_mb": round(size / (1024 * 1024), 2),
+        "verified_media": True,
+        "privacy_clean": True,
+    }, indent=2))
 
 
 if __name__ == "__main__":

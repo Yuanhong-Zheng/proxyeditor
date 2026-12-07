@@ -1,68 +1,114 @@
 {
-  "model": "google/gemini-3.1-pro-preview",
-  "temperature": 0.7,
-  "repeats_per_video": 3,
-  "primary_metric": "category_equal_macro_average",
-  "categories": [
+  "benchmark": "OmniEdit-Bench",
+  "tasks_total": 690,
+  "tracks": {
+    "spatial": 240,
+    "temporal": 200,
+    "reasoning": 50,
+    "reference": 200
+  },
+  "evaluator": "google/gemini-3.1-pro-preview",
+  "cross_family_judge": {
+    "model": "GPT-6.2-Sol",
+    "pearson_r": 0.996
+  },
+  "scale": "0-5",
+  "training_corpus": {
+    "name": "ProxyTemp-5K",
+    "clips": 5352,
+    "tracks": ["temporal"],
+    "curation_cost_usd": 0.336
+  },
+  "inference": {
+    "backbone": "MiniMax-H3 (INT8)",
+    "lora_rank": 32,
+    "steps": 20,
+    "proxy_steps": 5,
+    "shift": 12.0,
+    "resolution": "960x544",
+    "fps": 24,
+    "proxy_cost_usd": 0.280,
+    "full_scene_cost_usd": 5.65,
+    "cost_reduction": "20.2x",
+    "first_pass_rate": 58.7,
+    "overall_pass_rate": 92.9
+  },
+  "highlights": [
     {
-      "id": "global_style",
-      "label": "Global style",
-      "without_proxy": 2.4284242424242426,
-      "with_proxy": 2.3798181818181816
+      "id": "temporal",
+      "value": "+93.2%",
+      "delta": "1.30 → 2.51",
+      "tag": "in_domain"
     },
     {
-      "id": "local_change",
-      "label": "Local change",
-      "without_proxy": 3.3924561403508773,
-      "with_proxy": 3.3881871345029237
+      "id": "reasoning",
+      "value": "+45.8%",
+      "delta": "1.98 → 2.88",
+      "tag": "zero_shot"
     },
     {
-      "id": "background_change",
-      "label": "Background change",
-      "without_proxy": 2.388840579710145,
-      "with_proxy": 2.422608695652174
+      "id": "reference",
+      "value": "+25.1%",
+      "delta": "2.77 → 3.47",
+      "tag": "zero_shot"
     },
     {
-      "id": "local_remove",
-      "label": "Object removal",
-      "without_proxy": 2.3983673469387754,
-      "with_proxy": 2.056394557823129
-    },
-    {
-      "id": "local_add",
-      "label": "Object addition",
-      "without_proxy": 2.403388888888889,
-      "with_proxy": 2.6843333333333335
-    },
-    {
-      "id": "creative_edit",
-      "label": "Creative edit",
-      "without_proxy": 3.469102564102564,
-      "with_proxy": 3.327820512820513
-    },
-    {
-      "id": "camera_edit",
-      "label": "Camera edit",
-      "without_proxy": 2.4415384615384617,
-      "with_proxy": 2.888888888888889
-    },
-    {
-      "id": "subtitle_edit",
-      "label": "Text and subtitles",
-      "without_proxy": 2.9973737373737372,
-      "with_proxy": 3.563131313131313
+      "id": "cost",
+      "value": "20.2×",
+      "delta": "$5.65 → $0.28",
+      "tag": "compiler"
     }
   ],
-  "macro": {
-    "without_proxy": 2.7399364951659617,
-    "with_proxy": 2.8388978272463072
-  },
-  "source_evidence_sha256": "29d929c9918b9707174c673601ca4487c54f0a82fa6e76dc6481c609ddfc9556",
-  "generation": {
-    "source_steps": 20,
-    "proxy_steps": 5,
-    "seed": 42,
-    "steps": 20,
-    "training_free": true
-  }
+  "main_table": [
+    {
+      "group": "closed_source",
+      "rows": [
+        {"id": "grok-imagine", "name": "Grok Imagine", "overall": 1.22, "spatial": 2.59, "temporal": 0.75, "reasoning": 0.90, "reference": 0.66},
+        {"id": "runway-aleph", "name": "Runway Aleph", "overall": 1.33, "spatial": 2.71, "temporal": 0.83, "reasoning": 1.02, "reference": 0.76},
+        {"id": "seedance-2-0", "name": "Seedance 2.0", "overall": 1.87, "spatial": 2.85, "temporal": 1.26, "reasoning": 1.49, "reference": null},
+        {"id": "kling-v3-omni", "name": "KlingV3-Omni", "overall": 1.89, "spatial": 2.98, "temporal": 0.93, "reasoning": 1.15, "reference": 2.50},
+        {"id": "wan-2-7-edit", "name": "Wan2.7-Edit", "overall": 2.12, "spatial": 3.49, "temporal": 1.45, "reasoning": 1.23, "reference": 2.32},
+        {"id": "seedance-2-5", "name": "Seedance 2.5", "overall": 2.56, "spatial": 3.72, "temporal": 1.31, "reasoning": 1.60, "reference": 2.63},
+        {"id": "wan-3-0", "name": "Wan 3.0", "overall": 3.02, "spatial": 4.09, "temporal": 2.09, "reasoning": 1.67, "reference": 3.00},
+        {"id": "h3-proprietary", "name": "H3-Proprietary", "overall": 3.06, "spatial": 3.94, "temporal": 2.00, "reasoning": 2.50, "reference": 3.37}
+      ]
+    },
+    {
+      "group": "open_source",
+      "rows": [
+        {"id": "videocof", "name": "VideoCoF", "overall": 0.91, "spatial": 1.28, "temporal": 0.58, "reasoning": 0.45, "reference": null},
+        {"id": "kiwi-edit", "name": "Kiwi-Edit", "overall": 1.45, "spatial": 2.15, "temporal": 0.82, "reasoning": 0.66, "reference": 1.39},
+        {"id": "joyai-video-edit-1-1", "name": "JoyAI-Video-Edit 1.1", "overall": 2.03, "spatial": 3.02, "temporal": 0.85, "reasoning": 1.36, "reference": 2.57}
+      ]
+    },
+    {
+      "group": "open_weight_h3",
+      "rows": [
+        {"id": "h3-open", "name": "H3-Open (INT8)", "overall": 2.62, "spatial": 3.76, "temporal": 1.30, "reasoning": 1.98, "reference": 2.77},
+        {"id": "proxyeditor", "name": "ProxyEditor (Ours)", "ours": true, "overall": 3.34, "spatial": 4.03, "temporal": 2.51, "reasoning": 2.88, "reference": 3.47}
+      ]
+    }
+  ],
+  "ablations": [
+    {
+      "group": "adaptation",
+      "rows": [
+        {"id": "ab-base", "name": "H3-Open (Unadapted, No Proxy)", "overall": 2.62, "spatial": 3.76, "temporal": 1.30, "reasoning": 1.98, "reference": 2.77, "cost": "$0.00"},
+        {"id": "ab-tf", "name": "H3-Open + Proxy (Training-Free)", "overall": 2.77, "spatial": 3.66, "temporal": 1.92, "reasoning": 1.98, "reference": 3.07, "cost": "$0.28"},
+        {"id": "ab-lora", "name": "No-Proxy LoRA (ProxyTemp-5K)", "overall": 3.03, "spatial": 3.95, "temporal": 2.12, "reasoning": 2.18, "reference": 3.04, "cost": "$0.00"},
+        {"id": "ab-ours", "name": "ProxyEditor (LoRA + Proxy, Ours)", "ours": true, "overall": 3.34, "spatial": 4.03, "temporal": 2.51, "reasoning": 2.88, "reference": 3.47, "cost": "$0.28"}
+      ]
+    },
+    {
+      "group": "scope",
+      "rows": [
+        {"id": "ab-fullscene", "name": "Full-Scene 3D Proxy (Unconstrained)", "overall": 3.37, "spatial": 4.07, "temporal": 2.60, "reasoning": 2.33, "reference": 3.58, "cost": "$5.65"},
+        {"id": "ab-editlocal", "name": "Edit-Local 3D Proxy (Ours)", "ours": true, "overall": 3.34, "spatial": 4.03, "temporal": 2.51, "reasoning": 2.88, "reference": 3.47, "cost": "$0.28"}
+      ]
+    }
+  ],
+  "schedule_ablation": [
+    {"id": "sched-full", "name": "Full-Step (20/20)", "overall": 3.38, "accuracy": 3.74, "preservation": 3.96, "realism": 3.61, "consistency": 4.01},
+    {"id": "sched-early", "name": "Early-Step (5/20, Ours)", "ours": true, "overall": 3.34, "accuracy": 3.65, "preservation": 4.15, "realism": 3.76, "consistency": 4.16}
+  ]
 }

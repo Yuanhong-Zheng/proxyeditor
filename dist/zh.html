@@ -4,37 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f8f3">
-  <title>代码引导的视频编辑 · Yuanhong Zheng</title>
-  <meta name="description" content="以可执行代理明确视频编辑方案。浏览 15 组精选案例，对比原视频、代理和两组 H3 生成结果。">
+  <title>ProxyEditor · 基于编辑局部可执行三维代理的任务无关视频编辑</title>
+  <meta name="description" content="ProxyEditor 通过编辑局部可执行三维代理将开放世界时空规划与像素渲染解耦。在 OmniEdit-Bench 上浏览 12 组五路同步视频对比（含 H3-Open INT8 与 Wan 3.0）。">
   <link rel="canonical" href="https://yuanhong-zheng.github.io/code-guided-video-editing/zh.html">
   <link rel="alternate" hreflang="en" href="https://yuanhong-zheng.github.io/code-guided-video-editing/">
   <link rel="alternate" hreflang="zh-CN" href="https://yuanhong-zheng.github.io/code-guided-video-editing/zh.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="代码引导的视频编辑：以源视频为依据的可执行代理">
-  <meta property="og:description" content="原视频、可执行代理与生成结果。通过四路同步视频，展示八类视频编辑任务。">
+  <meta property="og:title" content="ProxyEditor：基于编辑局部可执行三维代理的任务无关视频编辑">
+  <meta property="og:description" content="编辑局部三维代理编译器（$0.28/条，降本 20.2 倍）+ 单轨训练结构流渲染器，零样本泛化并超越闭源商业视频编辑模型。">
   <meta property="og:image" content="https://yuanhong-zheng.github.io/code-guided-video-editing/assets/social.jpg">
   <meta property="og:url" content="https://yuanhong-zheng.github.io/code-guided-video-editing/zh.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=84d0009c10c6">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2a10664247a1">
-  <script type="application/json" id="ui-copy">{"play": "播放", "pause": "暂停", "playAll": "播放全部四路视频", "pauseAll": "暂停全部四路视频", "timeUnit": "秒", "clipboardSuccess": "BibTeX 已复制到剪贴板", "clipboardError": "当前浏览器无法访问剪贴板"}</script>
-  <script src="app.js?v=5a2d13a8a438" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3409bd44923b">
+  <script type="application/json" id="ui-copy">{"play": "播放", "pause": "暂停", "playAll": "播放全部五路视频", "pauseAll": "暂停全部五路视频", "timeUnit": "秒", "clipboardSuccess": "BibTeX 已复制到剪贴板", "clipboardError": "当前浏览器无法访问剪贴板"}</script>
+  <script src="app.js?v=5ee22f01ae34" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#results">跳至视频对比</a>
   <header class="site-header">
     <nav class="nav-shell" aria-label="主导航">
-      <a class="wordmark" href="#top" aria-label="代码引导的视频编辑首页">
+      <a class="wordmark" href="#top" aria-label="ProxyEditor 首页">
         <img src="assets/project-logo.svg?v=84d0009c10c6" width="36" height="36" alt="" aria-hidden="true">
-        <span>可执行代理 <b>代码引导的视频编辑</b></span>
+        <span>PROXYEDITOR <b>编辑局部三维代理</b></span>
       </a>
       <div class="nav-links">
-        <a href="#method">方法概览</a>
-        <a href="#results">案例展示</a>
-        <a href="#benchmark">评测结果</a>
-        <a class="nav-paper" href="assets/paper.pdf?v=3db26fb5cc33" target="_blank" rel="noopener">论文 <span aria-hidden="true">↗</span></a>
+        <a href="#method">方法原理</a>
+        <a href="#results">对比展示</a>
+        <a href="#benchmark">基准评测</a>
+        <a class="nav-paper" href="assets/paper.pdf?v=404f028232f6" target="_blank" rel="noopener">论文 <span aria-hidden="true">↗</span></a>
         <div class="language-switch" role="group" aria-label="语言切换"><a href="index.html" data-language-page="index.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a><a href="zh.html" data-language-page="zh.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换为中文" aria-current="page">中文</a></div>
       </div>
     </nav>
@@ -42,773 +42,905 @@
 
   <main id="top">
     <section class="hero">
-      <div class="hero-kicker"><span></span> 无需训练的视频编辑项目</div>
-      <h1>基于<em>源视频可执行代理</em>的<br>代码引导视频编辑</h1>
+      <div class="hero-kicker"><span></span> 开源权重视频编辑 · 单轨训练，零样本跨域泛化</div>
+      <h1>ProxyEditor：基于<em>编辑局部三维代理</em>的<br>任务无关视频编辑</h1>
       <div class="author-line"><a href="https://github.com/Yuanhong-Zheng">Yuanhong Zheng</a><span>北京大学</span></div>
-      <p class="hero-description">把编辑指令变成可查看、可修改的方案。<br class="desktop-break"> 用场景程序明确编辑内容，再由视频模型生成最终画面。</p>
+      <p class="hero-description">将开放世界时空规划与像素合成解耦。<br class="desktop-break"> 编辑局部代理编译器以 $0.28/条（降本 20.2 倍）生成极简三维蓝图；仅在时序数据集 ProxyTemp-5K 上微调的开源 INT8 MiniMax-H3 即可零样本泛化至推理、参考图与空间任务，并超越闭源商业编辑模型。</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#results">查看案例 <span aria-hidden="true">↓</span></a>
-        <a class="button button-paper" href="assets/paper.pdf?v=3db26fb5cc33" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z"/><path d="M12 2v5h4M8 10h5M8 13h5"/></svg> Paper <span class="paper-status">Coming soon</span></a>
-        <a class="button button-github" href="https://github.com/Yuanhong-Zheng/code-guided-video-editing-code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub <span class="button-status">Coming soon</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="#results">查看对比案例 <span aria-hidden="true">↓</span></a>
+        <a class="button button-paper" href="assets/paper.pdf?v=404f028232f6" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z"/><path d="M12 2v5h4M8 10h5M8 13h5"/></svg> Paper <span class="paper-badge">预印本 PDF</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-github" href="https://github.com/Yuanhong-Zheng/code-guided-video-editing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub <span class="button-status">Coming soon</span><span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-facts" aria-label="展示内容">
-        <span><b>8</b> 类编辑任务</span><i></i><span><b>15</b> 组精选对比</span><i></i><span><b>4</b> 路同步视频</span>
+      <div class="hero-facts" aria-label="评测亮点">
+        <span><b>4</b> 大 OmniEdit 赛道</span><i></i>
+        <span><b>12</b> 组五路同步对比</span><i></i>
+        <span><b>5</b> 路同帧对齐视图</span><i></i>
+        <span><b>3.34</b> 综合均分（超越 H3 闭源 3.06 · Wan 3.0 3.02）</span>
       </div>
     </section>
 
     <section id="method" class="method-section container" aria-labelledby="method-title">
       <div class="method-intro">
-        <div><p class="eyebrow">方法概览</p><h2 id="method-title">看得见的方案。<br>可编辑的程序。</h2></div>
+        <div><p class="eyebrow">方法架构</p><h2 id="method-title">三维代码做规划。<br>一次学习，跨任务渲染。</h2></div>
         <div class="method-copy">
-          <p>Video2Code 估计源视频的场景；next-code prediction 将编辑要求表达为后继程序；Code2Video 执行修改后的程序，渲染代理并引导视频生成。</p>
-          <p>当前无需训练的原型在同一个编程代理会话中联合完成场景重建和程序编辑。冻结的视频模型同时接收原视频与编辑后的代理，代理仅在前 5 个去噪步骤中参与引导。</p>
-          <a class="text-link" href="assets/paper.pdf?v=3db26fb5cc33" target="_blank" rel="noopener">阅读论文中的方法说明 <span aria-hidden="true">↗</span></a>
+          <p>第一阶段（编辑局部代理编译器）不在中性画布上重建整座静态场景，而是仅针对被编辑主体、物理接触与目标几何执行“规划—编译审计—渲染—成对校验与精确补丁”流程，相比全场景重建将代理成本降低 20.2 倍（$5.65 → $0.28/条），视觉校验通过率达 92.9%。</p>
+          <p>第二阶段（结构流渲染器）在开源 INT8 MiniMax-H3 上接入轻量级 rank-32 LoRA，仅在单轨时序语料 ProxyTemp-5K（5,352 条）上训练。采样时仅在前 5/20 步注入三维代理确定宏观几何与运动，原视频全程参与去噪，确保写实画质与源画面忠实保留。</p>
+          <a class="text-link" href="assets/paper.pdf?v=404f028232f6" target="_blank" rel="noopener">阅读完整预印本论文 PDF <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <figure class="method-figure" id="method-figure">
-        <a class="method-figure-image" title="以高清矢量 PDF 查看方法图" href="assets/method-overview.pdf?v=0fcca5e47678" target="_blank" rel="noopener" aria-label="以高清矢量 PDF 查看方法图">
-          <img src="assets/method-overview.webp?v=7d7e102227bb" width="3000" height="1588" loading="lazy" decoding="async" alt="以添加挂钟为例的三阶段方法图：原视频、关闭新增挂钟得到的源代理预览、程序修改、编辑后代理和最终视频。蓝色源视频与赭色代理路径进入语义和 VAE 参考编码器；原视频在全部 20 步中参与，代理在第 5 步后退出。">
+      <figure class="method-figure figure-card" id="method-figure">
+        <a class="method-figure-image" title="以高清矢量 PDF 查看 ProxyEditor 方法架构图" href="assets/method-overview.pdf?v=0576a4c7ff3b" target="_blank" rel="noopener" aria-label="以高清矢量 PDF 查看 ProxyEditor 方法架构图">
+          <img src="assets/method-overview.webp?v=161142dc8a58" width="2600" height="1050" loading="lazy" decoding="async" alt="ProxyEditor 两阶段方法架构图：第一阶段编辑局部代理编译器基于带坐标标尺的源视频帧完成规划、借助可复用三维模块库编译与范围审计、渲染局部三维代理，并通过成对帧视觉检验与精确差异补丁迭代修复（$5.65 降至 $0.28/条，降低 20.2 倍）；第二阶段在开源 INT8 MiniMax-H3 上通过 ProxyTemp-5K 单轨微调轻量级 LoRA，采用前 5 步代理引导与全程源视频条件，实现零样本跨域泛化。">
         </a>
       </figure>
     </section>
 
     <section id="results" class="results-section">
       <div class="section-intro container">
-        <div><p class="eyebrow">查看编辑效果，检查代理方案</p><h2>同一编辑指令，四路视频对比。</h2></div>
-        <p>原视频、可执行代理，以及两组使用相同参数的 H3 输出。<br>所有任务均在下方展开，向下滚动即可观看对比。</p>
+        <div><p class="eyebrow">OMNIEDIT-BENCH 实拍案例对比</p><h2>五路同步视频，覆盖四大视觉赛道。</h2></div>
+        <p>并排展示原视频、编辑局部三维代理、无代理基线 H3-Open (INT8)、商业闭源 Wan 3.0 与 ProxyEditor。<br>向下滚动即可浏览域内时序编辑及零样本推理、参考图与空间对比。</p>
       </div>
       <div class="comparison-key container">
         <span><i class="dot-source"></i> 原视频</span>
-        <span><i class="dot-proxy"></i> 可执行代理</span>
-        <span><i class="dot-baseline"></i> 无代理</span>
-        <span><i class="dot-guided"></i> 有代理 <small>前 5 步引导</small></span>
+        <span><i class="dot-proxy"></i> 编辑局部三维代理</span>
+        <span><i class="dot-baseline"></i> H3-Open (INT8) <small class="tag-neutral">无代理基线</small></span>
+        <span><i class="dot-wan"></i> Wan 3.0 <small class="tag-commercial">商业闭源</small></span>
+        <span><i class="dot-guided"></i> ProxyEditor（本文） <small>前 5/20 步</small></span>
       </div>
-      <section class="task-section container" id="camera_edit" aria-labelledby="task-camera_edit">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">01</span><div><h2 id="task-camera_edit">镜头编辑</h2><p>在合成最终视频前，先将目标构图呈现出来。</p></div></div>
-          <article class="case-card" id="case-0350" data-case-id="0350" data-duration="5.04166667" data-fps="24" aria-labelledby="title-0350">
-    <div class="case-heading"><h3 id="title-0350">钟楼的更宽视角</h3><a class="case-id" href="#case-0350" aria-label="跳转至案例 0350">案例 0350 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>将钟楼画面改为全景构图。</p>
+      <section class="task-section container" id="temporal" aria-labelledby="task-temporal">
+          <div class="task-heading">
+            <span class="task-number" aria-hidden="true">01</span>
+            <div>
+              <div class="task-title-row"><h2 id="task-temporal">时序编辑（Temporal）</h2><span class="track-badge">域内任务 · 仅在 ProxyTemp-5K 训练</span></div>
+              <p>通过关键帧三维时序、连续尺度变化与弯曲运动轨迹精确编排跨秒级动态，同时完整保留未编辑场景。</p>
+            </div>
+          </div>
+          <article class="case-card" id="case-te-delay" data-case-id="te-delay" data-benchmark-id="Te_Temporal_delay_02" data-duration="10.00000000" data-fps="24" aria-labelledby="title-te-delay">
+    <div class="case-heading">
+      <h3 id="title-te-delay">延迟女孩在课堂上的举手动作</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Te_Temporal_delay_02</span>
+        <a class="case-id" href="#case-te-delay" aria-label="跳转至案例 te-delay">#te-delay ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>让视频中的女孩延迟几秒再举手回答问题。</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0350/source.jpg" alt="原视频: 钟楼的更宽视角" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0350/source.mp4" aria-label="原视频: 钟楼的更宽视角" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0350/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 钟楼的更宽视角" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-delay/source.jpg" alt="原视频: 延迟女孩在课堂上的举手动作" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/source.mp4" aria-label="原视频: 延迟女孩在课堂上的举手动作" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 延迟女孩在课堂上的举手动作" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0350/proxy.jpg" alt="可执行代理: 钟楼的更宽视角" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0350/proxy.mp4" aria-label="可执行代理: 钟楼的更宽视角" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0350/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 钟楼的更宽视角" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-delay/proxy.jpg" alt="编辑局部三维代理: 延迟女孩在课堂上的举手动作" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/proxy.mp4" aria-label="编辑局部三维代理: 延迟女孩在课堂上的举手动作" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 延迟女孩在课堂上的举手动作" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0350/without-proxy.jpg" alt="无代理: 钟楼的更宽视角" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0350/without-proxy.mp4" aria-label="无代理: 钟楼的更宽视角" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0350/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 钟楼的更宽视角" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-delay/h3-open.jpg" alt="H3-Open (INT8): 延迟女孩在课堂上的举手动作" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/h3-open.mp4" aria-label="H3-Open (INT8): 延迟女孩在课堂上的举手动作" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 延迟女孩在课堂上的举手动作" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0350/with-proxy.jpg" alt="有代理: 钟楼的更宽视角" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0350/with-proxy.mp4" aria-label="有代理: 钟楼的更宽视角" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0350/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 钟楼的更宽视角" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-delay/wan3.jpg" alt="Wan 3.0: 延迟女孩在课堂上的举手动作" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/wan3.mp4" aria-label="Wan 3.0: 延迟女孩在课堂上的举手动作" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 延迟女孩在课堂上的举手动作" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/te-delay/proxyeditor.jpg" alt="ProxyEditor（本文）: 延迟女孩在课堂上的举手动作" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 延迟女孩在课堂上的举手动作" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 延迟女孩在课堂上的举手动作" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0350 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="5.04166667" value="0" step="0.04166667" aria-label="调整案例 0350 全部四路视频的进度">
-      <span class="time-label">0.0 / 5.0 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 te-delay 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="调整案例 te-delay 全部五路视频进度">
+      <span class="time-label">0.0 / 10.0 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果的构图仍接近源视频。代理引导结果展示了更多周围场景。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">H3-Open (INT8) 与 Wan 3.0 均仍在原始时刻举手；ProxyEditor 严格跟随延迟后的三维手臂轨迹，同时完整保持白板、讲师与同班同学。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
-<article class="case-card" id="case-0355" data-case-id="0355" data-duration="5.04166667" data-fps="24" aria-labelledby="title-0355">
-    <div class="case-heading"><h3 id="title-0355">帆船周围的更多海面</h3><a class="case-id" href="#case-0355" aria-label="跳转至案例 0355">案例 0355 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>扩大取景范围，同时保留帆船。</p>
+<article class="case-card" id="case-te-growth" data-case-id="te-growth" data-benchmark-id="Te_Gradual_state_change_10" data-duration="9.08333333" data-fps="24" aria-labelledby="title-te-growth">
+    <div class="case-heading">
+      <h3 id="title-te-growth">舞蹈课旋转中从女孩渐变为年轻女性</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Te_Gradual_state_change_10</span>
+        <a class="case-id" href="#case-te-growth" aria-label="跳转至案例 te-growth">#te-growth ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>小女孩跟随老师原地旋转时，逐渐成长为一名优雅的年轻女性。</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0355/source.jpg" alt="原视频: 帆船周围的更多海面" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0355/source.mp4" aria-label="原视频: 帆船周围的更多海面" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0355/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 帆船周围的更多海面" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-growth/source.jpg" alt="原视频: 舞蹈课旋转中从女孩渐变为年轻女性" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/source.mp4" aria-label="原视频: 舞蹈课旋转中从女孩渐变为年轻女性" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 舞蹈课旋转中从女孩渐变为年轻女性" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0355/proxy.jpg" alt="可执行代理: 帆船周围的更多海面" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0355/proxy.mp4" aria-label="可执行代理: 帆船周围的更多海面" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0355/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 帆船周围的更多海面" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-growth/proxy.jpg" alt="编辑局部三维代理: 舞蹈课旋转中从女孩渐变为年轻女性" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/proxy.mp4" aria-label="编辑局部三维代理: 舞蹈课旋转中从女孩渐变为年轻女性" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 舞蹈课旋转中从女孩渐变为年轻女性" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0355/without-proxy.jpg" alt="无代理: 帆船周围的更多海面" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0355/without-proxy.mp4" aria-label="无代理: 帆船周围的更多海面" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0355/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 帆船周围的更多海面" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-growth/h3-open.jpg" alt="H3-Open (INT8): 舞蹈课旋转中从女孩渐变为年轻女性" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/h3-open.mp4" aria-label="H3-Open (INT8): 舞蹈课旋转中从女孩渐变为年轻女性" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 舞蹈课旋转中从女孩渐变为年轻女性" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0355/with-proxy.jpg" alt="有代理: 帆船周围的更多海面" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0355/with-proxy.mp4" aria-label="有代理: 帆船周围的更多海面" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0355/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 帆船周围的更多海面" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-growth/wan3.jpg" alt="Wan 3.0: 舞蹈课旋转中从女孩渐变为年轻女性" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/wan3.mp4" aria-label="Wan 3.0: 舞蹈课旋转中从女孩渐变为年轻女性" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 舞蹈课旋转中从女孩渐变为年轻女性" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.70 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/te-growth/proxyeditor.jpg" alt="ProxyEditor（本文）: 舞蹈课旋转中从女孩渐变为年轻女性" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 舞蹈课旋转中从女孩渐变为年轻女性" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 舞蹈课旋转中从女孩渐变为年轻女性" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0355 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="5.04166667" value="0" step="0.04166667" aria-label="调整案例 0355 全部四路视频的进度">
-      <span class="time-label">0.0 / 5.0 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 te-growth 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="9.08333333" value="0" step="0.04166667" aria-label="调整案例 te-growth 全部五路视频进度">
+      <span class="time-label">0.0 / 9.1 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果仍采用近景构图，船帆被裁切。代理引导结果展示了完整帆船和更多周围海面。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">H3-Open (INT8) 与 Wan 3.0 均未能呈现成长变化；在连续生长的关节三维代理引导下，ProxyEditor 平滑完成了身高与体态演变，并保持同步旋转。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
-        </section>
-<section class="task-section container" id="local_add" aria-labelledby="task-local_add">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">02</span><div><h2 id="task-local_add">物体添加</h2><p>为原有镜头中的新增物体明确位置、尺度和行为。</p></div></div>
-          <article class="case-card" id="case-0246" data-case-id="0246" data-duration="3.20833333" data-fps="24" aria-labelledby="title-0246">
-    <div class="case-heading"><h3 id="title-0246">添加海鸥，保留帆船</h3><a class="case-id" href="#case-0246" aria-label="跳转至案例 0246">案例 0246 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>在左上方天空中添加一只飞翔的海鸥。</p>
+<article class="case-card" id="case-te-trajectory" data-case-id="te-trajectory" data-benchmark-id="Te_Motion_trajectory_change_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-te-trajectory">
+    <div class="case-heading">
+      <h3 id="title-te-trajectory">让海滩跑者沿弧线转向奔向海浪</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Te_Motion_trajectory_change_06</span>
+        <a class="case-id" href="#case-te-trajectory" aria-label="跳转至案例 te-trajectory">#te-trajectory ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>男子沿着一条弯曲轨迹跑向海浪。</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0246/source.jpg" alt="原视频: 添加海鸥，保留帆船" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0246/source.mp4" aria-label="原视频: 添加海鸥，保留帆船" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0246/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 添加海鸥，保留帆船" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-trajectory/source.jpg" alt="原视频: 让海滩跑者沿弧线转向奔向海浪" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/source.mp4" aria-label="原视频: 让海滩跑者沿弧线转向奔向海浪" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 让海滩跑者沿弧线转向奔向海浪" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0246/proxy.jpg" alt="可执行代理: 添加海鸥，保留帆船" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0246/proxy.mp4" aria-label="可执行代理: 添加海鸥，保留帆船" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0246/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 添加海鸥，保留帆船" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-trajectory/proxy.jpg" alt="编辑局部三维代理: 让海滩跑者沿弧线转向奔向海浪" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/proxy.mp4" aria-label="编辑局部三维代理: 让海滩跑者沿弧线转向奔向海浪" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 让海滩跑者沿弧线转向奔向海浪" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0246/without-proxy.jpg" alt="无代理: 添加海鸥，保留帆船" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0246/without-proxy.mp4" aria-label="无代理: 添加海鸥，保留帆船" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0246/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 添加海鸥，保留帆船" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-trajectory/h3-open.jpg" alt="H3-Open (INT8): 让海滩跑者沿弧线转向奔向海浪" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/h3-open.mp4" aria-label="H3-Open (INT8): 让海滩跑者沿弧线转向奔向海浪" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 让海滩跑者沿弧线转向奔向海浪" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0246/with-proxy.jpg" alt="有代理: 添加海鸥，保留帆船" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0246/with-proxy.mp4" aria-label="有代理: 添加海鸥，保留帆船" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0246/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 添加海鸥，保留帆船" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/te-trajectory/wan3.jpg" alt="Wan 3.0: 让海滩跑者沿弧线转向奔向海浪" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/wan3.mp4" aria-label="Wan 3.0: 让海滩跑者沿弧线转向奔向海浪" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 让海滩跑者沿弧线转向奔向海浪" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.85 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/te-trajectory/proxyeditor.jpg" alt="ProxyEditor（本文）: 让海滩跑者沿弧线转向奔向海浪" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 让海滩跑者沿弧线转向奔向海浪" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 让海滩跑者沿弧线转向奔向海浪" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0246 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="3.20833333" value="0" step="0.04166667" aria-label="调整案例 0246 全部四路视频的进度">
-      <span class="time-label">0.0 / 3.2 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 te-trajectory 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="调整案例 te-trajectory 全部五路视频进度">
+      <span class="time-label">0.0 / 10.0 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果添加了鸟，却移除了原有帆船。代理引导结果添加了海鸥，同时保留帆船和岩石海岸。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
-  </article>
-<article class="case-card" id="case-0294" data-case-id="0294" data-duration="3.08333333" data-fps="24" aria-labelledby="title-0294">
-    <div class="case-heading"><h3 id="title-0294">落日海滩上的海鸥</h3><a class="case-id" href="#case-0294" aria-label="跳转至案例 0294">案例 0294 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>在岸边附近添加一只站立的海鸥。</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0294/source.jpg" alt="原视频: 落日海滩上的海鸥" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0294/source.mp4" aria-label="原视频: 落日海滩上的海鸥" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0294/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 落日海滩上的海鸥" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0294/proxy.jpg" alt="可执行代理: 落日海滩上的海鸥" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0294/proxy.mp4" aria-label="可执行代理: 落日海滩上的海鸥" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0294/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 落日海滩上的海鸥" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0294/without-proxy.jpg" alt="无代理: 落日海滩上的海鸥" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0294/without-proxy.mp4" aria-label="无代理: 落日海滩上的海鸥" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0294/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 落日海滩上的海鸥" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0294/with-proxy.jpg" alt="有代理: 落日海滩上的海鸥" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0294/with-proxy.mp4" aria-label="有代理: 落日海滩上的海鸥" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0294/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 落日海滩上的海鸥" title="打开此视频">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0294 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="3.08333333" value="0" step="0.04166667" aria-label="调整案例 0294 全部四路视频的进度">
-      <span class="time-label">0.0 / 3.1 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
-    </div>
-    <p class="case-observation">无代理结果将海滩全景变成了鸟的特写。代理引导结果在沙滩上添加海鸥，同时保留落日和宽阔构图。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
-  </article>
-        </section>
-<section class="task-section container" id="local_change" aria-labelledby="task-local_change">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">03</span><div><h2 id="task-local_change">局部修改</h2><p>明确需要修改的内容，并为场景其余部分提供持续参考。</p></div></div>
-          <article class="case-card" id="case-0068" data-case-id="0068" data-duration="3.50000000" data-fps="24" aria-labelledby="title-0068">
-    <div class="case-heading"><h3 id="title-0068">保持原追车视角的装甲车</h3><a class="case-id" href="#case-0068" aria-label="跳转至案例 0068">案例 0068 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>将汽车替换为哑光绿色军用装甲车，保留其位置和姿态。</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0068/source.jpg" alt="原视频: 保持原追车视角的装甲车" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0068/source.mp4" aria-label="原视频: 保持原追车视角的装甲车" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0068/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 保持原追车视角的装甲车" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0068/proxy.jpg" alt="可执行代理: 保持原追车视角的装甲车" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0068/proxy.mp4" aria-label="可执行代理: 保持原追车视角的装甲车" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0068/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 保持原追车视角的装甲车" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0068/without-proxy.jpg" alt="无代理: 保持原追车视角的装甲车" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0068/without-proxy.mp4" aria-label="无代理: 保持原追车视角的装甲车" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0068/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 保持原追车视角的装甲车" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0068/with-proxy.jpg" alt="有代理: 保持原追车视角的装甲车" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0068/with-proxy.mp4" aria-label="有代理: 保持原追车视角的装甲车" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0068/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 保持原追车视角的装甲车" title="打开此视频">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0068 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="3.50000000" value="0" step="0.04166667" aria-label="调整案例 0068 全部四路视频的进度">
-      <span class="time-label">0.0 / 3.5 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
-    </div>
-    <p class="case-observation">无代理结果让车辆转向镜头，并丢失了游戏界面。代理引导结果保留了后方追车视角、路线显示和解说者画中画。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
-  </article>
-<article class="case-card" id="case-0063" data-case-id="0063" data-duration="2.58333333" data-fps="24" aria-labelledby="title-0063">
-    <div class="case-heading"><h3 id="title-0063">换一张桌子，保留原办公室</h3><a class="case-id" href="#case-0063" aria-label="跳转至案例 0063">案例 0063 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>将办公桌替换为质朴的农舍风格木桌。</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0063/source.jpg" alt="原视频: 换一张桌子，保留原办公室" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0063/source.mp4" aria-label="原视频: 换一张桌子，保留原办公室" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0063/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 换一张桌子，保留原办公室" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0063/proxy.jpg" alt="可执行代理: 换一张桌子，保留原办公室" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0063/proxy.mp4" aria-label="可执行代理: 换一张桌子，保留原办公室" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0063/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 换一张桌子，保留原办公室" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0063/without-proxy.jpg" alt="无代理: 换一张桌子，保留原办公室" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0063/without-proxy.mp4" aria-label="无代理: 换一张桌子，保留原办公室" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0063/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 换一张桌子，保留原办公室" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0063/with-proxy.jpg" alt="有代理: 换一张桌子，保留原办公室" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0063/with-proxy.mp4" aria-label="有代理: 换一张桌子，保留原办公室" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0063/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 换一张桌子，保留原办公室" title="打开此视频">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0063 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="2.58333333" value="0" step="0.04166667" aria-label="调整案例 0063 全部四路视频的进度">
-      <span class="time-label">0.0 / 2.6 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
-    </div>
-    <p class="case-observation">无代理结果移除了叠放的文件托盘，并替换了黑色办公椅。代理引导结果修改了桌子，同时保留这两件原有物品。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">H3-Open (INT8) 仍沿海岸线直跑，Wan 3.0 改变了原始海滩场景且依旧平行海岸奔跑；ProxyEditor 自然转向海浪并保持原始光影与湿沙滩倒影。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
         </section>
-<section class="task-section container" id="local_remove" aria-labelledby="task-local_remove">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">04</span><div><h2 id="task-local_remove">物体移除</h2><p>先渲染移除目标物体后的场景，再由视频模型实现最终效果。</p></div></div>
-          <article class="case-card" id="case-0211" data-case-id="0211" data-duration="2.16666667" data-fps="24" aria-labelledby="title-0211">
-    <div class="case-heading"><h3 id="title-0211">移除钢琴周围的键盘</h3><a class="case-id" href="#case-0211" aria-label="跳转至案例 0211">案例 0211 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>移除钢琴周围的新月形键盘。</p>
+<section class="task-section container" id="reasoning" aria-labelledby="task-reasoning">
+          <div class="task-heading">
+            <span class="task-number" aria-hidden="true">02</span>
+            <div>
+              <div class="task-title-row"><h2 id="task-reasoning">因果与物理推理（Reasoning）</h2><span class="track-badge is-ood">零样本跨域 · 训练集中从未出现</span></div>
+              <p>第一阶段在三维代码中显式求解物理因果、接触碰撞与时间推演状态，使单轨训练的结构渲染器可直接零样本泛化至推理任务。</p>
+            </div>
+          </div>
+          <article class="case-card" id="case-re-knots" data-case-id="re-knots" data-benchmark-id="Re_Causal_reasoning_editing_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-re-knots">
+    <div class="case-heading">
+      <h3 id="title-re-knots">在盘绕麻绳中央系出两个物理绳结</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Re_Causal_reasoning_editing_06</span>
+        <a class="case-id" href="#case-re-knots" aria-label="跳转至案例 re-knots">#re-knots ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>在绳子中间系上两个结。</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0211/source.jpg" alt="原视频: 移除钢琴周围的键盘" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0211/source.mp4" aria-label="原视频: 移除钢琴周围的键盘" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0211/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 移除钢琴周围的键盘" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/re-knots/source.jpg" alt="原视频: 在盘绕麻绳中央系出两个物理绳结" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/source.mp4" aria-label="原视频: 在盘绕麻绳中央系出两个物理绳结" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 在盘绕麻绳中央系出两个物理绳结" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0211/proxy.jpg" alt="可执行代理: 移除钢琴周围的键盘" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0211/proxy.mp4" aria-label="可执行代理: 移除钢琴周围的键盘" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0211/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 移除钢琴周围的键盘" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/re-knots/proxy.jpg" alt="编辑局部三维代理: 在盘绕麻绳中央系出两个物理绳结" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/proxy.mp4" aria-label="编辑局部三维代理: 在盘绕麻绳中央系出两个物理绳结" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 在盘绕麻绳中央系出两个物理绳结" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0211/without-proxy.jpg" alt="无代理: 移除钢琴周围的键盘" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0211/without-proxy.mp4" aria-label="无代理: 移除钢琴周围的键盘" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0211/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 移除钢琴周围的键盘" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/re-knots/h3-open.jpg" alt="H3-Open (INT8): 在盘绕麻绳中央系出两个物理绳结" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/h3-open.mp4" aria-label="H3-Open (INT8): 在盘绕麻绳中央系出两个物理绳结" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 在盘绕麻绳中央系出两个物理绳结" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0211/with-proxy.jpg" alt="有代理: 移除钢琴周围的键盘" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0211/with-proxy.mp4" aria-label="有代理: 移除钢琴周围的键盘" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0211/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 移除钢琴周围的键盘" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/re-knots/wan3.jpg" alt="Wan 3.0: 在盘绕麻绳中央系出两个物理绳结" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/wan3.mp4" aria-label="Wan 3.0: 在盘绕麻绳中央系出两个物理绳结" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 在盘绕麻绳中央系出两个物理绳结" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-knots/proxyeditor.jpg" alt="ProxyEditor（本文）: 在盘绕麻绳中央系出两个物理绳结" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 在盘绕麻绳中央系出两个物理绳结" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 在盘绕麻绳中央系出两个物理绳结" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0211 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="2.16666667" value="0" step="0.04166667" aria-label="调整案例 0211 全部四路视频的进度">
-      <span class="time-label">0.0 / 2.2 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 re-knots 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="调整案例 re-knots 全部五路视频进度">
+      <span class="time-label">0.0 / 10.0 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果中，环形键盘始终存在。代理引导结果移除了外围键盘，同时保留中央钢琴。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">H3-Open (INT8) 与 Wan 3.0 均只是将绳索展开而未打结；编辑局部三维代理显式构建了两处互锁绳结，ProxyEditor 据此在原位收紧真实麻绳绳结。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
-<article class="case-card" id="case-reco-remove-0098" data-case-id="reco-remove-0098" data-duration="5.06250000" data-fps="16" aria-labelledby="title-reco-remove-0098">
-    <div class="case-heading"><h3 id="title-reco-remove-0098">移除电脑，保留原办公场景</h3><a class="case-id" href="#case-reco-remove-0098" aria-label="跳转至案例 reco-remove-0098">案例 reco-remove-0098 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>移除桌上的笔记本电脑。</p>
+<article class="case-card" id="case-re-bowling" data-case-id="re-bowling" data-benchmark-id="Re_Spatial_reasoning_editing_09" data-duration="10.00000000" data-fps="24" aria-labelledby="title-re-bowling">
+    <div class="case-heading">
+      <h3 id="title-re-bowling">将球道上的保龄球瓶全部击倒</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Re_Spatial_reasoning_editing_09</span>
+        <a class="case-id" href="#case-re-bowling" aria-label="跳转至案例 re-bowling">#re-bowling ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>所有保龄球瓶都已被击倒。</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:832/480">
-        <img class="video-poster" src="assets/cases/reco-remove-0098/source.jpg" alt="原视频: 移除电脑，保留原办公场景" width="832" height="480" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/reco-remove-0098/source.mp4" aria-label="原视频: 移除电脑，保留原办公场景" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/reco-remove-0098/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 移除电脑，保留原办公场景" title="打开此视频">↗</a>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/source.jpg" alt="原视频: 将球道上的保龄球瓶全部击倒" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/source.mp4" aria-label="原视频: 将球道上的保龄球瓶全部击倒" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 将球道上的保龄球瓶全部击倒" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:832/480">
-        <img class="video-poster" src="assets/cases/reco-remove-0098/proxy.jpg" alt="可执行代理: 移除电脑，保留原办公场景" width="832" height="480" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/reco-remove-0098/proxy.mp4" aria-label="可执行代理: 移除电脑，保留原办公场景" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/reco-remove-0098/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 移除电脑，保留原办公场景" title="打开此视频">↗</a>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/proxy.jpg" alt="编辑局部三维代理: 将球道上的保龄球瓶全部击倒" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/proxy.mp4" aria-label="编辑局部三维代理: 将球道上的保龄球瓶全部击倒" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 将球道上的保龄球瓶全部击倒" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:832/480">
-        <img class="video-poster" src="assets/cases/reco-remove-0098/without-proxy.jpg" alt="无代理: 移除电脑，保留原办公场景" width="832" height="480" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/reco-remove-0098/without-proxy.mp4" aria-label="无代理: 移除电脑，保留原办公场景" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/reco-remove-0098/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 移除电脑，保留原办公场景" title="打开此视频">↗</a>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">3.28 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/h3-open.jpg" alt="H3-Open (INT8): 将球道上的保龄球瓶全部击倒" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/h3-open.mp4" aria-label="H3-Open (INT8): 将球道上的保龄球瓶全部击倒" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 将球道上的保龄球瓶全部击倒" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:832/480">
-        <img class="video-poster" src="assets/cases/reco-remove-0098/with-proxy.jpg" alt="有代理: 移除电脑，保留原办公场景" width="832" height="480" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/reco-remove-0098/with-proxy.mp4" aria-label="有代理: 移除电脑，保留原办公场景" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/reco-remove-0098/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 移除电脑，保留原办公场景" title="打开此视频">↗</a>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">3.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/wan3.jpg" alt="Wan 3.0: 将球道上的保龄球瓶全部击倒" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/wan3.mp4" aria-label="Wan 3.0: 将球道上的保龄球瓶全部击倒" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 将球道上的保龄球瓶全部击倒" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/proxyeditor.jpg" alt="ProxyEditor（本文）: 将球道上的保龄球瓶全部击倒" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 将球道上的保龄球瓶全部击倒" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 将球道上的保龄球瓶全部击倒" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 reco-remove-0098 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="5.06250000" value="0" step="0.06250000" aria-label="调整案例 reco-remove-0098 全部四路视频的进度">
-      <span class="time-label">0.0 / 5.1 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 re-bowling 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="调整案例 re-bowling 全部五路视频进度">
+      <span class="time-label">0.0 / 10.0 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果始终保留笔记本电脑。代理引导结果移除了电脑，同时保留坐着的人物、桌子和房间。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">H3-Open (INT8) 的球瓶形变且一致性较差，Wan 3.0 则直接抹除了主球道球瓶；三维接触代理引导 ProxyEditor 渲染出散落倒地的球瓶与真实球道倒影。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
-        </section>
-<section class="task-section container" id="background_change" aria-labelledby="task-background_change">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">05</span><div><h2 id="task-background_change">背景替换</h2><p>规划新环境，同时保留前景主体。</p></div></div>
-          <article class="case-card" id="case-0166" data-case-id="0166" data-duration="3.08333333" data-fps="24" aria-labelledby="title-0166">
-    <div class="case-heading"><h3 id="title-0166">更换演播环境，保留发言人</h3><a class="case-id" href="#case-0166" aria-label="跳转至案例 0166">案例 0166 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>将新闻演播室替换为未来感的赛博指挥中心。</p>
+<article class="case-card" id="case-re-hourglass" data-case-id="re-hourglass" data-benchmark-id="Re_Temporal_reasoning_editing_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-re-hourglass">
+    <div class="case-heading">
+      <h3 id="title-re-hourglass">推理三小时后沙漏的静止状态</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Re_Temporal_reasoning_editing_06</span>
+        <a class="case-id" href="#case-re-hourglass" aria-label="跳转至案例 re-hourglass">#re-hourglass ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>画出三小时后的画面状态。</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0166/source.jpg" alt="原视频: 更换演播环境，保留发言人" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0166/source.mp4" aria-label="原视频: 更换演播环境，保留发言人" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0166/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 更换演播环境，保留发言人" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/re-hourglass/source.jpg" alt="原视频: 推理三小时后沙漏的静止状态" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/source.mp4" aria-label="原视频: 推理三小时后沙漏的静止状态" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 推理三小时后沙漏的静止状态" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0166/proxy.jpg" alt="可执行代理: 更换演播环境，保留发言人" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0166/proxy.mp4" aria-label="可执行代理: 更换演播环境，保留发言人" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0166/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 更换演播环境，保留发言人" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/re-hourglass/proxy.jpg" alt="编辑局部三维代理: 推理三小时后沙漏的静止状态" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/proxy.mp4" aria-label="编辑局部三维代理: 推理三小时后沙漏的静止状态" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 推理三小时后沙漏的静止状态" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.72 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0166/without-proxy.jpg" alt="无代理: 更换演播环境，保留发言人" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0166/without-proxy.mp4" aria-label="无代理: 更换演播环境，保留发言人" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0166/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 更换演播环境，保留发言人" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/re-hourglass/h3-open.jpg" alt="H3-Open (INT8): 推理三小时后沙漏的静止状态" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/h3-open.mp4" aria-label="H3-Open (INT8): 推理三小时后沙漏的静止状态" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 推理三小时后沙漏的静止状态" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.75 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0166/with-proxy.jpg" alt="有代理: 更换演播环境，保留发言人" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0166/with-proxy.mp4" aria-label="有代理: 更换演播环境，保留发言人" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0166/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 更换演播环境，保留发言人" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/re-hourglass/wan3.jpg" alt="Wan 3.0: 推理三小时后沙漏的静止状态" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/wan3.mp4" aria-label="Wan 3.0: 推理三小时后沙漏的静止状态" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 推理三小时后沙漏的静止状态" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-hourglass/proxyeditor.jpg" alt="ProxyEditor（本文）: 推理三小时后沙漏的静止状态" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 推理三小时后沙漏的静止状态" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 推理三小时后沙漏的静止状态" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0166 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="3.08333333" value="0" step="0.04166667" aria-label="调整案例 0166 全部四路视频的进度">
-      <span class="time-label">0.0 / 3.1 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 re-hourglass 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="调整案例 re-hourglass 全部五路视频进度">
+      <span class="time-label">0.0 / 10.0 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果生成了空无一人的指挥室，丢失了发言人。代理引导结果在新环境中保留了她。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
-  </article>
-<article class="case-card" id="case-0150" data-case-id="0150" data-duration="2.70833333" data-fps="24" aria-labelledby="title-0150">
-    <div class="case-heading"><h3 id="title-0150">人和狗仍在，街景已换</h3><a class="case-id" href="#case-0150" aria-label="跳转至案例 0150">案例 0150 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>将路边背景替换为地中海村庄街道。</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0150/source.jpg" alt="原视频: 人和狗仍在，街景已换" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0150/source.mp4" aria-label="原视频: 人和狗仍在，街景已换" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0150/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 人和狗仍在，街景已换" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0150/proxy.jpg" alt="可执行代理: 人和狗仍在，街景已换" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0150/proxy.mp4" aria-label="可执行代理: 人和狗仍在，街景已换" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0150/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 人和狗仍在，街景已换" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0150/without-proxy.jpg" alt="无代理: 人和狗仍在，街景已换" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0150/without-proxy.mp4" aria-label="无代理: 人和狗仍在，街景已换" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0150/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 人和狗仍在，街景已换" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0150/with-proxy.jpg" alt="有代理: 人和狗仍在，街景已换" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0150/with-proxy.mp4" aria-label="有代理: 人和狗仍在，街景已换" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0150/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 人和狗仍在，街景已换" title="打开此视频">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0150 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="2.70833333" value="0" step="0.04166667" aria-label="调整案例 0150 全部四路视频的进度">
-      <span class="time-label">0.0 / 2.7 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
-    </div>
-    <p class="case-observation">无代理结果仍保留林间路边，只添加了阳光和花瓣。代理引导结果呈现了村庄建筑，同时保留前景的人和狗。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
-  </article>
-        </section>
-<section class="task-section container" id="creative_edit" aria-labelledby="task-creative_edit">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">06</span><div><h2 id="task-creative_edit">创意变换</h2><p>用程序化形状和特效，将设想中的变换呈现为可见方案。</p></div></div>
-          <article class="case-card" id="case-0329" data-case-id="0329" data-duration="5.04166667" data-fps="24" aria-labelledby="title-0329">
-    <div class="case-heading"><h3 id="title-0329">让人物化为植物生命</h3><a class="case-id" href="#case-0329" aria-label="跳转至案例 0329">案例 0329 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>将人物变成由叶片、花朵和藤蔓组成的植物生命。</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0329/source.jpg" alt="原视频: 让人物化为植物生命" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0329/source.mp4" aria-label="原视频: 让人物化为植物生命" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0329/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 让人物化为植物生命" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0329/proxy.jpg" alt="可执行代理: 让人物化为植物生命" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0329/proxy.mp4" aria-label="可执行代理: 让人物化为植物生命" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0329/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 让人物化为植物生命" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0329/without-proxy.jpg" alt="无代理: 让人物化为植物生命" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0329/without-proxy.mp4" aria-label="无代理: 让人物化为植物生命" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0329/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 让人物化为植物生命" title="打开此视频">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0329/with-proxy.jpg" alt="有代理: 让人物化为植物生命" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0329/with-proxy.mp4" aria-label="有代理: 让人物化为植物生命" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0329/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 让人物化为植物生命" title="打开此视频">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0329 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="5.04166667" value="0" step="0.04166667" aria-label="调整案例 0329 全部四路视频的进度">
-      <span class="time-label">0.0 / 5.0 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
-    </div>
-    <p class="case-observation">无代理结果添加了植物装饰，但保留自然肤色。代理引导结果将可见的面部和手部变成绿色植物材质，并保留举起叶子的动作。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">H3-Open (INT8) 与 Wan 3.0 仍保留流沙或上室残沙；第一阶段推导出三小时后沙粒应全部落底静止，ProxyEditor 据此准确还原排空的玻璃沙漏。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
         </section>
-<section class="task-section container" id="global_style" aria-labelledby="task-global_style">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">07</span><div><h2 id="task-global_style">全局风格化</h2><p>为所需的视觉风格提供具体的程序化预览。</p></div></div>
-          <article class="case-card" id="case-0041" data-case-id="0041" data-duration="4.04166667" data-fps="24" aria-labelledby="title-0041">
-    <div class="case-heading"><h3 id="title-0041">波普色彩人像</h3><a class="case-id" href="#case-0041" aria-label="跳转至案例 0041">案例 0041 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>将人像转换为波普艺术风格。</p>
+<section class="task-section container" id="reference" aria-labelledby="task-reference">
+          <div class="task-heading">
+            <span class="task-number" aria-hidden="true">03</span>
+            <div>
+              <div class="task-title-row"><h2 id="task-reference">参考图引导迁移（Reference）</h2><span class="track-badge is-ood">零样本跨域 · 训练集中从未出现</span></div>
+              <p>ProxyTemp-5K 不含任何参考图训练对；通过在三维代理中编码目标几何、季节植被与粗粒度笔触色彩，模型可零样本完成参考迁移。</p>
+            </div>
+          </div>
+          <article class="case-card" id="case-ref-cube" data-case-id="ref-cube" data-benchmark-id="Ref_Reference_size_shape_change_10" data-duration="3.58333333" data-fps="24" aria-labelledby="title-ref-cube">
+    <div class="case-heading">
+      <h3 id="title-ref-cube">将球形地球仪雕塑重塑为参考立方体</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Ref_Reference_size_shape_change_10</span>
+        <a class="case-id" href="#case-ref-cube" aria-label="跳转至案例 ref-cube">#ref-cube ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>将大地球仪雕塑的形状改为与参考图一致的立方体，同时保留精细的金属网格与大洲轮廓细节。</p>
+      <a class="ref-pill" href="assets/cases/ref-cube/reference.jpg" target="_blank" rel="noopener" title="查看大图">
+          <img src="assets/cases/ref-cube/reference.jpg" width="46" height="32" loading="lazy" decoding="async" alt="参考图: 将球形地球仪雕塑重塑为参考立方体">
+          <span>参考图<small>查看大图 ↗</small></span>
+        </a>
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0041/source.jpg" alt="原视频: 波普色彩人像" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0041/source.mp4" aria-label="原视频: 波普色彩人像" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0041/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 波普色彩人像" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/ref-cube/source.jpg" alt="原视频: 将球形地球仪雕塑重塑为参考立方体" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/source.mp4" aria-label="原视频: 将球形地球仪雕塑重塑为参考立方体" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 将球形地球仪雕塑重塑为参考立方体" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0041/proxy.jpg" alt="可执行代理: 波普色彩人像" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0041/proxy.mp4" aria-label="可执行代理: 波普色彩人像" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0041/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 波普色彩人像" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/ref-cube/proxy.jpg" alt="编辑局部三维代理: 将球形地球仪雕塑重塑为参考立方体" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/proxy.mp4" aria-label="编辑局部三维代理: 将球形地球仪雕塑重塑为参考立方体" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 将球形地球仪雕塑重塑为参考立方体" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0041/without-proxy.jpg" alt="无代理: 波普色彩人像" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0041/without-proxy.mp4" aria-label="无代理: 波普色彩人像" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0041/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 波普色彩人像" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/ref-cube/h3-open.jpg" alt="H3-Open (INT8): 将球形地球仪雕塑重塑为参考立方体" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/h3-open.mp4" aria-label="H3-Open (INT8): 将球形地球仪雕塑重塑为参考立方体" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 将球形地球仪雕塑重塑为参考立方体" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">1.74 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0041/with-proxy.jpg" alt="有代理: 波普色彩人像" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0041/with-proxy.mp4" aria-label="有代理: 波普色彩人像" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0041/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 波普色彩人像" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/ref-cube/wan3.jpg" alt="Wan 3.0: 将球形地球仪雕塑重塑为参考立方体" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/wan3.mp4" aria-label="Wan 3.0: 将球形地球仪雕塑重塑为参考立方体" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 将球形地球仪雕塑重塑为参考立方体" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-cube/proxyeditor.jpg" alt="ProxyEditor（本文）: 将球形地球仪雕塑重塑为参考立方体" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 将球形地球仪雕塑重塑为参考立方体" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 将球形地球仪雕塑重塑为参考立方体" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0041 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="4.04166667" value="0" step="0.04166667" aria-label="调整案例 0041 全部四路视频的进度">
-      <span class="time-label">0.0 / 4.0 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 ref-cube 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="3.58333333" value="0" step="0.04166667" aria-label="调整案例 ref-cube 全部五路视频进度">
+      <span class="time-label">0.0 / 3.6 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果主要对照片纹理重新着色。代理引导结果添加了所需的图形化轮廓和半色调细节。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">H3-Open (INT8) 仍保持球形，Wan 3.0 将其变为彩色魔方并丢失金属镂空结构；ProxyEditor 忠实贴合三维立方体轮廓并保留原有钢格与大洲细节。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
-<article class="case-card" id="case-0055" data-case-id="0055" data-duration="2.70833333" data-fps="24" aria-labelledby="title-0055">
-    <div class="case-heading"><h3 id="title-0055">湖面上的雨</h3><a class="case-id" href="#case-0055" aria-label="跳转至案例 0055">案例 0055 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>为湖畔场景营造下雨的氛围。</p>
+<article class="case-card" id="case-ref-starry" data-case-id="ref-starry" data-benchmark-id="Ref_Reference_global_style_change_04" data-duration="9.75000000" data-fps="24" aria-labelledby="title-ref-starry">
+    <div class="case-heading">
+      <h3 id="title-ref-starry">迁移参考图中的梵高星空笔触风格</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Ref_Reference_global_style_change_04</span>
+        <a class="case-id" href="#case-ref-starry" aria-label="跳转至案例 ref-starry">#ref-starry ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>将视频转换为参考图所示的艺术风格。</p>
+      <a class="ref-pill" href="assets/cases/ref-starry/reference.jpg" target="_blank" rel="noopener" title="查看大图">
+          <img src="assets/cases/ref-starry/reference.jpg" width="46" height="32" loading="lazy" decoding="async" alt="参考图: 迁移参考图中的梵高星空笔触风格">
+          <span>参考图<small>查看大图 ↗</small></span>
+        </a>
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0055/source.jpg" alt="原视频: 湖面上的雨" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0055/source.mp4" aria-label="原视频: 湖面上的雨" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0055/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 湖面上的雨" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/ref-starry/source.jpg" alt="原视频: 迁移参考图中的梵高星空笔触风格" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/source.mp4" aria-label="原视频: 迁移参考图中的梵高星空笔触风格" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 迁移参考图中的梵高星空笔触风格" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0055/proxy.jpg" alt="可执行代理: 湖面上的雨" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0055/proxy.mp4" aria-label="可执行代理: 湖面上的雨" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0055/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 湖面上的雨" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/ref-starry/proxy.jpg" alt="编辑局部三维代理: 迁移参考图中的梵高星空笔触风格" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/proxy.mp4" aria-label="编辑局部三维代理: 迁移参考图中的梵高星空笔触风格" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 迁移参考图中的梵高星空笔触风格" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0055/without-proxy.jpg" alt="无代理: 湖面上的雨" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0055/without-proxy.mp4" aria-label="无代理: 湖面上的雨" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0055/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 湖面上的雨" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/ref-starry/h3-open.jpg" alt="H3-Open (INT8): 迁移参考图中的梵高星空笔触风格" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/h3-open.mp4" aria-label="H3-Open (INT8): 迁移参考图中的梵高星空笔触风格" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 迁移参考图中的梵高星空笔触风格" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.63 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0055/with-proxy.jpg" alt="有代理: 湖面上的雨" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0055/with-proxy.mp4" aria-label="有代理: 湖面上的雨" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0055/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 湖面上的雨" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/ref-starry/wan3.jpg" alt="Wan 3.0: 迁移参考图中的梵高星空笔触风格" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/wan3.mp4" aria-label="Wan 3.0: 迁移参考图中的梵高星空笔触风格" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 迁移参考图中的梵高星空笔触风格" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.85 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-starry/proxyeditor.jpg" alt="ProxyEditor（本文）: 迁移参考图中的梵高星空笔触风格" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 迁移参考图中的梵高星空笔触风格" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 迁移参考图中的梵高星空笔触风格" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0055 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="2.70833333" value="0" step="0.04166667" aria-label="调整案例 0055 全部四路视频的进度">
-      <span class="time-label">0.0 / 2.7 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 ref-starry 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="9.75000000" value="0" step="0.04166667" aria-label="调整案例 ref-starry 全部五路视频进度">
+      <span class="time-label">0.0 / 9.8 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果保留了晴朗天气。代理引导结果呈现了可见的雨丝，以及更暗、云层更多的氛围。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">H3-Open (INT8) 几乎未对原视频做风格化，Wan 3.0 坍缩为近乎静止的画面；ProxyEditor 跟随代理色彩与笔触将漩涡星空风格稳定迁移至整段动态海景。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+  </article>
+<article class="case-card" id="case-ref-blossom" data-case-id="ref-blossom" data-benchmark-id="Ref_Reference_season_change_02" data-duration="9.75000000" data-fps="24" aria-labelledby="title-ref-blossom">
+    <div class="case-heading">
+      <h3 id="title-ref-blossom">将秋日林荫道变换为春日樱花景观</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Ref_Reference_season_change_02</span>
+        <a class="case-id" href="#case-ref-blossom" aria-label="跳转至案例 ref-blossom">#ref-blossom ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>将场景转变为与参考图季节一致的风景。</p>
+      <a class="ref-pill" href="assets/cases/ref-blossom/reference.jpg" target="_blank" rel="noopener" title="查看大图">
+          <img src="assets/cases/ref-blossom/reference.jpg" width="46" height="32" loading="lazy" decoding="async" alt="参考图: 将秋日林荫道变换为春日樱花景观">
+          <span>参考图<small>查看大图 ↗</small></span>
+        </a>
+    </div>
+    <div class="video-grid"><figure class="video-panel source" data-role="source">
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/source.jpg" alt="原视频: 将秋日林荫道变换为春日樱花景观" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/source.mp4" aria-label="原视频: 将秋日林荫道变换为春日樱花景观" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 将秋日林荫道变换为春日樱花景观" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel proxy" data-role="proxy">
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/proxy.jpg" alt="编辑局部三维代理: 将秋日林荫道变换为春日樱花景观" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/proxy.mp4" aria-label="编辑局部三维代理: 将秋日林荫道变换为春日樱花景观" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 将秋日林荫道变换为春日樱花景观" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">1.88 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/h3-open.jpg" alt="H3-Open (INT8): 将秋日林荫道变换为春日樱花景观" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/h3-open.mp4" aria-label="H3-Open (INT8): 将秋日林荫道变换为春日樱花景观" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 将秋日林荫道变换为春日樱花景观" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/wan3.jpg" alt="Wan 3.0: 将秋日林荫道变换为春日樱花景观" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/wan3.mp4" aria-label="Wan 3.0: 将秋日林荫道变换为春日樱花景观" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 将秋日林荫道变换为春日樱花景观" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.85 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/proxyeditor.jpg" alt="ProxyEditor（本文）: 将秋日林荫道变换为春日樱花景观" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 将秋日林荫道变换为春日樱花景观" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 将秋日林荫道变换为春日樱花景观" title="打开此视频">↗</a>
+      </div>
+    </figure></div>
+    <div class="case-controls" role="group" aria-label="案例 ref-blossom 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="9.75000000" value="0" step="0.04166667" aria-label="调整案例 ref-blossom 全部五路视频进度">
+      <span class="time-label">0.0 / 9.8 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    </div>
+    <p class="case-observation">Wan 3.0 忽略春日参考而保留满树金黄秋叶，H3-Open (INT8) 仅局部改变了右侧树冠；ProxyEditor 跟随春季树冠代理让两侧林木全面绽放樱花并转绿草坪。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
         </section>
-<section class="task-section container" id="subtitle_edit" aria-labelledby="task-subtitle_edit">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">08</span><div><h2 id="task-subtitle_edit">字幕编辑</h2><p>在保留源视频场景的同时，添加、替换或移除画面文字。</p></div></div>
-          <article class="case-card" id="case-0405" data-case-id="0405" data-duration="2.70833333" data-fps="24" aria-labelledby="title-0405">
-    <div class="case-heading"><h3 id="title-0405">移除字幕带，恢复干净天空</h3><a class="case-id" href="#case-0405" aria-label="跳转至案例 0405">案例 0405 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>移除航拍风景中的字幕。</p>
+<section class="task-section container" id="spatial" aria-labelledby="task-spatial">
+          <div class="task-heading">
+            <span class="task-number" aria-hidden="true">04</span>
+            <div>
+              <div class="task-title-row"><h2 id="task-spatial">空间与外观编辑（Spatial）</h2><span class="track-badge is-ood">零样本跨域 · 训练集中从未出现</span></div>
+              <p>即使在训练未见的常规空间编辑上，屏幕锚定的三维代理也能显著提升主体局域性、物体对调与透视位移精度。</p>
+            </div>
+          </div>
+          <article class="case-card" id="case-sp-sketch" data-case-id="sp-sketch" data-benchmark-id="Sp_Object_style_change_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-sp-sketch">
+    <div class="case-heading">
+      <h3 id="title-sp-sketch">仅将人物转为手绘素描，保留真实山谷背景</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Sp_Object_style_change_06</span>
+        <a class="case-id" href="#case-sp-sketch" aria-label="跳转至案例 sp-sketch">#sp-sketch ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>将视频中的男子转换为手绘素描风格。</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0405/source.jpg" alt="原视频: 移除字幕带，恢复干净天空" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0405/source.mp4" aria-label="原视频: 移除字幕带，恢复干净天空" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0405/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 移除字幕带，恢复干净天空" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/sp-sketch/source.jpg" alt="原视频: 仅将人物转为手绘素描，保留真实山谷背景" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/source.mp4" aria-label="原视频: 仅将人物转为手绘素描，保留真实山谷背景" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 仅将人物转为手绘素描，保留真实山谷背景" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0405/proxy.jpg" alt="可执行代理: 移除字幕带，恢复干净天空" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0405/proxy.mp4" aria-label="可执行代理: 移除字幕带，恢复干净天空" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0405/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 移除字幕带，恢复干净天空" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/sp-sketch/proxy.jpg" alt="编辑局部三维代理: 仅将人物转为手绘素描，保留真实山谷背景" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/proxy.mp4" aria-label="编辑局部三维代理: 仅将人物转为手绘素描，保留真实山谷背景" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 仅将人物转为手绘素描，保留真实山谷背景" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.90 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0405/without-proxy.jpg" alt="无代理: 移除字幕带，恢复干净天空" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0405/without-proxy.mp4" aria-label="无代理: 移除字幕带，恢复干净天空" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0405/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 移除字幕带，恢复干净天空" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/sp-sketch/h3-open.jpg" alt="H3-Open (INT8): 仅将人物转为手绘素描，保留真实山谷背景" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/h3-open.mp4" aria-label="H3-Open (INT8): 仅将人物转为手绘素描，保留真实山谷背景" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 仅将人物转为手绘素描，保留真实山谷背景" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">2.43 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0405/with-proxy.jpg" alt="有代理: 移除字幕带，恢复干净天空" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0405/with-proxy.mp4" aria-label="有代理: 移除字幕带，恢复干净天空" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0405/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 移除字幕带，恢复干净天空" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/sp-sketch/wan3.jpg" alt="Wan 3.0: 仅将人物转为手绘素描，保留真实山谷背景" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/wan3.mp4" aria-label="Wan 3.0: 仅将人物转为手绘素描，保留真实山谷背景" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 仅将人物转为手绘素描，保留真实山谷背景" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-sketch/proxyeditor.jpg" alt="ProxyEditor（本文）: 仅将人物转为手绘素描，保留真实山谷背景" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 仅将人物转为手绘素描，保留真实山谷背景" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 仅将人物转为手绘素描，保留真实山谷背景" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0405 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="2.70833333" value="0" step="0.04166667" aria-label="调整案例 0405 全部四路视频的进度">
-      <span class="time-label">0.0 / 2.7 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 sp-sketch 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="调整案例 sp-sketch 全部五路视频进度">
+      <span class="time-label">0.0 / 10.0 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果保留了顶部字幕。代理引导结果移除了字幕带，同时保留风景。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">H3-Open (INT8) 保持人物写实外观，Wan 3.0 则将素描滤镜泄漏至整片山谷背景；编辑局部人物代理使 ProxyEditor 精准只对人物应用手绘笔触。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
-<article class="case-card" id="case-0413" data-case-id="0413" data-duration="2.70833333" data-fps="24" aria-labelledby="title-0413">
-    <div class="case-heading"><h3 id="title-0413">为城市夜景添加一行字幕</h3><a class="case-id" href="#case-0413" aria-label="跳转至案例 0413">案例 0413 ↗</a></div>
-    <p class="edit-request"><b>编辑指令</b>在底部添加白色文字、黑色描边的字幕：“Beneath a starless sky, city lights hum a quiet lullaby.”</p>
+<article class="case-card" id="case-sp-swap" data-case-id="sp-swap" data-benchmark-id="Sp_Object_location_swap_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-sp-swap">
+    <div class="case-heading">
+      <h3 id="title-sp-swap">互换餐桌上橙汁玻璃杯与盆栽的位置</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Sp_Object_location_swap_06</span>
+        <a class="case-id" href="#case-sp-swap" aria-label="跳转至案例 sp-swap">#sp-swap ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>交换桌面上橙汁玻璃杯与盆栽的位置。</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>原视频</span><span>输入</span></figcaption>
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0413/source.jpg" alt="原视频: 为城市夜景添加一行字幕" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0413/source.mp4" aria-label="原视频: 为城市夜景添加一行字幕" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0413/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 为城市夜景添加一行字幕" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/sp-swap/source.jpg" alt="原视频: 互换餐桌上橙汁玻璃杯与盆栽的位置" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/source.mp4" aria-label="原视频: 互换餐桌上橙汁玻璃杯与盆栽的位置" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 互换餐桌上橙汁玻璃杯与盆栽的位置" title="打开此视频">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>可执行代理</span><span>方案</span></figcaption>
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0413/proxy.jpg" alt="可执行代理: 为城市夜景添加一行字幕" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0413/proxy.mp4" aria-label="可执行代理: 为城市夜景添加一行字幕" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0413/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开可执行代理: 为城市夜景添加一行字幕" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/sp-swap/proxy.jpg" alt="编辑局部三维代理: 互换餐桌上橙汁玻璃杯与盆栽的位置" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/proxy.mp4" aria-label="编辑局部三维代理: 互换餐桌上橙汁玻璃杯与盆栽的位置" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 互换餐桌上橙汁玻璃杯与盆栽的位置" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>无代理</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">3.84 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0413/without-proxy.jpg" alt="无代理: 为城市夜景添加一行字幕" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0413/without-proxy.mp4" aria-label="无代理: 为城市夜景添加一行字幕" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0413/without-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开无代理: 为城市夜景添加一行字幕" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/sp-swap/h3-open.jpg" alt="H3-Open (INT8): 互换餐桌上橙汁玻璃杯与盆栽的位置" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/h3-open.mp4" aria-label="H3-Open (INT8): 互换餐桌上橙汁玻璃杯与盆栽的位置" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 互换餐桌上橙汁玻璃杯与盆栽的位置" title="打开此视频">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>有代理</span><span>前 5 步</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0413/with-proxy.jpg" alt="有代理: 为城市夜景添加一行字幕" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0413/with-proxy.mp4" aria-label="有代理: 为城市夜景添加一行字幕" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0413/with-proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开有代理: 为城市夜景添加一行字幕" title="打开此视频">↗</a>
+        <img class="video-poster" src="assets/cases/sp-swap/wan3.jpg" alt="Wan 3.0: 互换餐桌上橙汁玻璃杯与盆栽的位置" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/wan3.mp4" aria-label="Wan 3.0: 互换餐桌上橙汁玻璃杯与盆栽的位置" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 互换餐桌上橙汁玻璃杯与盆栽的位置" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-swap/proxyeditor.jpg" alt="ProxyEditor（本文）: 互换餐桌上橙汁玻璃杯与盆栽的位置" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 互换餐桌上橙汁玻璃杯与盆栽的位置" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 互换餐桌上橙汁玻璃杯与盆栽的位置" title="打开此视频">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="案例 0413 的同步播放控件">
-      <button class="transport" data-action="play" type="button" aria-label="播放全部四路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部四路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
-      <input class="seek" type="range" min="0" max="2.70833333" value="0" step="0.04166667" aria-label="调整案例 0413 全部四路视频的进度">
-      <span class="time-label">0.0 / 2.7 秒</span><span class="loop-note">四路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    <div class="case-controls" role="group" aria-label="案例 sp-swap 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="调整案例 sp-swap 全部五路视频进度">
+      <span class="time-label">0.0 / 10.0 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
     </div>
-    <p class="case-observation">无代理结果将英文指令词“Add”也写入画面，并采用黑字、实心白底的字幕带。代理引导结果以带描边的白色文字呈现了目标句子。</p>
-    <div class="case-error" role="status"><span>视频暂时无法加载，可重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+    <p class="case-observation">Wan 3.0 完全未移动两件物体，H3-Open (INT8) 虽对调位置但改变了盆栽花盆形态；ProxyEditor 依据桌面三维代理精确互换两者并保持自然光影。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
+  </article>
+<article class="case-card" id="case-sp-canoe" data-case-id="sp-canoe" data-benchmark-id="Sp_Object_location_change_02" data-duration="10.00000000" data-fps="24" aria-labelledby="title-sp-canoe">
+    <div class="case-heading">
+      <h3 id="title-sp-canoe">将湖面独木舟及划船者移向远方林岸</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Sp_Object_location_change_02</span>
+        <a class="case-id" href="#case-sp-canoe" aria-label="跳转至案例 sp-canoe">#sp-canoe ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>编辑指令</b>将独木舟与划船人移至湖面更靠后、更靠近森林的位置。</p>
+      
+    </div>
+    <div class="video-grid"><figure class="video-panel source" data-role="source">
+      <figcaption class="view-label"><span>原视频</span><span class="view-tag">输入</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/source.jpg" alt="原视频: 将湖面独木舟及划船者移向远方林岸" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/source.mp4" aria-label="原视频: 将湖面独木舟及划船者移向远方林岸" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/source.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开原视频: 将湖面独木舟及划船者移向远方林岸" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel proxy" data-role="proxy">
+      <figcaption class="view-label"><span>编辑局部三维代理</span><span class="view-tag">三维规划</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/proxy.jpg" alt="编辑局部三维代理: 将湖面独木舟及划船者移向远方林岸" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/proxy.mp4" aria-label="编辑局部三维代理: 将湖面独木舟及划船者移向远方林岸" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/proxy.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开编辑局部三维代理: 将湖面独木舟及划船者移向远方林岸" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/h3-open.jpg" alt="H3-Open (INT8): 将湖面独木舟及划船者移向远方林岸" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/h3-open.mp4" aria-label="H3-Open (INT8): 将湖面独木舟及划船者移向远方林岸" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/h3-open.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开H3-Open (INT8): 将湖面独木舟及划船者移向远方林岸" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/wan3.jpg" alt="Wan 3.0: 将湖面独木舟及划船者移向远方林岸" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/wan3.mp4" aria-label="Wan 3.0: 将湖面独木舟及划船者移向远方林岸" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/wan3.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开Wan 3.0: 将湖面独木舟及划船者移向远方林岸" title="打开此视频">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor（本文）</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.50 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/proxyeditor.jpg" alt="ProxyEditor（本文）: 将湖面独木舟及划船者移向远方林岸" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/proxyeditor.mp4" aria-label="ProxyEditor（本文）: 将湖面独木舟及划船者移向远方林岸" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="在新标签页打开ProxyEditor（本文）: 将湖面独木舟及划船者移向远方林岸" title="打开此视频">↗</a>
+      </div>
+    </figure></div>
+    <div class="case-controls" role="group" aria-label="案例 sp-canoe 的五路同步播放控件">
+      <button class="transport" data-action="play" type="button" aria-label="播放全部五路视频" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>播放</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="从头播放全部五路视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>从头播放</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="调整案例 sp-canoe 全部五路视频进度">
+      <span class="time-label">0.0 / 10.0 秒</span><span class="loop-note">五路同步 · 静音 · 循环</span><span class="case-status" role="status">加载中…</span>
+    </div>
+    <p class="case-observation">H3-Open (INT8) 与 Wan 3.0 均让独木舟停留在近景原处；ProxyEditor 跟随缩放后的远景三维小船代理，准确呈现透视尺度变化与湖面涟漪。</p>
+    <div class="case-error" role="status"><span>视频暂时无法加载，可点击重试或单独打开某一路视频。</span><button type="button" data-action="retry">重试</button></div>
   </article>
         </section>
       <div class="gallery-note container">
         <span class="note-line"></span>
-        <p>以上为 OpenVE-Bench 与 ReCo-Bench 中代理引导带来可见改善的精选对比。每组对比的两段输出使用相同的冻结 H3 模型、seed=42 和 20 步采样。原视频全程参与，编辑后的代理仅在前 5 步参与。为便于阅读，编辑指令采用简述。</p>
+        <p>全部 12 组案例均来自 OmniEdit-Bench（690 项视觉编辑任务），并在同一套 Gemini-3.1-Pro（0–5 分）官方评分细则下评估（各模型结果右上角标注单条得分）。ProxyEditor 仅使用 ProxyTemp-5K 单轨时序数据微调开源 INT8 MiniMax-H3，推理采用 20 步 shifted Euler（前 5 步注入三维代理，全程保留源视频）。为保证浏览器同步播放，五路视频统一对齐至 24 FPS。</p>
       </div>
     </section>
 
     <section id="benchmark" class="benchmark-section container" aria-labelledby="benchmark-title">
       <div class="benchmark-intro">
-        <div><p class="eyebrow">量化评测</p><h2 id="benchmark-title">OpenVE-Bench</h2><p class="benchmark-description">每段视频取三次评分均值，分别展示全部八类编辑任务。</p></div>
-        <div class="benchmark-highlights" role="list" aria-label="任务提升"><div class="benchmark-highlight" role="listitem" data-highlight-category="subtitle_edit">
-          <span class="benchmark-highlight-label">文字与字幕</span>
-          <div class="benchmark-highlight-gain"><strong>+0.56</strong><span>分</span></div>
-          <span class="benchmark-highlight-note">相比无代理</span>
-        </div><div class="benchmark-highlight" role="listitem" data-highlight-category="camera_edit">
-          <span class="benchmark-highlight-label">镜头编辑</span>
-          <div class="benchmark-highlight-gain"><strong>+0.45</strong><span>分</span></div>
-          <span class="benchmark-highlight-note">相比无代理</span>
-        </div><div class="benchmark-highlight" role="listitem" data-highlight-category="local_add">
-          <span class="benchmark-highlight-label">添加物体</span>
-          <div class="benchmark-highlight-gain"><strong>+0.28</strong><span>分</span></div>
-          <span class="benchmark-highlight-note">相比无代理</span>
+        <div><p class="eyebrow">量化评测与消融分析</p><h2 id="benchmark-title">OmniEdit-Bench 完整榜单与受控消融</h2><p class="benchmark-description">仅凭 5,352 条时序训练对（ProxyTemp-5K），开源 INT8 基座整体提升 +27.2%，零样本泛化至未见赛道，并全面超越前沿商业闭源系统。</p></div>
+        <div class="benchmark-highlights" role="list" aria-label="核心量化提升"><div class="benchmark-highlight" role="listitem" data-highlight="temporal">
+          <span class="benchmark-highlight-label">时序编辑（域内）</span>
+          <div class="benchmark-highlight-gain"><strong>+93.2%</strong></div>
+          <span class="benchmark-highlight-delta">1.30 → 2.51</span>
+          <span class="benchmark-highlight-note">对比 H3-Open (INT8)</span>
+        </div><div class="benchmark-highlight is-ood" role="listitem" data-highlight="reasoning">
+          <span class="benchmark-highlight-label">因果推理（零样本）</span>
+          <div class="benchmark-highlight-gain"><strong>+45.8%</strong></div>
+          <span class="benchmark-highlight-delta">1.98 → 2.88</span>
+          <span class="benchmark-highlight-note">对比 H3-Open (INT8)</span>
+        </div><div class="benchmark-highlight is-ood" role="listitem" data-highlight="reference">
+          <span class="benchmark-highlight-label">参考迁移（零样本）</span>
+          <div class="benchmark-highlight-gain"><strong>+25.1%</strong></div>
+          <span class="benchmark-highlight-delta">2.77 → 3.47</span>
+          <span class="benchmark-highlight-note">对比 H3-Open (INT8)</span>
+        </div><div class="benchmark-highlight is-compiler" role="listitem" data-highlight="cost">
+          <span class="benchmark-highlight-label">代理生成降本</span>
+          <div class="benchmark-highlight-gain"><strong>20.2×</strong></div>
+          <span class="benchmark-highlight-delta">$5.65 → $0.28</span>
+          <span class="benchmark-highlight-note">对比全场景重建代理</span>
         </div></div>
       </div>
-      <div class="benchmark-table-wrap"><table class="benchmark-table" aria-describedby="benchmark-protocol"><caption>Gemini 3.1 Pro（preview）对 OpenVE-Bench 每段视频评分三次后取均值。评分范围为 1–5 分，越高越好。</caption><thead><tr><th scope="col">编辑任务</th><th scope="col">无代理</th><th scope="col">有代理</th><th scope="col">变化</th></tr></thead><tbody><tr data-category="global_style"><th scope="row">全局风格</th><td data-arm="baseline">2.43</td><td data-arm="proxy">2.38</td><td class="delta negative">-0.05</td></tr><tr data-category="local_change"><th scope="row">局部修改</th><td data-arm="baseline">3.39</td><td data-arm="proxy">3.39</td><td class="delta neutral">0.00</td></tr><tr data-category="background_change"><th scope="row">背景编辑</th><td data-arm="baseline">2.39</td><td data-arm="proxy">2.42</td><td class="delta positive">+0.03</td></tr><tr data-category="local_remove"><th scope="row">移除物体</th><td data-arm="baseline">2.40</td><td data-arm="proxy">2.06</td><td class="delta negative">-0.34</td></tr><tr data-category="local_add"><th scope="row">添加物体</th><td data-arm="baseline">2.40</td><td data-arm="proxy">2.68</td><td class="delta positive">+0.28</td></tr><tr data-category="creative_edit"><th scope="row">创意编辑</th><td data-arm="baseline">3.47</td><td data-arm="proxy">3.33</td><td class="delta negative">-0.14</td></tr><tr data-category="camera_edit"><th scope="row">镜头编辑</th><td data-arm="baseline">2.44</td><td data-arm="proxy">2.89</td><td class="delta positive">+0.45</td></tr><tr data-category="subtitle_edit"><th scope="row">文字与字幕</th><td data-arm="baseline">3.00</td><td data-arm="proxy">3.56</td><td class="delta positive">+0.56</td></tr></tbody></table></div>
-      <div class="benchmark-notes" id="benchmark-protocol"><p>Gemini 3.1 Pro（preview）· 官方任务评分规则 · 温度 0.7 · 1–5 分，越高越好。</p><p>完整展示八类任务的提升、持平与下降。</p><p>当前结果使用冻结的 H3、20 步采样与 seed=42。原视频全程参与，代理仅在前 5 步提供引导。</p></div>
+      <div class="benchmark-table-wrap"><table class="benchmark-table" aria-describedby="benchmark-protocol"><caption>表 1. OmniEdit-Bench 主评测结果（690 项视觉任务：空间 240、时序 200、推理 50、参考 200；Gemini-3.1-Pro，0–5 分）。粗体与下划线分别标示最优与次优成绩。</caption><thead><tr><th scope="col">方法</th><th scope="col">综合</th><th scope="col">空间</th><th scope="col">时序</th><th scope="col">推理</th><th scope="col">参考</th></tr></thead><tbody><tr class="group-row"><td colspan="6">闭源商业视频编辑系统</td></tr><tr data-method="grok-imagine"><th scope="row">Grok Imagine</th><td>1.22</td><td>2.59</td><td>0.75</td><td>0.90</td><td>0.66</td></tr><tr data-method="runway-aleph"><th scope="row">Runway Aleph</th><td>1.33</td><td>2.71</td><td>0.83</td><td>1.02</td><td>0.76</td></tr><tr data-method="seedance-2-0"><th scope="row">Seedance 2.0</th><td>1.87</td><td>2.85</td><td>1.26</td><td>1.49</td><td>–</td></tr><tr data-method="kling-v3-omni"><th scope="row">KlingV3-Omni</th><td>1.89</td><td>2.98</td><td>0.93</td><td>1.15</td><td>2.50</td></tr><tr data-method="wan-2-7-edit"><th scope="row">Wan2.7-Edit</th><td>2.12</td><td>3.49</td><td>1.45</td><td>1.23</td><td>2.32</td></tr><tr data-method="seedance-2-5"><th scope="row">Seedance 2.5</th><td>2.56</td><td>3.72</td><td>1.31</td><td>1.60</td><td>2.63</td></tr><tr data-method="wan-3-0"><th scope="row">Wan 3.0</th><td>3.02</td><td><strong>4.09</strong></td><td><u>2.09</u></td><td>1.67</td><td>3.00</td></tr><tr data-method="h3-proprietary"><th scope="row">H3-Proprietary</th><td><u>3.06</u></td><td>3.94</td><td>2.00</td><td><u>2.50</u></td><td><u>3.37</u></td></tr><tr class="group-row"><td colspan="6">开源统一视频编辑模型</td></tr><tr data-method="videocof"><th scope="row">VideoCoF</th><td>0.91</td><td>1.28</td><td>0.58</td><td>0.45</td><td>–</td></tr><tr data-method="kiwi-edit"><th scope="row">Kiwi-Edit</th><td>1.45</td><td>2.15</td><td>0.82</td><td>0.66</td><td>1.39</td></tr><tr data-method="joyai-video-edit-1-1"><th scope="row">JoyAI-Video-Edit 1.1</th><td>2.03</td><td>3.02</td><td>0.85</td><td>1.36</td><td>2.57</td></tr><tr class="group-row"><td colspan="6">开源权重基座（MiniMax-H3 INT8）</td></tr><tr data-method="h3-open"><th scope="row">H3-Open (INT8)</th><td>2.62</td><td>3.76</td><td>1.30</td><td>1.98</td><td>2.77</td></tr><tr class="ours-row" data-method="proxyeditor"><th scope="row">ProxyEditor (Ours)</th><td><strong>3.34</strong></td><td><u>4.03</u></td><td><strong>2.51</strong></td><td><strong>2.88</strong></td><td><strong>3.47</strong></td></tr></tbody></table></div>
+
+      <div class="analysis-grid">
+        <figure class="analysis-figure figure-card" id="scaling-figure">
+          <div class="figure-card-head">
+            <h3>样本效率缩放曲线（&gt;5.3× 于无代理 LoRA）</h3>
+            <p>仅用 1,008 条时序样本（1k），ProxyEditor 综合得分即达 3.23——已在时序、零样本推理与零样本参考三赛道全面超越全量 5.3k 训练的无代理 LoRA（3.03）。</p>
+          </div>
+          <a class="method-figure-image" title="以高清矢量 PDF 查看样本效率缩放曲线" href="assets/scaling.pdf?v=da8c13b5efd5" target="_blank" rel="noopener" aria-label="以高清矢量 PDF 查看样本效率缩放曲线">
+            <img src="assets/scaling.webp?v=4a928b9486b6" width="2400" height="825" loading="lazy" decoding="async" alt="ProxyTemp-5K 从 0 到 5.3k 样本规模下，ProxyEditor 与无代理 LoRA 及 H3 闭源版在时序、零样本推理与零样本参考三赛道上的得分曲线。">
+          </a>
+        </figure>
+        <figure class="analysis-figure figure-card" id="pareto-figure">
+          <div class="figure-card-head">
+            <h3>第一阶段修复轮次帕累托前沿</h3>
+            <p>定向差异补丁仅以每条 +$0.063 的增量成本，将 690 项 OmniEdit-Bench 任务的视觉校验通过率由 58.7% 提升 +34.2 个百分点至 92.9%。</p>
+          </div>
+          <a class="method-figure-image" title="以高清矢量 PDF 查看修复轮次帕累托前沿图" href="assets/pareto.pdf?v=2e7f68790dc4" target="_blank" rel="noopener" aria-label="以高清矢量 PDF 查看修复轮次帕累托前沿图">
+            <img src="assets/pareto.webp?v=ae6880d2765f" width="1400" height="1069" loading="lazy" decoding="async" alt="第一阶段修复轮次 R=0 到 R=4 的视觉校验通过率与平均 API 成本帕累托前沿图，以及各轮通过率分布。">
+          </a>
+        </figure>
+      </div>
+
+      <div class="ablation-grid">
+        <div class="benchmark-table-wrap"><table class="benchmark-table"><caption>表 3. 同数据受控消融实验（OmniEdit-Bench，Gemini-3.1-Pro，0–5 分）。</caption><thead><tr><th scope="col">方法</th><th scope="col">综合</th><th scope="col">空间</th><th scope="col">时序</th><th scope="col">推理</th><th scope="col">参考</th><th scope="col">成本/条</th></tr></thead><tbody><tr class="group-row"><td colspan="7">(a) 2 × 2 适配因子消融</td></tr><tr data-ablation="ab-base"><th scope="row">H3-Open (Unadapted, No Proxy)</th><td>2.62</td><td>3.76</td><td>1.30</td><td>1.98</td><td>2.77</td><td>$0.00</td></tr><tr data-ablation="ab-tf"><th scope="row">H3-Open + Proxy (Training-Free)</th><td>2.77</td><td>3.66</td><td>1.92</td><td>1.98</td><td>3.07</td><td>$0.28</td></tr><tr data-ablation="ab-lora"><th scope="row">No-Proxy LoRA (ProxyTemp-5K)</th><td>3.03</td><td>3.95</td><td>2.12</td><td>2.18</td><td>3.04</td><td>$0.00</td></tr><tr class="ours-row" data-ablation="ab-ours"><th scope="row">ProxyEditor (LoRA + Proxy, Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr><tr class="group-row"><td colspan="7">(b) 代理建模范围与成本对比</td></tr><tr data-ablation="ab-fullscene"><th scope="row">Full-Scene 3D Proxy (Unconstrained)</th><td>3.37</td><td>4.07</td><td>2.60</td><td>2.33</td><td>3.58</td><td>$5.65</td></tr><tr class="ours-row" data-ablation="ab-editlocal"><th scope="row">Edit-Local 3D Proxy (Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr></tbody></table></div>
+        <div class="benchmark-table-wrap"><table class="benchmark-table"><caption>表 4. 前 5 步与全 20 步代理条件注入策略对比（共享相同第一阶段代理、训练数据与基座）。</caption><thead><tr><th scope="col">代理注入策略</th><th scope="col">综合</th><th scope="col">准确性</th><th scope="col">保真度</th><th scope="col">真实感</th><th scope="col">一致性</th></tr></thead><tbody><tr data-schedule="sched-full"><th scope="row">Full-Step (20/20)</th><td><strong>3.38</strong></td><td><strong>3.74</strong></td><td>3.96</td><td>3.61</td><td>4.01</td></tr><tr class="ours-row" data-schedule="sched-early"><th scope="row">Early-Step (5/20, Ours)</th><td>3.34</td><td>3.65</td><td><strong>4.15</strong></td><td><strong>3.76</strong></td><td><strong>4.16</strong></td></tr></tbody></table></div>
+      </div>
+
+      <div class="benchmark-notes" id="benchmark-protocol"><p>评测协议：在 OmniEdit-Bench 全部 690 项视觉任务上采用 Gemini-3.1-Pro（0–5 分，官方准确度门控细则）自动评测；独立跨家族模型 GPT-6.2-Sol 在完全相同细则下复现了一致的系统排序（Pearson r = 0.996，p &lt; 10⁻³）。</p><p>零样本边界：ProxyTemp-5K 严格仅包含时序编辑样本，不含任何空间、推理或参考图训练对；开源基线（VideoCoF、Kiwi-Edit、JoyAI-Video-Edit 1.1）均在其原生支持赛道与参考模态下复现评测。</p><p>模型与编译器配置：开源 MiniMax-H3 (INT8) + rank-32 LoRA 在 ProxyTemp-5K 上训练 1 epoch；第一阶段编辑局部代理编译器平均每条调用 4.98 次、消耗 68.5k tokens、成本 $0.280。</p></div>
       <aside class="release-note" aria-labelledby="release-title">
-        <div><p class="eyebrow">下一步发布</p><h3 id="release-title">ProxyEdit-H3</h3><p>面向可执行代理引导视频编辑的训练版 H3。</p></div>
-        <span class="release-status"><i aria-hidden="true"></i>本月发布</span>
+        <div><p class="eyebrow">代码与权重发布</p><h3 id="release-title">ProxyEditor 开源发布</h3><p>编辑局部代理编译器、ProxyTemp-5K 元数据与训练好的 MiniMax-H3 结构渲染器权重将在 GitHub 开源。</p></div>
+        <span class="release-status"><i aria-hidden="true"></i>Coming soon</span>
       </aside>
     </section>
 
     <section class="citation-section container">
-      <div><p class="eyebrow">参考文献</p><h2>引用本工作</h2><p>Yuanhong Zheng. <em>Code-Guided Video Editing with Source-Grounded Executable Proxies.</em> 技术报告，2026。</p></div>
+      <div><p class="eyebrow">参考文献</p><h2>引用本工作</h2><p>Yuanhong Zheng. <em>ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies.</em> 预印本，2026。</p></div>
       <button type="button" class="button button-paper" id="copy-citation">复制 BibTeX <span aria-hidden="true">↗</span></button>
     </section>
   </main>
   <footer class="site-footer container">
-    <div><a class="footer-name" href="#top">代码引导的视频编辑</a><p>Yuanhong Zheng · 北京大学</p></div>
-    <div class="credits"><p>源视频与编辑任务： <a href="https://github.com/OpenVE-Team/OpenVE-3M" target="_blank" rel="noopener">OpenVE-Bench</a> 和 <a href="https://huggingface.co/datasets/HiDream-ai/ReCo-Bench" target="_blank" rel="noopener">ReCo-Bench</a></p><p>基于 <a href="https://code-video-model.github.io/" target="_blank" rel="noopener">Code Video Model</a> 和 <a href="https://github.com/MiniMax-AI/MiniMax-H3" target="_blank" rel="noopener">MiniMax-H3</a>.</p></div>
+    <div><a class="footer-name" href="#top">ProxyEditor</a><p>Yuanhong Zheng · 北京大学</p></div>
+    <div class="credits"><p>评测基准与视觉任务： <a href="https://arxiv.org/abs/2608.05049" target="_blank" rel="noopener">OmniEdit-Bench</a></p><p>开源视频基座模型： <a href="https://github.com/MiniMax-AI/MiniMax-H3" target="_blank" rel="noopener">MiniMax-H3</a>.</p></div>
     <a class="back-top" href="#top">返回顶部 ↑</a>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <noscript><p class="noscript-note">视频对比需要 JavaScript 来同步播放。每一路视频也提供了单独打开的链接。</p></noscript>
+  <noscript><p class="noscript-note">五路视频对比需要 JavaScript 实现同步播放，每一路视频也提供单独打开的直链。</p></noscript>
 </body>
 </html>

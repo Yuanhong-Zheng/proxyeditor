@@ -4,37 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f8f3">
-  <title>Code-Guided Video Editing · Yuanhong Zheng</title>
-  <meta name="description" content="An executable plan for editing an existing video. Explore 15 selected comparisons, with source, proxy, and matched H3 outputs side by side.">
+  <title>ProxyEditor · Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies</title>
+  <meta name="description" content="ProxyEditor decouples open-world spatio-temporal planning from pixel synthesis via edit-local executable 3D proxies. Explore 12 five-way OmniEdit-Bench comparisons alongside H3-Open (INT8) and Wan 3.0.">
   <link rel="canonical" href="https://yuanhong-zheng.github.io/code-guided-video-editing/">
   <link rel="alternate" hreflang="en" href="https://yuanhong-zheng.github.io/code-guided-video-editing/">
   <link rel="alternate" hreflang="zh-CN" href="https://yuanhong-zheng.github.io/code-guided-video-editing/zh.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Code-Guided Video Editing with Source-Grounded Executable Proxies">
-  <meta property="og:description" content="Source video. Executable proxy. Generative edit. Explore eight editing tasks in four synchronized views.">
+  <meta property="og:title" content="ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies">
+  <meta property="og:description" content="Edit-local 3D proxy compiler ($0.28/clip, 20.2x cheaper) + single-track structural flow renderer surpassing closed-source video editors zero-shot on OmniEdit-Bench.">
   <meta property="og:image" content="https://yuanhong-zheng.github.io/code-guided-video-editing/assets/social.jpg">
   <meta property="og:url" content="https://yuanhong-zheng.github.io/code-guided-video-editing/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=84d0009c10c6">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2a10664247a1">
-  <script type="application/json" id="ui-copy">{"play": "Play", "pause": "Pause", "playAll": "Play all four videos", "pauseAll": "Pause all four videos", "timeUnit": "s", "clipboardSuccess": "BibTeX copied to clipboard", "clipboardError": "Clipboard unavailable in this browser"}</script>
-  <script src="app.js?v=5a2d13a8a438" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3409bd44923b">
+  <script type="application/json" id="ui-copy">{"play": "Play", "pause": "Pause", "playAll": "Play all five videos", "pauseAll": "Pause all five videos", "timeUnit": "s", "clipboardSuccess": "BibTeX copied to clipboard", "clipboardError": "Clipboard unavailable in this browser"}</script>
+  <script src="app.js?v=5ee22f01ae34" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#results">Skip to video comparisons</a>
   <header class="site-header">
     <nav class="nav-shell" aria-label="Main navigation">
-      <a class="wordmark" href="#top" aria-label="Code-Guided Video Editing home">
+      <a class="wordmark" href="#top" aria-label="ProxyEditor home">
         <img src="assets/project-logo.svg?v=84d0009c10c6" width="36" height="36" alt="" aria-hidden="true">
-        <span>CODE-GUIDED <b>VIDEO EDITING</b></span>
+        <span>PROXYEDITOR <b>EDIT-LOCAL 3D PROXIES</b></span>
       </a>
       <div class="nav-links">
-        <a href="#method">How it works</a>
+        <a href="#method">Method</a>
         <a href="#results">Results</a>
         <a href="#benchmark">Benchmark</a>
-        <a class="nav-paper" href="assets/paper.pdf?v=3db26fb5cc33" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
+        <a class="nav-paper" href="assets/paper.pdf?v=404f028232f6" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
         <div class="language-switch" role="group" aria-label="Language"><a href="index.html" data-language-page="index.html" hreflang="en" lang="en" aria-label="Switch to English" aria-current="page">EN</a><a href="zh.html" data-language-page="zh.html" hreflang="zh-CN" lang="zh-CN" aria-label="切换为中文">中文</a></div>
       </div>
     </nav>
@@ -42,773 +42,905 @@
 
   <main id="top">
     <section class="hero">
-      <div class="hero-kicker"><span></span> A training-free video editing project</div>
-      <h1>Code-Guided Video Editing<br><span class="title-connector">with</span> <em>Source-Grounded</em><br>Executable Proxies</h1>
+      <div class="hero-kicker"><span></span> Open-Weight Video Editing · Single-Track Training, Zero-Shot Transfer</div>
+      <h1>ProxyEditor: Learning <em>Task-Agnostic</em><br>Video Editing <span class="title-connector">via</span> Edit-Local<br>Executable 3D Proxies</h1>
       <div class="author-line"><a href="https://github.com/Yuanhong-Zheng">Yuanhong Zheng</a><span>Peking University</span></div>
-      <p class="hero-description">Turn an editing instruction into a plan you can inspect.<br class="desktop-break"> A scene program makes the edit explicit; a video model brings it to life.</p>
+      <p class="hero-description">Decouple open-world spatio-temporal planning from pixel synthesis.<br class="desktop-break"> An Edit-Local Proxy Compiler turns instructions into minimal 3D blueprints at $0.28/clip, while an INT8 MiniMax-H3 renderer trained solely on temporal clips transfers zero-shot across unseen tracks—surpassing closed-source editors.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#results">Explore the results <span aria-hidden="true">↓</span></a>
-        <a class="button button-paper" href="assets/paper.pdf?v=3db26fb5cc33" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z"/><path d="M12 2v5h4M8 10h5M8 13h5"/></svg> Paper <span class="paper-status">Coming soon</span></a>
-        <a class="button button-github" href="https://github.com/Yuanhong-Zheng/code-guided-video-editing-code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub <span class="button-status">Coming soon</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-paper" href="assets/paper.pdf?v=404f028232f6" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z"/><path d="M12 2v5h4M8 10h5M8 13h5"/></svg> Paper <span class="paper-badge">Preprint PDF</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-github" href="https://github.com/Yuanhong-Zheng/code-guided-video-editing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.14c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.11-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.79.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>GitHub <span class="button-status">Coming soon</span><span aria-hidden="true">↗</span></a>
       </div>
-      <div class="hero-facts" aria-label="Gallery contents">
-        <span><b>8</b> editing tasks</span><i></i><span><b>15</b> selected comparisons</span><i></i><span><b>4</b> aligned views</span>
+      <div class="hero-facts" aria-label="Benchmark highlights">
+        <span><b>4</b> OmniEdit-Bench tracks</span><i></i>
+        <span><b>12</b> five-way comparisons</span><i></i>
+        <span><b>5</b> synchronized views</span><i></i>
+        <span><b>3.34</b> overall (vs. 3.06 H3-Prop. · 3.02 Wan 3.0)</span>
       </div>
     </section>
 
     <section id="method" class="method-section container" aria-labelledby="method-title">
       <div class="method-intro">
-        <div><p class="eyebrow">THE IDEA</p><h2 id="method-title">A visible plan.<br>An editable program.</h2></div>
+        <div><p class="eyebrow">METHOD OVERVIEW</p><h2 id="method-title">Plan in 3D code.<br>Render once across tasks.</h2></div>
         <div class="method-copy">
-          <p>Video2Code estimates the source scene. Next-code prediction expresses the requested edit as its successor program. Code2Video renders that program into a proxy and uses it to guide video synthesis.</p>
-          <p>Our training-free prototype jointly realizes reconstruction and program editing in one coding-agent session. The frozen video model receives the source and edited proxy, with proxy guidance limited to the first five steps.</p>
-          <a class="text-link" href="assets/paper.pdf?v=3db26fb5cc33" target="_blank" rel="noopener">Read the method in the paper <span aria-hidden="true">↗</span></a>
+          <p>In Stage 1, our Edit-Local Proxy Compiler models strictly the structural delta over a neutral canvas—instantiating only edited actors, physical contacts, and target geometry through a plan-compile-verify-patch pipeline. This cuts proxy synthesis cost 20.2× below full-scene reconstruction ($5.65 → $0.28 per clip) with a 92.9% visual verification pass rate.</p>
+          <p>In Stage 2, a lightweight rank-32 LoRA adapter on open-weight INT8 MiniMax-H3 learns task-agnostic structural rendering exclusively from ProxyTemp-5K (5,352 temporal edits). Early-step proxy conditioning (steps 1–5 of 20) establishes motion and geometry while keeping the source video active across all steps for photorealistic, source-faithful detail.</p>
+          <a class="text-link" href="assets/paper.pdf?v=404f028232f6" target="_blank" rel="noopener">Read the full preprint PDF <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <figure class="method-figure" id="method-figure">
-        <a class="method-figure-image" title="Open the method figure as a full-resolution vector PDF" href="assets/method-overview.pdf?v=0fcca5e47678" target="_blank" rel="noopener" aria-label="Open the method figure as a full-resolution vector PDF">
-          <img src="assets/method-overview.webp?v=7d7e102227bb" width="3000" height="1588" loading="lazy" decoding="async" alt="Video2Code, next-code prediction, and Code2Video, illustrated with a wall-clock edit: source video, a source proxy preview made by disabling the added clock, program changes, edited proxy, and final video. Blue source and ochre proxy paths enter semantic and VAE reference encoders. The source remains active for 20 sampling steps; the proxy is removed after step five.">
+      <figure class="method-figure figure-card" id="method-figure">
+        <a class="method-figure-image" title="Open the ProxyEditor architecture diagram as a vector PDF" href="assets/method-overview.pdf?v=0576a4c7ff3b" target="_blank" rel="noopener" aria-label="Open the ProxyEditor architecture diagram as a vector PDF">
+          <img src="assets/method-overview.webp?v=161142dc8a58" width="2600" height="1050" loading="lazy" decoding="async" alt="Two-stage ProxyEditor architecture diagram: Stage 1 Edit-Local Proxy Compiler plans from coordinate-annotated source frames, compiles with reusable 3D runtime modules and scope auditing, renders an edit-local 3D proxy, and refines errors via paired-frame verification and exact diff-patches ($5.65 to $0.28 per clip, 20.2x reduction). Stage 2 Structural Flow Renderer adapts INT8 MiniMax-H3 with LoRA on ProxyTemp-5K using early-step proxy conditioning (steps 1-5) and continuous source conditioning (steps 1-20), generalizing zero-shot to Reasoning, Reference, and Spatial tracks.">
         </a>
       </figure>
     </section>
 
     <section id="results" class="results-section">
       <div class="section-intro container">
-        <div><p class="eyebrow">SEE THE EDIT. INSPECT THE PLAN.</p><h2>Four views. One editing request.</h2></div>
-        <p>Original footage, the executable proxy, and two matched H3 outputs.<br>Every task is shown below. Scroll to watch the comparisons.</p>
+        <div><p class="eyebrow">OMNIEDIT-BENCH SHOWCASES</p><h2>Five synchronized views. Four visual tracks.</h2></div>
+        <p>Original footage, our edit-local 3D proxy, unadapted H3-Open (INT8), commercial Wan 3.0, and ProxyEditor.<br>Scroll through in-domain Temporal edits and zero-shot Reasoning, Reference, and Spatial comparisons.</p>
       </div>
       <div class="comparison-key container">
         <span><i class="dot-source"></i> Source video</span>
-        <span><i class="dot-proxy"></i> Executable proxy</span>
-        <span><i class="dot-baseline"></i> Without proxy</span>
-        <span><i class="dot-guided"></i> With proxy <small>early-step</small></span>
+        <span><i class="dot-proxy"></i> Edit-Local 3D Proxy</span>
+        <span><i class="dot-baseline"></i> H3-Open (INT8) <small class="tag-neutral">no proxy</small></span>
+        <span><i class="dot-wan"></i> Wan 3.0 <small class="tag-commercial">closed-source</small></span>
+        <span><i class="dot-guided"></i> ProxyEditor (Ours) <small>5/20 steps</small></span>
       </div>
-      <section class="task-section container" id="camera_edit" aria-labelledby="task-camera_edit">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">01</span><div><h2 id="task-camera_edit">Camera editing</h2><p>Make the target composition visible before the final video is synthesized.</p></div></div>
-          <article class="case-card" id="case-0350" data-case-id="0350" data-duration="5.04166667" data-fps="24" aria-labelledby="title-0350">
-    <div class="case-heading"><h3 id="title-0350">A wider view of the clock tower</h3><a class="case-id" href="#case-0350" aria-label="Link to case 0350">CASE 0350 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Reframe the clock tower as a wide shot.</p>
+      <section class="task-section container" id="temporal" aria-labelledby="task-temporal">
+          <div class="task-heading">
+            <span class="task-number" aria-hidden="true">01</span>
+            <div>
+              <div class="task-title-row"><h2 id="task-temporal">Temporal Editing</h2><span class="track-badge">In-Domain · Trained on ProxyTemp-5K</span></div>
+              <p>Keyframed 3D timing, articulated growth, and curved motion trajectories directly choreograph multi-second dynamics while keeping the unedited scene intact.</p>
+            </div>
+          </div>
+          <article class="case-card" id="case-te-delay" data-case-id="te-delay" data-benchmark-id="Te_Temporal_delay_02" data-duration="10.00000000" data-fps="24" aria-labelledby="title-te-delay">
+    <div class="case-heading">
+      <h3 id="title-te-delay">Delayed classroom hand raise</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Te_Temporal_delay_02</span>
+        <a class="case-id" href="#case-te-delay" aria-label="Permalink to te-delay">#te-delay ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>Make the girl in the video raise her hand to answer a question delayed by a few seconds.</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0350/source.jpg" alt="Source video: A wider view of the clock tower" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0350/source.mp4" aria-label="Source video: A wider view of the clock tower" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0350/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: A wider view of the clock tower in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-delay/source.jpg" alt="Source video: Delayed classroom hand raise" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/source.mp4" aria-label="Source video: Delayed classroom hand raise" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Delayed classroom hand raise in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0350/proxy.jpg" alt="Executable proxy: A wider view of the clock tower" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0350/proxy.mp4" aria-label="Executable proxy: A wider view of the clock tower" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0350/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: A wider view of the clock tower in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-delay/proxy.jpg" alt="Edit-Local 3D Proxy: Delayed classroom hand raise" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/proxy.mp4" aria-label="Edit-Local 3D Proxy: Delayed classroom hand raise" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Delayed classroom hand raise in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0350/without-proxy.jpg" alt="Without proxy: A wider view of the clock tower" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0350/without-proxy.mp4" aria-label="Without proxy: A wider view of the clock tower" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0350/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: A wider view of the clock tower in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-delay/h3-open.jpg" alt="H3-Open (INT8): Delayed classroom hand raise" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/h3-open.mp4" aria-label="H3-Open (INT8): Delayed classroom hand raise" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Delayed classroom hand raise in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0350/with-proxy.jpg" alt="With proxy: A wider view of the clock tower" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0350/with-proxy.mp4" aria-label="With proxy: A wider view of the clock tower" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0350/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: A wider view of the clock tower in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-delay/wan3.jpg" alt="Wan 3.0: Delayed classroom hand raise" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/wan3.mp4" aria-label="Wan 3.0: Delayed classroom hand raise" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Delayed classroom hand raise in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/te-delay/proxyeditor.jpg" alt="ProxyEditor (Ours): Delayed classroom hand raise" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-delay/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Delayed classroom hand raise" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-delay/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Delayed classroom hand raise in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0350">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="5.04166667" value="0" step="0.04166667" aria-label="Seek all four videos in case 0350">
-      <span class="time-label">0.0 / 5.0 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for te-delay">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="Seek all five videos in te-delay">
+      <span class="time-label">0.0 / 10.0 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">Without a proxy, the framing stays close to the source. The guided result reveals more of the surrounding scene.</p>
+    <p class="case-observation">Both H3-Open (INT8) and Wan 3.0 trigger the hand raise at the original timestamp. ProxyEditor follows the delayed 3D arm trajectory while preserving the whiteboard, lecturer, and seated classmates.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
-<article class="case-card" id="case-0355" data-case-id="0355" data-duration="5.04166667" data-fps="24" aria-labelledby="title-0355">
-    <div class="case-heading"><h3 id="title-0355">More sea around the sailboat</h3><a class="case-id" href="#case-0355" aria-label="Link to case 0355">CASE 0355 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Widen the view while retaining the sailboat.</p>
+<article class="case-card" id="case-te-growth" data-case-id="te-growth" data-benchmark-id="Te_Gradual_state_change_10" data-duration="9.08333333" data-fps="24" aria-labelledby="title-te-growth">
+    <div class="case-heading">
+      <h3 id="title-te-growth">Gradual growth while spinning in dance class</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Te_Gradual_state_change_10</span>
+        <a class="case-id" href="#case-te-growth" aria-label="Permalink to te-growth">#te-growth ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>The little girl gradually grows into a graceful young woman as she follows the teacher rotating in place.</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0355/source.jpg" alt="Source video: More sea around the sailboat" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0355/source.mp4" aria-label="Source video: More sea around the sailboat" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0355/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: More sea around the sailboat in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-growth/source.jpg" alt="Source video: Gradual growth while spinning in dance class" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/source.mp4" aria-label="Source video: Gradual growth while spinning in dance class" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Gradual growth while spinning in dance class in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0355/proxy.jpg" alt="Executable proxy: More sea around the sailboat" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0355/proxy.mp4" aria-label="Executable proxy: More sea around the sailboat" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0355/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: More sea around the sailboat in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-growth/proxy.jpg" alt="Edit-Local 3D Proxy: Gradual growth while spinning in dance class" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/proxy.mp4" aria-label="Edit-Local 3D Proxy: Gradual growth while spinning in dance class" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Gradual growth while spinning in dance class in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0355/without-proxy.jpg" alt="Without proxy: More sea around the sailboat" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0355/without-proxy.mp4" aria-label="Without proxy: More sea around the sailboat" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0355/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: More sea around the sailboat in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-growth/h3-open.jpg" alt="H3-Open (INT8): Gradual growth while spinning in dance class" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/h3-open.mp4" aria-label="H3-Open (INT8): Gradual growth while spinning in dance class" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Gradual growth while spinning in dance class in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0355/with-proxy.jpg" alt="With proxy: More sea around the sailboat" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0355/with-proxy.mp4" aria-label="With proxy: More sea around the sailboat" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0355/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: More sea around the sailboat in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-growth/wan3.jpg" alt="Wan 3.0: Gradual growth while spinning in dance class" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/wan3.mp4" aria-label="Wan 3.0: Gradual growth while spinning in dance class" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Gradual growth while spinning in dance class in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.70 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/te-growth/proxyeditor.jpg" alt="ProxyEditor (Ours): Gradual growth while spinning in dance class" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-growth/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Gradual growth while spinning in dance class" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-growth/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Gradual growth while spinning in dance class in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0355">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="5.04166667" value="0" step="0.04166667" aria-label="Seek all four videos in case 0355">
-      <span class="time-label">0.0 / 5.0 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for te-growth">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="9.08333333" value="0" step="0.04166667" aria-label="Seek all five videos in te-growth">
+      <span class="time-label">0.0 / 9.1 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">The no-proxy result keeps the close framing and cropped sails. The guided result reveals the full sailboat and more surrounding sea.</p>
+    <p class="case-observation">H3-Open (INT8) and Wan 3.0 leave the child&#x27;s age and height unchanged throughout. Guided by the continuously scaling articulated proxy, ProxyEditor smoothly grows the dancer while preserving the synchronized turn.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
-        </section>
-<section class="task-section container" id="local_add" aria-labelledby="task-local_add">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">02</span><div><h2 id="task-local_add">Object addition</h2><p>Give new objects a concrete location, scale, and behavior in the existing shot.</p></div></div>
-          <article class="case-card" id="case-0246" data-case-id="0246" data-duration="3.20833333" data-fps="24" aria-labelledby="title-0246">
-    <div class="case-heading"><h3 id="title-0246">A seagull without losing the sailboat</h3><a class="case-id" href="#case-0246" aria-label="Link to case 0246">CASE 0246 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Add a flying seagull in the upper-left sky.</p>
+<article class="case-card" id="case-te-trajectory" data-case-id="te-trajectory" data-benchmark-id="Te_Motion_trajectory_change_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-te-trajectory">
+    <div class="case-heading">
+      <h3 id="title-te-trajectory">Curving a beach jogger toward the ocean waves</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Te_Motion_trajectory_change_06</span>
+        <a class="case-id" href="#case-te-trajectory" aria-label="Permalink to te-trajectory">#te-trajectory ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>The man runs towards the waves along a curved trajectory.</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0246/source.jpg" alt="Source video: A seagull without losing the sailboat" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0246/source.mp4" aria-label="Source video: A seagull without losing the sailboat" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0246/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: A seagull without losing the sailboat in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-trajectory/source.jpg" alt="Source video: Curving a beach jogger toward the ocean waves" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/source.mp4" aria-label="Source video: Curving a beach jogger toward the ocean waves" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Curving a beach jogger toward the ocean waves in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0246/proxy.jpg" alt="Executable proxy: A seagull without losing the sailboat" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0246/proxy.mp4" aria-label="Executable proxy: A seagull without losing the sailboat" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0246/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: A seagull without losing the sailboat in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-trajectory/proxy.jpg" alt="Edit-Local 3D Proxy: Curving a beach jogger toward the ocean waves" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/proxy.mp4" aria-label="Edit-Local 3D Proxy: Curving a beach jogger toward the ocean waves" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Curving a beach jogger toward the ocean waves in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0246/without-proxy.jpg" alt="Without proxy: A seagull without losing the sailboat" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0246/without-proxy.mp4" aria-label="Without proxy: A seagull without losing the sailboat" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0246/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: A seagull without losing the sailboat in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-trajectory/h3-open.jpg" alt="H3-Open (INT8): Curving a beach jogger toward the ocean waves" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/h3-open.mp4" aria-label="H3-Open (INT8): Curving a beach jogger toward the ocean waves" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Curving a beach jogger toward the ocean waves in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0246/with-proxy.jpg" alt="With proxy: A seagull without losing the sailboat" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0246/with-proxy.mp4" aria-label="With proxy: A seagull without losing the sailboat" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0246/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: A seagull without losing the sailboat in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/te-trajectory/wan3.jpg" alt="Wan 3.0: Curving a beach jogger toward the ocean waves" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/wan3.mp4" aria-label="Wan 3.0: Curving a beach jogger toward the ocean waves" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Curving a beach jogger toward the ocean waves in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.85 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/te-trajectory/proxyeditor.jpg" alt="ProxyEditor (Ours): Curving a beach jogger toward the ocean waves" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/te-trajectory/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Curving a beach jogger toward the ocean waves" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/te-trajectory/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Curving a beach jogger toward the ocean waves in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0246">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="3.20833333" value="0" step="0.04166667" aria-label="Seek all four videos in case 0246">
-      <span class="time-label">0.0 / 3.2 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for te-trajectory">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="Seek all five videos in te-trajectory">
+      <span class="time-label">0.0 / 10.0 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">The baseline adds the bird but removes the original sailboat. Proxy guidance adds the seagull while retaining the boat and rocky coast.</p>
-    <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
-  </article>
-<article class="case-card" id="case-0294" data-case-id="0294" data-duration="3.08333333" data-fps="24" aria-labelledby="title-0294">
-    <div class="case-heading"><h3 id="title-0294">A seagull on the sunset beach</h3><a class="case-id" href="#case-0294" aria-label="Link to case 0294">CASE 0294 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Add a standing seagull near the shoreline.</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0294/source.jpg" alt="Source video: A seagull on the sunset beach" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0294/source.mp4" aria-label="Source video: A seagull on the sunset beach" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0294/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: A seagull on the sunset beach in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0294/proxy.jpg" alt="Executable proxy: A seagull on the sunset beach" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0294/proxy.mp4" aria-label="Executable proxy: A seagull on the sunset beach" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0294/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: A seagull on the sunset beach in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0294/without-proxy.jpg" alt="Without proxy: A seagull on the sunset beach" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0294/without-proxy.mp4" aria-label="Without proxy: A seagull on the sunset beach" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0294/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: A seagull on the sunset beach in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0294/with-proxy.jpg" alt="With proxy: A seagull on the sunset beach" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0294/with-proxy.mp4" aria-label="With proxy: A seagull on the sunset beach" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0294/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: A seagull on the sunset beach in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0294">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="3.08333333" value="0" step="0.04166667" aria-label="Seek all four videos in case 0294">
-      <span class="time-label">0.0 / 3.1 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
-    </div>
-    <p class="case-observation">Without a proxy, the wide beach scene becomes a close-up of the bird. The guided result adds a seagull on the sand while retaining the sunset and wide composition.</p>
-    <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
-  </article>
-        </section>
-<section class="task-section container" id="local_change" aria-labelledby="task-local_change">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">03</span><div><h2 id="task-local_change">Local modification</h2><p>Specify the intended change while giving the rest of the scene a persistent reference.</p></div></div>
-          <article class="case-card" id="case-0068" data-case-id="0068" data-duration="3.50000000" data-fps="24" aria-labelledby="title-0068">
-    <div class="case-heading"><h3 id="title-0068">An armored vehicle in the original chase</h3><a class="case-id" href="#case-0068" aria-label="Link to case 0068">CASE 0068 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Replace the car with a matte green armored military vehicle, retaining its position and pose.</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0068/source.jpg" alt="Source video: An armored vehicle in the original chase" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0068/source.mp4" aria-label="Source video: An armored vehicle in the original chase" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0068/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: An armored vehicle in the original chase in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0068/proxy.jpg" alt="Executable proxy: An armored vehicle in the original chase" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0068/proxy.mp4" aria-label="Executable proxy: An armored vehicle in the original chase" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0068/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: An armored vehicle in the original chase in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0068/without-proxy.jpg" alt="Without proxy: An armored vehicle in the original chase" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0068/without-proxy.mp4" aria-label="Without proxy: An armored vehicle in the original chase" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0068/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: An armored vehicle in the original chase in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0068/with-proxy.jpg" alt="With proxy: An armored vehicle in the original chase" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0068/with-proxy.mp4" aria-label="With proxy: An armored vehicle in the original chase" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0068/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: An armored vehicle in the original chase in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0068">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="3.50000000" value="0" step="0.04166667" aria-label="Seek all four videos in case 0068">
-      <span class="time-label">0.0 / 3.5 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
-    </div>
-    <p class="case-observation">The baseline turns the vehicle to face the camera and loses the game interface. The guided result keeps the rear chase view, route display, and presenter inset.</p>
-    <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
-  </article>
-<article class="case-card" id="case-0063" data-case-id="0063" data-duration="2.58333333" data-fps="24" aria-labelledby="title-0063">
-    <div class="case-heading"><h3 id="title-0063">A new desk, the same office</h3><a class="case-id" href="#case-0063" aria-label="Link to case 0063">CASE 0063 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Replace the desk with a rustic farmhouse-style wooden desk.</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0063/source.jpg" alt="Source video: A new desk, the same office" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0063/source.mp4" aria-label="Source video: A new desk, the same office" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0063/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: A new desk, the same office in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0063/proxy.jpg" alt="Executable proxy: A new desk, the same office" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0063/proxy.mp4" aria-label="Executable proxy: A new desk, the same office" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0063/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: A new desk, the same office in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0063/without-proxy.jpg" alt="Without proxy: A new desk, the same office" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0063/without-proxy.mp4" aria-label="Without proxy: A new desk, the same office" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0063/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: A new desk, the same office in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0063/with-proxy.jpg" alt="With proxy: A new desk, the same office" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0063/with-proxy.mp4" aria-label="With proxy: A new desk, the same office" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0063/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: A new desk, the same office in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0063">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="2.58333333" value="0" step="0.04166667" aria-label="Seek all four videos in case 0063">
-      <span class="time-label">0.0 / 2.6 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
-    </div>
-    <p class="case-observation">The baseline removes the stacked document trays and replaces the black office chair. Proxy guidance changes the desk while retaining both original items.</p>
+    <p class="case-observation">H3-Open (INT8) keeps the jogger running parallel to the shore, and Wan 3.0 alters the sunset beach while still failing to turn. ProxyEditor steers his stride cleanly into the surf with consistent lighting and wet-sand reflections.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
         </section>
-<section class="task-section container" id="local_remove" aria-labelledby="task-local_remove">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">04</span><div><h2 id="task-local_remove">Object removal</h2><p>Render the desired scene without the selected entity, then let the video model realize it.</p></div></div>
-          <article class="case-card" id="case-0211" data-case-id="0211" data-duration="2.16666667" data-fps="24" aria-labelledby="title-0211">
-    <div class="case-heading"><h3 id="title-0211">Remove the surrounding keyboard</h3><a class="case-id" href="#case-0211" aria-label="Link to case 0211">CASE 0211 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Remove the crescent-shaped keyboard around the piano.</p>
+<section class="task-section container" id="reasoning" aria-labelledby="task-reasoning">
+          <div class="task-heading">
+            <span class="task-number" aria-hidden="true">02</span>
+            <div>
+              <div class="task-title-row"><h2 id="task-reasoning">Causal &amp; Physical Reasoning</h2><span class="track-badge is-ood">Zero-Shot OOD · Unseen in ProxyTemp-5K</span></div>
+              <p>Stage 1 solves physical causality, contacts, and elapsed-time states in 3D code, letting the single-track structural renderer execute unseen reasoning edits zero-shot.</p>
+            </div>
+          </div>
+          <article class="case-card" id="case-re-knots" data-case-id="re-knots" data-benchmark-id="Re_Causal_reasoning_editing_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-re-knots">
+    <div class="case-heading">
+      <h3 id="title-re-knots">Tying two physical knots in the coiled rope</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Re_Causal_reasoning_editing_06</span>
+        <a class="case-id" href="#case-re-knots" aria-label="Permalink to re-knots">#re-knots ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>Two knots were tied in the middle of the rope.</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0211/source.jpg" alt="Source video: Remove the surrounding keyboard" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0211/source.mp4" aria-label="Source video: Remove the surrounding keyboard" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0211/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Remove the surrounding keyboard in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/re-knots/source.jpg" alt="Source video: Tying two physical knots in the coiled rope" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/source.mp4" aria-label="Source video: Tying two physical knots in the coiled rope" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Tying two physical knots in the coiled rope in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0211/proxy.jpg" alt="Executable proxy: Remove the surrounding keyboard" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0211/proxy.mp4" aria-label="Executable proxy: Remove the surrounding keyboard" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0211/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: Remove the surrounding keyboard in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/re-knots/proxy.jpg" alt="Edit-Local 3D Proxy: Tying two physical knots in the coiled rope" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/proxy.mp4" aria-label="Edit-Local 3D Proxy: Tying two physical knots in the coiled rope" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Tying two physical knots in the coiled rope in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0211/without-proxy.jpg" alt="Without proxy: Remove the surrounding keyboard" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0211/without-proxy.mp4" aria-label="Without proxy: Remove the surrounding keyboard" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0211/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: Remove the surrounding keyboard in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/re-knots/h3-open.jpg" alt="H3-Open (INT8): Tying two physical knots in the coiled rope" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/h3-open.mp4" aria-label="H3-Open (INT8): Tying two physical knots in the coiled rope" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Tying two physical knots in the coiled rope in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0211/with-proxy.jpg" alt="With proxy: Remove the surrounding keyboard" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0211/with-proxy.mp4" aria-label="With proxy: Remove the surrounding keyboard" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0211/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: Remove the surrounding keyboard in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/re-knots/wan3.jpg" alt="Wan 3.0: Tying two physical knots in the coiled rope" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/wan3.mp4" aria-label="Wan 3.0: Tying two physical knots in the coiled rope" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Tying two physical knots in the coiled rope in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-knots/proxyeditor.jpg" alt="ProxyEditor (Ours): Tying two physical knots in the coiled rope" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-knots/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Tying two physical knots in the coiled rope" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-knots/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Tying two physical knots in the coiled rope in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0211">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="2.16666667" value="0" step="0.04166667" aria-label="Seek all four videos in case 0211">
-      <span class="time-label">0.0 / 2.2 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for re-knots">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="Seek all five videos in re-knots">
+      <span class="time-label">0.0 / 10.0 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">The keyboard ring remains throughout the no-proxy output. The guided result removes the ring while retaining the central piano.</p>
+    <p class="case-observation">Both H3-Open (INT8) and Wan 3.0 simply uncoil the rope without tying knots. Our edit-local proxy explicitly routes two interlocking knot loops, enabling ProxyEditor to tighten realistic twine knots in place.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
-<article class="case-card" id="case-reco-remove-0098" data-case-id="reco-remove-0098" data-duration="5.06250000" data-fps="16" aria-labelledby="title-reco-remove-0098">
-    <div class="case-heading"><h3 id="title-reco-remove-0098">A clear desk, the same workspace</h3><a class="case-id" href="#case-reco-remove-0098" aria-label="Link to case reco-remove-0098">CASE reco-remove-0098 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Remove the laptop from the desk.</p>
+<article class="case-card" id="case-re-bowling" data-case-id="re-bowling" data-benchmark-id="Re_Spatial_reasoning_editing_09" data-duration="10.00000000" data-fps="24" aria-labelledby="title-re-bowling">
+    <div class="case-heading">
+      <h3 id="title-re-bowling">Knocking down all bowling pins across the lane</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Re_Spatial_reasoning_editing_09</span>
+        <a class="case-id" href="#case-re-bowling" aria-label="Permalink to re-bowling">#re-bowling ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>All the bowling pins have been knocked down.</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:832/480">
-        <img class="video-poster" src="assets/cases/reco-remove-0098/source.jpg" alt="Source video: A clear desk, the same workspace" width="832" height="480" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/reco-remove-0098/source.mp4" aria-label="Source video: A clear desk, the same workspace" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/reco-remove-0098/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: A clear desk, the same workspace in a new tab" title="Open this video">↗</a>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/source.jpg" alt="Source video: Knocking down all bowling pins across the lane" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/source.mp4" aria-label="Source video: Knocking down all bowling pins across the lane" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Knocking down all bowling pins across the lane in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:832/480">
-        <img class="video-poster" src="assets/cases/reco-remove-0098/proxy.jpg" alt="Executable proxy: A clear desk, the same workspace" width="832" height="480" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/reco-remove-0098/proxy.mp4" aria-label="Executable proxy: A clear desk, the same workspace" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/reco-remove-0098/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: A clear desk, the same workspace in a new tab" title="Open this video">↗</a>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/proxy.jpg" alt="Edit-Local 3D Proxy: Knocking down all bowling pins across the lane" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/proxy.mp4" aria-label="Edit-Local 3D Proxy: Knocking down all bowling pins across the lane" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Knocking down all bowling pins across the lane in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:832/480">
-        <img class="video-poster" src="assets/cases/reco-remove-0098/without-proxy.jpg" alt="Without proxy: A clear desk, the same workspace" width="832" height="480" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/reco-remove-0098/without-proxy.mp4" aria-label="Without proxy: A clear desk, the same workspace" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/reco-remove-0098/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: A clear desk, the same workspace in a new tab" title="Open this video">↗</a>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">3.28 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/h3-open.jpg" alt="H3-Open (INT8): Knocking down all bowling pins across the lane" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/h3-open.mp4" aria-label="H3-Open (INT8): Knocking down all bowling pins across the lane" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Knocking down all bowling pins across the lane in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:832/480">
-        <img class="video-poster" src="assets/cases/reco-remove-0098/with-proxy.jpg" alt="With proxy: A clear desk, the same workspace" width="832" height="480" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/reco-remove-0098/with-proxy.mp4" aria-label="With proxy: A clear desk, the same workspace" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/reco-remove-0098/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: A clear desk, the same workspace in a new tab" title="Open this video">↗</a>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">3.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/wan3.jpg" alt="Wan 3.0: Knocking down all bowling pins across the lane" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/wan3.mp4" aria-label="Wan 3.0: Knocking down all bowling pins across the lane" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Knocking down all bowling pins across the lane in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-bowling/proxyeditor.jpg" alt="ProxyEditor (Ours): Knocking down all bowling pins across the lane" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-bowling/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Knocking down all bowling pins across the lane" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-bowling/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Knocking down all bowling pins across the lane in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case reco-remove-0098">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="5.06250000" value="0" step="0.06250000" aria-label="Seek all four videos in case reco-remove-0098">
-      <span class="time-label">0.0 / 5.1 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for re-bowling">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="Seek all five videos in re-bowling">
+      <span class="time-label">0.0 / 10.0 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">The no-proxy output keeps the laptop throughout. Proxy guidance removes it while retaining the seated man, desk, and room.</p>
+    <p class="case-observation">H3-Open (INT8) distorts the pins and lane consistency, while Wan 3.0 erases the main pin set instead of knocking it down. The 3D contact proxy guides ProxyEditor to scatter fallen pins with coherent reflections.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
-        </section>
-<section class="task-section container" id="background_change" aria-labelledby="task-background_change">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">05</span><div><h2 id="task-background_change">Background replacement</h2><p>Plan a new environment while retaining the foreground subject.</p></div></div>
-          <article class="case-card" id="case-0166" data-case-id="0166" data-duration="3.08333333" data-fps="24" aria-labelledby="title-0166">
-    <div class="case-heading"><h3 id="title-0166">A new set, the same speaker</h3><a class="case-id" href="#case-0166" aria-label="Link to case 0166">CASE 0166 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Replace the newsroom with a futuristic cyber command center.</p>
+<article class="case-card" id="case-re-hourglass" data-case-id="re-hourglass" data-benchmark-id="Re_Temporal_reasoning_editing_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-re-hourglass">
+    <div class="case-heading">
+      <h3 id="title-re-hourglass">Hourglass state three hours later</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Re_Temporal_reasoning_editing_06</span>
+        <a class="case-id" href="#case-re-hourglass" aria-label="Permalink to re-hourglass">#re-hourglass ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>Draw what it looked like three hours later.</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0166/source.jpg" alt="Source video: A new set, the same speaker" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0166/source.mp4" aria-label="Source video: A new set, the same speaker" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0166/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: A new set, the same speaker in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/re-hourglass/source.jpg" alt="Source video: Hourglass state three hours later" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/source.mp4" aria-label="Source video: Hourglass state three hours later" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Hourglass state three hours later in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0166/proxy.jpg" alt="Executable proxy: A new set, the same speaker" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0166/proxy.mp4" aria-label="Executable proxy: A new set, the same speaker" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0166/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: A new set, the same speaker in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/re-hourglass/proxy.jpg" alt="Edit-Local 3D Proxy: Hourglass state three hours later" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/proxy.mp4" aria-label="Edit-Local 3D Proxy: Hourglass state three hours later" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Hourglass state three hours later in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.72 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0166/without-proxy.jpg" alt="Without proxy: A new set, the same speaker" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0166/without-proxy.mp4" aria-label="Without proxy: A new set, the same speaker" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0166/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: A new set, the same speaker in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/re-hourglass/h3-open.jpg" alt="H3-Open (INT8): Hourglass state three hours later" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/h3-open.mp4" aria-label="H3-Open (INT8): Hourglass state three hours later" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Hourglass state three hours later in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.75 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0166/with-proxy.jpg" alt="With proxy: A new set, the same speaker" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0166/with-proxy.mp4" aria-label="With proxy: A new set, the same speaker" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0166/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: A new set, the same speaker in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/re-hourglass/wan3.jpg" alt="Wan 3.0: Hourglass state three hours later" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/wan3.mp4" aria-label="Wan 3.0: Hourglass state three hours later" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Hourglass state three hours later in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/re-hourglass/proxyeditor.jpg" alt="ProxyEditor (Ours): Hourglass state three hours later" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/re-hourglass/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Hourglass state three hours later" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/re-hourglass/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Hourglass state three hours later in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0166">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="3.08333333" value="0" step="0.04166667" aria-label="Seek all four videos in case 0166">
-      <span class="time-label">0.0 / 3.1 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for re-hourglass">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="Seek all five videos in re-hourglass">
+      <span class="time-label">0.0 / 10.0 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">The baseline creates an empty command room and loses the speaker. The proxy-guided result retains her in the new environment.</p>
-    <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
-  </article>
-<article class="case-card" id="case-0150" data-case-id="0150" data-duration="2.70833333" data-fps="24" aria-labelledby="title-0150">
-    <div class="case-heading"><h3 id="title-0150">A village street around the original pair</h3><a class="case-id" href="#case-0150" aria-label="Link to case 0150">CASE 0150 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Replace the roadside background with a Mediterranean village street.</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0150/source.jpg" alt="Source video: A village street around the original pair" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0150/source.mp4" aria-label="Source video: A village street around the original pair" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0150/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: A village street around the original pair in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0150/proxy.jpg" alt="Executable proxy: A village street around the original pair" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0150/proxy.mp4" aria-label="Executable proxy: A village street around the original pair" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0150/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: A village street around the original pair in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0150/without-proxy.jpg" alt="Without proxy: A village street around the original pair" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0150/without-proxy.mp4" aria-label="Without proxy: A village street around the original pair" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0150/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: A village street around the original pair in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0150/with-proxy.jpg" alt="With proxy: A village street around the original pair" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0150/with-proxy.mp4" aria-label="With proxy: A village street around the original pair" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0150/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: A village street around the original pair in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0150">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="2.70833333" value="0" step="0.04166667" aria-label="Seek all four videos in case 0150">
-      <span class="time-label">0.0 / 2.7 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
-    </div>
-    <p class="case-observation">Without a proxy, the wooded roadside remains and only sunlight and petals are added. The guided result introduces village buildings while retaining the person and dog.</p>
-    <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
-  </article>
-        </section>
-<section class="task-section container" id="creative_edit" aria-labelledby="task-creative_edit">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">06</span><div><h2 id="task-creative_edit">Creative transformation</h2><p>Use procedural shapes and effects to give an imagined transformation a visible plan.</p></div></div>
-          <article class="case-card" id="case-0329" data-case-id="0329" data-duration="5.04166667" data-fps="24" aria-labelledby="title-0329">
-    <div class="case-heading"><h3 id="title-0329">A living botanical figure</h3><a class="case-id" href="#case-0329" aria-label="Link to case 0329">CASE 0329 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Transform the person into a living figure made of leaves, flowers, and vines.</p>
-    <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0329/source.jpg" alt="Source video: A living botanical figure" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0329/source.mp4" aria-label="Source video: A living botanical figure" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0329/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: A living botanical figure in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0329/proxy.jpg" alt="Executable proxy: A living botanical figure" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0329/proxy.mp4" aria-label="Executable proxy: A living botanical figure" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0329/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: A living botanical figure in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0329/without-proxy.jpg" alt="Without proxy: A living botanical figure" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0329/without-proxy.mp4" aria-label="Without proxy: A living botanical figure" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0329/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: A living botanical figure in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
-      <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0329/with-proxy.jpg" alt="With proxy: A living botanical figure" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0329/with-proxy.mp4" aria-label="With proxy: A living botanical figure" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0329/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: A living botanical figure in a new tab" title="Open this video">↗</a>
-      </div>
-    </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0329">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="5.04166667" value="0" step="0.04166667" aria-label="Seek all four videos in case 0329">
-      <span class="time-label">0.0 / 5.0 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
-    </div>
-    <p class="case-observation">The baseline adds foliage while retaining natural skin. Proxy guidance transforms the visible face and hand into green botanical material and keeps the leaf-raising motion.</p>
+    <p class="case-observation">Both H3-Open (INT8) and Wan 3.0 keep sand actively pouring or stuck in the upper bulb. Stage 1 deduces that all sand must rest statically at the bottom after three hours, and ProxyEditor renders the drained glass cleanly.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
         </section>
-<section class="task-section container" id="global_style" aria-labelledby="task-global_style">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">07</span><div><h2 id="task-global_style">Global stylization</h2><p>Give the requested visual treatment a concrete procedural preview.</p></div></div>
-          <article class="case-card" id="case-0041" data-case-id="0041" data-duration="4.04166667" data-fps="24" aria-labelledby="title-0041">
-    <div class="case-heading"><h3 id="title-0041">A portrait in graphic color</h3><a class="case-id" href="#case-0041" aria-label="Link to case 0041">CASE 0041 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Render the portrait in a Pop Art aesthetic.</p>
+<section class="task-section container" id="reference" aria-labelledby="task-reference">
+          <div class="task-heading">
+            <span class="task-number" aria-hidden="true">03</span>
+            <div>
+              <div class="task-title-row"><h2 id="task-reference">Reference-Guided Transfer</h2><span class="track-badge is-ood">Zero-Shot OOD · Unseen in ProxyTemp-5K</span></div>
+              <p>Zero reference pairs appear in ProxyTemp-5K. Encoding target geometry, seasonal foliage, and coarse chromatic brushwork in the 3D proxy unlocks zero-shot reference editing.</p>
+            </div>
+          </div>
+          <article class="case-card" id="case-ref-cube" data-case-id="ref-cube" data-benchmark-id="Ref_Reference_size_shape_change_10" data-duration="3.58333333" data-fps="24" aria-labelledby="title-ref-cube">
+    <div class="case-heading">
+      <h3 id="title-ref-cube">Reshaping the Unisphere into a reference-matched steel cube</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Ref_Reference_size_shape_change_10</span>
+        <a class="case-id" href="#case-ref-cube" aria-label="Permalink to ref-cube">#ref-cube ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>Change the Unisphere sculpture to match the shape in the reference image while maintaining the intricate lattice and continent details.</p>
+      <a class="ref-pill" href="assets/cases/ref-cube/reference.jpg" target="_blank" rel="noopener" title="Open full reference image">
+          <img src="assets/cases/ref-cube/reference.jpg" width="46" height="32" loading="lazy" decoding="async" alt="Reference: Reshaping the Unisphere into a reference-matched steel cube">
+          <span>Reference<small>Open full reference image ↗</small></span>
+        </a>
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0041/source.jpg" alt="Source video: A portrait in graphic color" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0041/source.mp4" aria-label="Source video: A portrait in graphic color" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0041/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: A portrait in graphic color in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/ref-cube/source.jpg" alt="Source video: Reshaping the Unisphere into a reference-matched steel cube" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/source.mp4" aria-label="Source video: Reshaping the Unisphere into a reference-matched steel cube" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Reshaping the Unisphere into a reference-matched steel cube in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0041/proxy.jpg" alt="Executable proxy: A portrait in graphic color" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0041/proxy.mp4" aria-label="Executable proxy: A portrait in graphic color" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0041/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: A portrait in graphic color in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/ref-cube/proxy.jpg" alt="Edit-Local 3D Proxy: Reshaping the Unisphere into a reference-matched steel cube" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/proxy.mp4" aria-label="Edit-Local 3D Proxy: Reshaping the Unisphere into a reference-matched steel cube" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Reshaping the Unisphere into a reference-matched steel cube in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0041/without-proxy.jpg" alt="Without proxy: A portrait in graphic color" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0041/without-proxy.mp4" aria-label="Without proxy: A portrait in graphic color" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0041/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: A portrait in graphic color in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/ref-cube/h3-open.jpg" alt="H3-Open (INT8): Reshaping the Unisphere into a reference-matched steel cube" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/h3-open.mp4" aria-label="H3-Open (INT8): Reshaping the Unisphere into a reference-matched steel cube" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Reshaping the Unisphere into a reference-matched steel cube in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">1.74 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0041/with-proxy.jpg" alt="With proxy: A portrait in graphic color" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0041/with-proxy.mp4" aria-label="With proxy: A portrait in graphic color" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0041/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: A portrait in graphic color in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/ref-cube/wan3.jpg" alt="Wan 3.0: Reshaping the Unisphere into a reference-matched steel cube" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/wan3.mp4" aria-label="Wan 3.0: Reshaping the Unisphere into a reference-matched steel cube" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Reshaping the Unisphere into a reference-matched steel cube in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-cube/proxyeditor.jpg" alt="ProxyEditor (Ours): Reshaping the Unisphere into a reference-matched steel cube" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-cube/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Reshaping the Unisphere into a reference-matched steel cube" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-cube/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Reshaping the Unisphere into a reference-matched steel cube in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0041">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="4.04166667" value="0" step="0.04166667" aria-label="Seek all four videos in case 0041">
-      <span class="time-label">0.0 / 4.0 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for ref-cube">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="3.58333333" value="0" step="0.04166667" aria-label="Seek all five videos in ref-cube">
+      <span class="time-label">0.0 / 3.6 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">The baseline mainly recolors photographic texture. Proxy guidance adds the requested graphic outlines and halftone detail.</p>
+    <p class="case-observation">H3-Open (INT8) keeps the landmark spherical, and Wan 3.0 turns it into a colorful Rubik&#x27;s Cube that loses the steel structure. ProxyEditor maps the 3D cube geometry directly onto the original metallic lattice and continents.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
-<article class="case-card" id="case-0055" data-case-id="0055" data-duration="2.70833333" data-fps="24" aria-labelledby="title-0055">
-    <div class="case-heading"><h3 id="title-0055">Rain over the lake</h3><a class="case-id" href="#case-0055" aria-label="Link to case 0055">CASE 0055 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Give the lakeside scene a rainy atmosphere.</p>
+<article class="case-card" id="case-ref-starry" data-case-id="ref-starry" data-benchmark-id="Ref_Reference_global_style_change_04" data-duration="9.75000000" data-fps="24" aria-labelledby="title-ref-starry">
+    <div class="case-heading">
+      <h3 id="title-ref-starry">Swirling Van Gogh starry-night style transfer</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Ref_Reference_global_style_change_04</span>
+        <a class="case-id" href="#case-ref-starry" aria-label="Permalink to ref-starry">#ref-starry ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>Turn the video into the style shown in the reference.</p>
+      <a class="ref-pill" href="assets/cases/ref-starry/reference.jpg" target="_blank" rel="noopener" title="Open full reference image">
+          <img src="assets/cases/ref-starry/reference.jpg" width="46" height="32" loading="lazy" decoding="async" alt="Reference: Swirling Van Gogh starry-night style transfer">
+          <span>Reference<small>Open full reference image ↗</small></span>
+        </a>
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0055/source.jpg" alt="Source video: Rain over the lake" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0055/source.mp4" aria-label="Source video: Rain over the lake" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0055/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Rain over the lake in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/ref-starry/source.jpg" alt="Source video: Swirling Van Gogh starry-night style transfer" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/source.mp4" aria-label="Source video: Swirling Van Gogh starry-night style transfer" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Swirling Van Gogh starry-night style transfer in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0055/proxy.jpg" alt="Executable proxy: Rain over the lake" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0055/proxy.mp4" aria-label="Executable proxy: Rain over the lake" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0055/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: Rain over the lake in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/ref-starry/proxy.jpg" alt="Edit-Local 3D Proxy: Swirling Van Gogh starry-night style transfer" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/proxy.mp4" aria-label="Edit-Local 3D Proxy: Swirling Van Gogh starry-night style transfer" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Swirling Van Gogh starry-night style transfer in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0055/without-proxy.jpg" alt="Without proxy: Rain over the lake" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0055/without-proxy.mp4" aria-label="Without proxy: Rain over the lake" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0055/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: Rain over the lake in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/ref-starry/h3-open.jpg" alt="H3-Open (INT8): Swirling Van Gogh starry-night style transfer" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/h3-open.mp4" aria-label="H3-Open (INT8): Swirling Van Gogh starry-night style transfer" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Swirling Van Gogh starry-night style transfer in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.63 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0055/with-proxy.jpg" alt="With proxy: Rain over the lake" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0055/with-proxy.mp4" aria-label="With proxy: Rain over the lake" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0055/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: Rain over the lake in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/ref-starry/wan3.jpg" alt="Wan 3.0: Swirling Van Gogh starry-night style transfer" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/wan3.mp4" aria-label="Wan 3.0: Swirling Van Gogh starry-night style transfer" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Swirling Van Gogh starry-night style transfer in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.85 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-starry/proxyeditor.jpg" alt="ProxyEditor (Ours): Swirling Van Gogh starry-night style transfer" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-starry/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Swirling Van Gogh starry-night style transfer" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-starry/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Swirling Van Gogh starry-night style transfer in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0055">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="2.70833333" value="0" step="0.04166667" aria-label="Seek all four videos in case 0055">
-      <span class="time-label">0.0 / 2.7 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for ref-starry">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="9.75000000" value="0" step="0.04166667" aria-label="Seek all five videos in ref-starry">
+      <span class="time-label">0.0 / 9.8 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">The no-proxy result retains the sunny weather. The guided result introduces visible rain and a darker, cloudier atmosphere.</p>
+    <p class="case-observation">H3-Open (INT8) leaves the coastal footage untouched, and Wan 3.0 collapses into a nearly static frame. ProxyEditor transfers the swirling brushwork and indigo-gold palette across the entire moving horizon.</p>
+    <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
+  </article>
+<article class="case-card" id="case-ref-blossom" data-case-id="ref-blossom" data-benchmark-id="Ref_Reference_season_change_02" data-duration="9.75000000" data-fps="24" aria-labelledby="title-ref-blossom">
+    <div class="case-heading">
+      <h3 id="title-ref-blossom">Transforming an autumn park path into spring cherry blossoms</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Ref_Reference_season_change_02</span>
+        <a class="case-id" href="#case-ref-blossom" aria-label="Permalink to ref-blossom">#ref-blossom ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>Transform the scene into a vista that reflects the season in the reference.</p>
+      <a class="ref-pill" href="assets/cases/ref-blossom/reference.jpg" target="_blank" rel="noopener" title="Open full reference image">
+          <img src="assets/cases/ref-blossom/reference.jpg" width="46" height="32" loading="lazy" decoding="async" alt="Reference: Transforming an autumn park path into spring cherry blossoms">
+          <span>Reference<small>Open full reference image ↗</small></span>
+        </a>
+    </div>
+    <div class="video-grid"><figure class="video-panel source" data-role="source">
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/source.jpg" alt="Source video: Transforming an autumn park path into spring cherry blossoms" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/source.mp4" aria-label="Source video: Transforming an autumn park path into spring cherry blossoms" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Transforming an autumn park path into spring cherry blossoms in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel proxy" data-role="proxy">
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/proxy.jpg" alt="Edit-Local 3D Proxy: Transforming an autumn park path into spring cherry blossoms" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/proxy.mp4" aria-label="Edit-Local 3D Proxy: Transforming an autumn park path into spring cherry blossoms" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Transforming an autumn park path into spring cherry blossoms in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">1.88 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/h3-open.jpg" alt="H3-Open (INT8): Transforming an autumn park path into spring cherry blossoms" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/h3-open.mp4" aria-label="H3-Open (INT8): Transforming an autumn park path into spring cherry blossoms" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Transforming an autumn park path into spring cherry blossoms in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/wan3.jpg" alt="Wan 3.0: Transforming an autumn park path into spring cherry blossoms" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/wan3.mp4" aria-label="Wan 3.0: Transforming an autumn park path into spring cherry blossoms" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Transforming an autumn park path into spring cherry blossoms in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.85 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/ref-blossom/proxyeditor.jpg" alt="ProxyEditor (Ours): Transforming an autumn park path into spring cherry blossoms" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/ref-blossom/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Transforming an autumn park path into spring cherry blossoms" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/ref-blossom/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Transforming an autumn park path into spring cherry blossoms in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure></div>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for ref-blossom">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="9.75000000" value="0" step="0.04166667" aria-label="Seek all five videos in ref-blossom">
+      <span class="time-label">0.0 / 9.8 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    </div>
+    <p class="case-observation">Wan 3.0 ignores the spring reference and retains the golden autumn leaves, while H3-Open (INT8) only partially recolors the right side. ProxyEditor follows the spring canopy proxy to bloom every tree and green the lawn.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
         </section>
-<section class="task-section container" id="subtitle_edit" aria-labelledby="task-subtitle_edit">
-          <div class="task-heading"><span class="task-number" aria-hidden="true">08</span><div><h2 id="task-subtitle_edit">Subtitle editing</h2><p>Add, replace, or remove on-screen text while retaining the source scene.</p></div></div>
-          <article class="case-card" id="case-0405" data-case-id="0405" data-duration="2.70833333" data-fps="24" aria-labelledby="title-0405">
-    <div class="case-heading"><h3 id="title-0405">Clean sky, no subtitle band</h3><a class="case-id" href="#case-0405" aria-label="Link to case 0405">CASE 0405 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Remove the subtitles from the aerial landscape.</p>
+<section class="task-section container" id="spatial" aria-labelledby="task-spatial">
+          <div class="task-heading">
+            <span class="task-number" aria-hidden="true">04</span>
+            <div>
+              <div class="task-title-row"><h2 id="task-spatial">Spatial &amp; Appearance Editing</h2><span class="track-badge is-ood">Zero-Shot OOD · Unseen in ProxyTemp-5K</span></div>
+              <p>Even on conventional spatial edits unseen during training, explicit screen-anchored 3D proxies tighten localization, object swaps, and perspective-correct repositioning.</p>
+            </div>
+          </div>
+          <article class="case-card" id="case-sp-sketch" data-case-id="sp-sketch" data-benchmark-id="Sp_Object_style_change_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-sp-sketch">
+    <div class="case-heading">
+      <h3 id="title-sp-sketch">Subject-local hand-drawn sketch over a photorealistic valley</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Sp_Object_style_change_06</span>
+        <a class="case-id" href="#case-sp-sketch" aria-label="Permalink to sp-sketch">#sp-sketch ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>Transform the man in the video into the style of hand-drawn sketches.</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0405/source.jpg" alt="Source video: Clean sky, no subtitle band" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0405/source.mp4" aria-label="Source video: Clean sky, no subtitle band" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0405/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Clean sky, no subtitle band in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/sp-sketch/source.jpg" alt="Source video: Subject-local hand-drawn sketch over a photorealistic valley" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/source.mp4" aria-label="Source video: Subject-local hand-drawn sketch over a photorealistic valley" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Subject-local hand-drawn sketch over a photorealistic valley in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0405/proxy.jpg" alt="Executable proxy: Clean sky, no subtitle band" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0405/proxy.mp4" aria-label="Executable proxy: Clean sky, no subtitle band" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0405/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: Clean sky, no subtitle band in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/sp-sketch/proxy.jpg" alt="Edit-Local 3D Proxy: Subject-local hand-drawn sketch over a photorealistic valley" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/proxy.mp4" aria-label="Edit-Local 3D Proxy: Subject-local hand-drawn sketch over a photorealistic valley" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Subject-local hand-drawn sketch over a photorealistic valley in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.90 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0405/without-proxy.jpg" alt="Without proxy: Clean sky, no subtitle band" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0405/without-proxy.mp4" aria-label="Without proxy: Clean sky, no subtitle band" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0405/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: Clean sky, no subtitle band in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/sp-sketch/h3-open.jpg" alt="H3-Open (INT8): Subject-local hand-drawn sketch over a photorealistic valley" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/h3-open.mp4" aria-label="H3-Open (INT8): Subject-local hand-drawn sketch over a photorealistic valley" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Subject-local hand-drawn sketch over a photorealistic valley in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">2.43 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0405/with-proxy.jpg" alt="With proxy: Clean sky, no subtitle band" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0405/with-proxy.mp4" aria-label="With proxy: Clean sky, no subtitle band" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0405/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: Clean sky, no subtitle band in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/sp-sketch/wan3.jpg" alt="Wan 3.0: Subject-local hand-drawn sketch over a photorealistic valley" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/wan3.mp4" aria-label="Wan 3.0: Subject-local hand-drawn sketch over a photorealistic valley" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Subject-local hand-drawn sketch over a photorealistic valley in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-sketch/proxyeditor.jpg" alt="ProxyEditor (Ours): Subject-local hand-drawn sketch over a photorealistic valley" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-sketch/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Subject-local hand-drawn sketch over a photorealistic valley" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-sketch/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Subject-local hand-drawn sketch over a photorealistic valley in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0405">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="2.70833333" value="0" step="0.04166667" aria-label="Seek all four videos in case 0405">
-      <span class="time-label">0.0 / 2.7 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for sp-sketch">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="Seek all five videos in sp-sketch">
+      <span class="time-label">0.0 / 10.0 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">The no-proxy output retains the top caption. The guided result removes the band while retaining the landscape.</p>
+    <p class="case-observation">H3-Open (INT8) keeps the man photographic, whereas Wan 3.0 leaks the sketch filter globally across the entire mountain landscape. The edit-local subject proxy isolates the pencil sketch cleanly to the man alone.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
-<article class="case-card" id="case-0413" data-case-id="0413" data-duration="2.70833333" data-fps="24" aria-labelledby="title-0413">
-    <div class="case-heading"><h3 id="title-0413">Add a line to the night skyline</h3><a class="case-id" href="#case-0413" aria-label="Link to case 0413">CASE 0413 ↗</a></div>
-    <p class="edit-request"><b>Edit request</b>Add &quot;Beneath a starless sky, city lights hum a quiet lullaby.&quot; at the bottom in white text with a black outline.</p>
+<article class="case-card" id="case-sp-swap" data-case-id="sp-swap" data-benchmark-id="Sp_Object_location_swap_06" data-duration="10.00000000" data-fps="24" aria-labelledby="title-sp-swap">
+    <div class="case-heading">
+      <h3 id="title-sp-swap">Swapping the orange juice glass and tabletop bonsai</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Sp_Object_location_swap_06</span>
+        <a class="case-id" href="#case-sp-swap" aria-label="Permalink to sp-swap">#sp-swap ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>Swap the positions of the glass cup with orange juice with the bonsai on the table.</p>
+      
+    </div>
     <div class="video-grid"><figure class="video-panel source" data-role="source">
-      <figcaption class="view-label"><span>Source video</span><span>INPUT</span></figcaption>
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0413/source.jpg" alt="Source video: Add a line to the night skyline" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0413/source.mp4" aria-label="Source video: Add a line to the night skyline" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0413/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Add a line to the night skyline in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/sp-swap/source.jpg" alt="Source video: Swapping the orange juice glass and tabletop bonsai" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/source.mp4" aria-label="Source video: Swapping the orange juice glass and tabletop bonsai" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Swapping the orange juice glass and tabletop bonsai in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
 <figure class="video-panel proxy" data-role="proxy">
-      <figcaption class="view-label"><span>Executable proxy</span><span>PLAN</span></figcaption>
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0413/proxy.jpg" alt="Executable proxy: Add a line to the night skyline" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0413/proxy.mp4" aria-label="Executable proxy: Add a line to the night skyline" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0413/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Executable proxy: Add a line to the night skyline in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/sp-swap/proxy.jpg" alt="Edit-Local 3D Proxy: Swapping the orange juice glass and tabletop bonsai" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/proxy.mp4" aria-label="Edit-Local 3D Proxy: Swapping the orange juice glass and tabletop bonsai" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Swapping the orange juice glass and tabletop bonsai in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel baseline" data-role="without-proxy">
-      <figcaption class="view-label"><span>Without proxy</span><span>H3</span></figcaption>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">3.84 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0413/without-proxy.jpg" alt="Without proxy: Add a line to the night skyline" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0413/without-proxy.mp4" aria-label="Without proxy: Add a line to the night skyline" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0413/without-proxy.mp4" target="_blank" rel="noopener" aria-label="Open Without proxy: Add a line to the night skyline in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/sp-swap/h3-open.jpg" alt="H3-Open (INT8): Swapping the orange juice glass and tabletop bonsai" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/h3-open.mp4" aria-label="H3-Open (INT8): Swapping the orange juice glass and tabletop bonsai" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Swapping the orange juice glass and tabletop bonsai in a new tab" title="Open this video">↗</a>
       </div>
     </figure>
-<figure class="video-panel guided" data-role="with-proxy">
-      <figcaption class="view-label"><span>With proxy</span><span>EARLY-STEP</span></figcaption>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
       <div class="video-frame" style="aspect-ratio:960/544">
-        <img class="video-poster" src="assets/cases/0413/with-proxy.jpg" alt="With proxy: Add a line to the night skyline" width="960" height="544" loading="lazy" decoding="async">
-        <video muted playsinline loop preload="none" data-src="assets/cases/0413/with-proxy.mp4" aria-label="With proxy: Add a line to the night skyline" tabindex="-1"></video>
-        <a class="open-video" href="assets/cases/0413/with-proxy.mp4" target="_blank" rel="noopener" aria-label="Open With proxy: Add a line to the night skyline in a new tab" title="Open this video">↗</a>
+        <img class="video-poster" src="assets/cases/sp-swap/wan3.jpg" alt="Wan 3.0: Swapping the orange juice glass and tabletop bonsai" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/wan3.mp4" aria-label="Wan 3.0: Swapping the orange juice glass and tabletop bonsai" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Swapping the orange juice glass and tabletop bonsai in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">5.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-swap/proxyeditor.jpg" alt="ProxyEditor (Ours): Swapping the orange juice glass and tabletop bonsai" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-swap/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Swapping the orange juice glass and tabletop bonsai" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-swap/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Swapping the orange juice glass and tabletop bonsai in a new tab" title="Open this video">↗</a>
       </div>
     </figure></div>
-    <div class="case-controls" role="group" aria-label="Synchronized playback for case 0413">
-      <button class="transport" data-action="play" type="button" aria-label="Play all four videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
-      <button class="transport" data-action="restart" type="button" aria-label="Restart all four videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
-      <input class="seek" type="range" min="0" max="2.70833333" value="0" step="0.04166667" aria-label="Seek all four videos in case 0413">
-      <span class="time-label">0.0 / 2.7 s</span><span class="loop-note">4 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for sp-swap">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="Seek all five videos in sp-swap">
+      <span class="time-label">0.0 / 10.0 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
     </div>
-    <p class="case-observation">The baseline prints the instruction word &quot;Add&quot; and uses black text on a filled white banner. The guided result adds the intended sentence as white outlined text.</p>
+    <p class="case-observation">Wan 3.0 leaves both objects unmoved, and H3-Open (INT8) swaps them while altering the bonsai pot. Guided by the exact 3D tabletop layout, ProxyEditor exchanges both objects while keeping shadows and lighting consistent.</p>
+    <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
+  </article>
+<article class="case-card" id="case-sp-canoe" data-case-id="sp-canoe" data-benchmark-id="Sp_Object_location_change_02" data-duration="10.00000000" data-fps="24" aria-labelledby="title-sp-canoe">
+    <div class="case-heading">
+      <h3 id="title-sp-canoe">Repositioning the canoe further back toward the forest</h3>
+      <div class="case-meta-links">
+        <span class="bench-chip">Sp_Object_location_change_02</span>
+        <a class="case-id" href="#case-sp-canoe" aria-label="Permalink to sp-canoe">#sp-canoe ↗</a>
+      </div>
+    </div>
+    <div class="case-prompt-bar">
+      <p class="edit-request"><b>Edit request</b>Move the canoe and the person rowing it to a location on the lake that is further back and closer to the forest.</p>
+      
+    </div>
+    <div class="video-grid"><figure class="video-panel source" data-role="source">
+      <figcaption class="view-label"><span>Source video</span><span class="view-tag">INPUT</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/source.jpg" alt="Source video: Repositioning the canoe further back toward the forest" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/source.mp4" aria-label="Source video: Repositioning the canoe further back toward the forest" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/source.mp4" target="_blank" rel="noopener" aria-label="Open Source video: Repositioning the canoe further back toward the forest in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel proxy" data-role="proxy">
+      <figcaption class="view-label"><span>Edit-Local 3D Proxy</span><span class="view-tag">3D PLAN</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/proxy.jpg" alt="Edit-Local 3D Proxy: Repositioning the canoe further back toward the forest" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/proxy.mp4" aria-label="Edit-Local 3D Proxy: Repositioning the canoe further back toward the forest" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/proxy.mp4" target="_blank" rel="noopener" aria-label="Open Edit-Local 3D Proxy: Repositioning the canoe further back toward the forest in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel baseline" data-role="h3-open">
+      <figcaption class="view-label"><span>H3-Open (INT8)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/h3-open.jpg" alt="H3-Open (INT8): Repositioning the canoe further back toward the forest" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/h3-open.mp4" aria-label="H3-Open (INT8): Repositioning the canoe further back toward the forest" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/h3-open.mp4" target="_blank" rel="noopener" aria-label="Open H3-Open (INT8): Repositioning the canoe further back toward the forest in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel wan3" data-role="wan3">
+      <figcaption class="view-label"><span>Wan 3.0</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">0.00 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/wan3.jpg" alt="Wan 3.0: Repositioning the canoe further back toward the forest" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/wan3.mp4" aria-label="Wan 3.0: Repositioning the canoe further back toward the forest" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/wan3.mp4" target="_blank" rel="noopener" aria-label="Open Wan 3.0: Repositioning the canoe further back toward the forest in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure>
+<figure class="video-panel guided" data-role="proxyeditor">
+      <figcaption class="view-label"><span>ProxyEditor (Ours)</span><span class="view-score" title="Gemini-3.1-Pro (0–5)">4.50 / 5</span></figcaption>
+      <div class="video-frame" style="aspect-ratio:960/544">
+        <img class="video-poster" src="assets/cases/sp-canoe/proxyeditor.jpg" alt="ProxyEditor (Ours): Repositioning the canoe further back toward the forest" width="960" height="544" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" data-src="assets/cases/sp-canoe/proxyeditor.mp4" aria-label="ProxyEditor (Ours): Repositioning the canoe further back toward the forest" tabindex="-1"></video>
+        <a class="open-video" href="assets/cases/sp-canoe/proxyeditor.mp4" target="_blank" rel="noopener" aria-label="Open ProxyEditor (Ours): Repositioning the canoe further back toward the forest in a new tab" title="Open this video">↗</a>
+      </div>
+    </figure></div>
+    <div class="case-controls" role="group" aria-label="Synchronized playback for sp-canoe">
+      <button class="transport" data-action="play" type="button" aria-label="Play all five videos" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6Z"/></svg><span>Play</span></button>
+      <button class="transport" data-action="restart" type="button" aria-label="Restart all five videos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4a6 6 0 1 1-1 6" fill="none"/><path d="M3 1v4h4" fill="none"/></svg><span>Restart</span></button>
+      <input class="seek" type="range" min="0" max="10.00000000" value="0" step="0.04166667" aria-label="Seek all five videos in sp-canoe">
+      <span class="time-label">0.0 / 10.0 s</span><span class="loop-note">5 views · muted · loop</span><span class="case-status" role="status">Loading…</span>
+    </div>
+    <p class="case-observation">Both H3-Open (INT8) and Wan 3.0 leave the canoe anchored in the foreground. ProxyEditor follows the rescaled distant 3D boat proxy to move the rower toward the treeline with realistic perspective and water ripples.</p>
     <div class="case-error" role="status"><span>Video playback could not load. You can retry or open an individual video.</span><button type="button" data-action="retry">Retry</button></div>
   </article>
         </section>
       <div class="gallery-note container">
         <span class="note-line"></span>
-        <p>Selected OpenVE-Bench and ReCo-Bench comparisons with visible improvements from proxy guidance. Both outputs in each comparison use the same frozen H3 model, seed 42, and 20 sampling steps. The source remains active throughout; the edited proxy is used only in the first five steps. Edit descriptions are abbreviated for readability.</p>
+        <p>All 12 showcases are drawn from OmniEdit-Bench (690 visual tasks) and evaluated under the identical Gemini-3.1-Pro 0–5 rubric (scores shown per edited output). ProxyEditor is trained exclusively on ProxyTemp-5K (temporal only) and runs on open-weight INT8 MiniMax-H3 with 20 shifted Euler steps (proxy active on steps 1–5; source video active on all 20 steps). All five views per case are frame-rate normalized to 24 FPS for synchronized browser playback.</p>
       </div>
     </section>
 
     <section id="benchmark" class="benchmark-section container" aria-labelledby="benchmark-title">
       <div class="benchmark-intro">
-        <div><p class="eyebrow">QUANTITATIVE EVALUATION</p><h2 id="benchmark-title">OpenVE-Bench</h2><p class="benchmark-description">Three judgments per output. Scores reported for all eight editing tasks.</p></div>
-        <div class="benchmark-highlights" role="list" aria-label="Task improvements"><div class="benchmark-highlight" role="listitem" data-highlight-category="subtitle_edit">
-          <span class="benchmark-highlight-label">Text and subtitles</span>
-          <div class="benchmark-highlight-gain"><strong>+0.56</strong><span>points</span></div>
-          <span class="benchmark-highlight-note">vs. no proxy</span>
-        </div><div class="benchmark-highlight" role="listitem" data-highlight-category="camera_edit">
-          <span class="benchmark-highlight-label">Camera edit</span>
-          <div class="benchmark-highlight-gain"><strong>+0.45</strong><span>points</span></div>
-          <span class="benchmark-highlight-note">vs. no proxy</span>
-        </div><div class="benchmark-highlight" role="listitem" data-highlight-category="local_add">
-          <span class="benchmark-highlight-label">Object addition</span>
-          <div class="benchmark-highlight-gain"><strong>+0.28</strong><span>points</span></div>
-          <span class="benchmark-highlight-note">vs. no proxy</span>
+        <div><p class="eyebrow">QUANTITATIVE EVALUATION</p><h2 id="benchmark-title">OmniEdit-Bench &amp; Controlled Ablations</h2><p class="benchmark-description">Trained exclusively on 5,352 temporal edits (ProxyTemp-5K), an open-weight INT8 backbone improves by +27.2% overall, transfers zero-shot to unseen tracks, and surpasses frontier commercial editors.</p></div>
+        <div class="benchmark-highlights" role="list" aria-label="Key quantitative gains"><div class="benchmark-highlight" role="listitem" data-highlight="temporal">
+          <span class="benchmark-highlight-label">Temporal (In-Domain)</span>
+          <div class="benchmark-highlight-gain"><strong>+93.2%</strong></div>
+          <span class="benchmark-highlight-delta">1.30 → 2.51</span>
+          <span class="benchmark-highlight-note">vs. H3-Open (INT8)</span>
+        </div><div class="benchmark-highlight is-ood" role="listitem" data-highlight="reasoning">
+          <span class="benchmark-highlight-label">Reasoning (Zero-Shot)</span>
+          <div class="benchmark-highlight-gain"><strong>+45.8%</strong></div>
+          <span class="benchmark-highlight-delta">1.98 → 2.88</span>
+          <span class="benchmark-highlight-note">vs. H3-Open (INT8)</span>
+        </div><div class="benchmark-highlight is-ood" role="listitem" data-highlight="reference">
+          <span class="benchmark-highlight-label">Reference (Zero-Shot)</span>
+          <div class="benchmark-highlight-gain"><strong>+25.1%</strong></div>
+          <span class="benchmark-highlight-delta">2.77 → 3.47</span>
+          <span class="benchmark-highlight-note">vs. H3-Open (INT8)</span>
+        </div><div class="benchmark-highlight is-compiler" role="listitem" data-highlight="cost">
+          <span class="benchmark-highlight-label">Lower Proxy Cost</span>
+          <div class="benchmark-highlight-gain"><strong>20.2×</strong></div>
+          <span class="benchmark-highlight-delta">$5.65 → $0.28</span>
+          <span class="benchmark-highlight-note">vs. full-scene agent</span>
         </div></div>
       </div>
-      <div class="benchmark-table-wrap"><table class="benchmark-table" aria-describedby="benchmark-protocol"><caption>OpenVE-Bench scores from Gemini 3.1 Pro (preview), averaged over three judgments per output. Higher is better on a 1–5 scale.</caption><thead><tr><th scope="col">Editing task</th><th scope="col">Without proxy</th><th scope="col">With proxy</th><th scope="col">Change</th></tr></thead><tbody><tr data-category="global_style"><th scope="row">Global style</th><td data-arm="baseline">2.43</td><td data-arm="proxy">2.38</td><td class="delta negative">-0.05</td></tr><tr data-category="local_change"><th scope="row">Local change</th><td data-arm="baseline">3.39</td><td data-arm="proxy">3.39</td><td class="delta neutral">0.00</td></tr><tr data-category="background_change"><th scope="row">Background change</th><td data-arm="baseline">2.39</td><td data-arm="proxy">2.42</td><td class="delta positive">+0.03</td></tr><tr data-category="local_remove"><th scope="row">Object removal</th><td data-arm="baseline">2.40</td><td data-arm="proxy">2.06</td><td class="delta negative">-0.34</td></tr><tr data-category="local_add"><th scope="row">Object addition</th><td data-arm="baseline">2.40</td><td data-arm="proxy">2.68</td><td class="delta positive">+0.28</td></tr><tr data-category="creative_edit"><th scope="row">Creative edit</th><td data-arm="baseline">3.47</td><td data-arm="proxy">3.33</td><td class="delta negative">-0.14</td></tr><tr data-category="camera_edit"><th scope="row">Camera edit</th><td data-arm="baseline">2.44</td><td data-arm="proxy">2.89</td><td class="delta positive">+0.45</td></tr><tr data-category="subtitle_edit"><th scope="row">Text and subtitles</th><td data-arm="baseline">3.00</td><td data-arm="proxy">3.56</td><td class="delta positive">+0.56</td></tr></tbody></table></div>
-      <div class="benchmark-notes" id="benchmark-protocol"><p>Gemini 3.1 Pro (preview) · Official task rubrics · Temperature 0.7 · 1–5, higher is better.</p><p>All eight tasks are shown, including improvements, unchanged scores, and regressions.</p><p>Current results use frozen H3 with 20 sampling steps and seed 42. The source is active throughout; proxy guidance is limited to the first five steps.</p></div>
+      <div class="benchmark-table-wrap"><table class="benchmark-table" aria-describedby="benchmark-protocol"><caption>Table 1. Main evaluation on OmniEdit-Bench (690 visual tasks across Spatial 240, Temporal 200, Reasoning 50, Reference 200; 0–5 scale, Gemini-3.1-Pro). Bold and underline denote the best and second-best scores.</caption><thead><tr><th scope="col">Method</th><th scope="col">Overall</th><th scope="col">Spatial</th><th scope="col">Temporal</th><th scope="col">Reasoning</th><th scope="col">Reference</th></tr></thead><tbody><tr class="group-row"><td colspan="6">Closed-Source Commercial Editors</td></tr><tr data-method="grok-imagine"><th scope="row">Grok Imagine</th><td>1.22</td><td>2.59</td><td>0.75</td><td>0.90</td><td>0.66</td></tr><tr data-method="runway-aleph"><th scope="row">Runway Aleph</th><td>1.33</td><td>2.71</td><td>0.83</td><td>1.02</td><td>0.76</td></tr><tr data-method="seedance-2-0"><th scope="row">Seedance 2.0</th><td>1.87</td><td>2.85</td><td>1.26</td><td>1.49</td><td>–</td></tr><tr data-method="kling-v3-omni"><th scope="row">KlingV3-Omni</th><td>1.89</td><td>2.98</td><td>0.93</td><td>1.15</td><td>2.50</td></tr><tr data-method="wan-2-7-edit"><th scope="row">Wan2.7-Edit</th><td>2.12</td><td>3.49</td><td>1.45</td><td>1.23</td><td>2.32</td></tr><tr data-method="seedance-2-5"><th scope="row">Seedance 2.5</th><td>2.56</td><td>3.72</td><td>1.31</td><td>1.60</td><td>2.63</td></tr><tr data-method="wan-3-0"><th scope="row">Wan 3.0</th><td>3.02</td><td><strong>4.09</strong></td><td><u>2.09</u></td><td>1.67</td><td>3.00</td></tr><tr data-method="h3-proprietary"><th scope="row">H3-Proprietary</th><td><u>3.06</u></td><td>3.94</td><td>2.00</td><td><u>2.50</u></td><td><u>3.37</u></td></tr><tr class="group-row"><td colspan="6">Open-Source Video Editors</td></tr><tr data-method="videocof"><th scope="row">VideoCoF</th><td>0.91</td><td>1.28</td><td>0.58</td><td>0.45</td><td>–</td></tr><tr data-method="kiwi-edit"><th scope="row">Kiwi-Edit</th><td>1.45</td><td>2.15</td><td>0.82</td><td>0.66</td><td>1.39</td></tr><tr data-method="joyai-video-edit-1-1"><th scope="row">JoyAI-Video-Edit 1.1</th><td>2.03</td><td>3.02</td><td>0.85</td><td>1.36</td><td>2.57</td></tr><tr class="group-row"><td colspan="6">Open-Weight Backbone (MiniMax-H3 INT8)</td></tr><tr data-method="h3-open"><th scope="row">H3-Open (INT8)</th><td>2.62</td><td>3.76</td><td>1.30</td><td>1.98</td><td>2.77</td></tr><tr class="ours-row" data-method="proxyeditor"><th scope="row">ProxyEditor (Ours)</th><td><strong>3.34</strong></td><td><u>4.03</u></td><td><strong>2.51</strong></td><td><strong>2.88</strong></td><td><strong>3.47</strong></td></tr></tbody></table></div>
+
+      <div class="analysis-grid">
+        <figure class="analysis-figure figure-card" id="scaling-figure">
+          <div class="figure-card-head">
+            <h3>Sample-Efficiency Scaling (&gt;5.3× vs. No-Proxy LoRA)</h3>
+            <p>With only 1,008 temporal clips (1k), ProxyEditor reaches 3.23 overall—already surpassing full-data (5.3k) No-Proxy LoRA (3.03) on Temporal, zero-shot Reasoning, and zero-shot Reference.</p>
+          </div>
+          <a class="method-figure-image" title="Open the scaling curve as a vector PDF" href="assets/scaling.pdf?v=da8c13b5efd5" target="_blank" rel="noopener" aria-label="Open the scaling curve as a vector PDF">
+            <img src="assets/scaling.webp?v=4a928b9486b6" width="2400" height="825" loading="lazy" decoding="async" alt="Sample-efficiency scaling curves across 0 to 5.3k ProxyTemp-5K training clips on Temporal, zero-shot Reasoning, and zero-shot Reference tracks comparing ProxyEditor against No-Proxy LoRA and H3-Proprietary.">
+          </a>
+        </figure>
+        <figure class="analysis-figure figure-card" id="pareto-figure">
+          <div class="figure-card-head">
+            <h3>Stage 1 Repair-Cap Pareto Frontier</h3>
+            <p>Targeted diff-patch repairs raise visual verification pass rate by +34.2 percentage points (58.7% → 92.9%) for only +$0.063 per clip across all 690 OmniEdit-Bench tasks.</p>
+          </div>
+          <a class="method-figure-image" title="Open the Pareto frontier figure as a vector PDF" href="assets/pareto.pdf?v=2e7f68790dc4" target="_blank" rel="noopener" aria-label="Open the Pareto frontier figure as a vector PDF">
+            <img src="assets/pareto.webp?v=ae6880d2765f" width="1400" height="1069" loading="lazy" decoding="async" alt="Stage 1 repair-cap Pareto frontier plotting visual verification pass rate against mean API cost from R=0 (58.7%, $0.217) to R=4 (92.9%, $0.280), plus pass-rate breakdown by repair round.">
+          </a>
+        </figure>
+      </div>
+
+      <div class="ablation-grid">
+        <div class="benchmark-table-wrap"><table class="benchmark-table"><caption>Table 3. Controlled identical-data ablations on OmniEdit-Bench (0–5 scale, Gemini-3.1-Pro).</caption><thead><tr><th scope="col">Method</th><th scope="col">Overall</th><th scope="col">Spatial</th><th scope="col">Temporal</th><th scope="col">Reasoning</th><th scope="col">Reference</th><th scope="col">$/Clip</th></tr></thead><tbody><tr class="group-row"><td colspan="7">(a) 2 × 2 Adaptation Factorial</td></tr><tr data-ablation="ab-base"><th scope="row">H3-Open (Unadapted, No Proxy)</th><td>2.62</td><td>3.76</td><td>1.30</td><td>1.98</td><td>2.77</td><td>$0.00</td></tr><tr data-ablation="ab-tf"><th scope="row">H3-Open + Proxy (Training-Free)</th><td>2.77</td><td>3.66</td><td>1.92</td><td>1.98</td><td>3.07</td><td>$0.28</td></tr><tr data-ablation="ab-lora"><th scope="row">No-Proxy LoRA (ProxyTemp-5K)</th><td>3.03</td><td>3.95</td><td>2.12</td><td>2.18</td><td>3.04</td><td>$0.00</td></tr><tr class="ours-row" data-ablation="ab-ours"><th scope="row">ProxyEditor (LoRA + Proxy, Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr><tr class="group-row"><td colspan="7">(b) Proxy Scope &amp; Synthesis Cost</td></tr><tr data-ablation="ab-fullscene"><th scope="row">Full-Scene 3D Proxy (Unconstrained)</th><td>3.37</td><td>4.07</td><td>2.60</td><td>2.33</td><td>3.58</td><td>$5.65</td></tr><tr class="ours-row" data-ablation="ab-editlocal"><th scope="row">Edit-Local 3D Proxy (Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr></tbody></table></div>
+        <div class="benchmark-table-wrap"><table class="benchmark-table"><caption>Table 4. Early-step vs. full-step proxy conditioning schedule (same Stage 1 proxies, data, and backbone).</caption><thead><tr><th scope="col">Proxy Schedule</th><th scope="col">Overall</th><th scope="col">Acc.</th><th scope="col">Pres.</th><th scope="col">Real.</th><th scope="col">Cons.</th></tr></thead><tbody><tr data-schedule="sched-full"><th scope="row">Full-Step (20/20)</th><td><strong>3.38</strong></td><td><strong>3.74</strong></td><td>3.96</td><td>3.61</td><td>4.01</td></tr><tr class="ours-row" data-schedule="sched-early"><th scope="row">Early-Step (5/20, Ours)</th><td>3.34</td><td>3.65</td><td><strong>4.15</strong></td><td><strong>3.76</strong></td><td><strong>4.16</strong></td></tr></tbody></table></div>
+      </div>
+
+      <div class="benchmark-notes" id="benchmark-protocol"><p>Evaluation protocol: Gemini-3.1-Pro on all 690 OmniEdit-Bench visual tasks (0–5 scale, official accuracy-gated rubric). Cross-family verification with GPT-6.2-Sol reproduces identical system rankings (Pearson r = 0.996, p &lt; 10⁻³).</p><p>Zero-shot boundary: ProxyTemp-5K contains strictly temporal editing clips and zero Spatial, Reasoning, or Reference training pairs. Open-source editors (VideoCoF, Kiwi-Edit, JoyAI-Video-Edit 1.1) are reproduced on their natively supported tracks.</p><p>Backbone &amp; compiler: Open-weight MiniMax-H3 (INT8) with rank-32 LoRA trained for 1 epoch on ProxyTemp-5K; Stage 1 Edit-Local Proxy Compiler averages 4.98 calls, 68.5k tokens, and $0.280/clip.</p></div>
       <aside class="release-note" aria-labelledby="release-title">
-        <div><p class="eyebrow">NEXT RELEASE</p><h3 id="release-title">ProxyEdit-H3</h3><p>Our upcoming trained H3 model for executable-proxy-guided video editing.</p></div>
-        <span class="release-status"><i aria-hidden="true"></i>Coming this month</span>
+        <div><p class="eyebrow">CODE &amp; CHECKPOINTS</p><h3 id="release-title">ProxyEditor Open Release</h3><p>Edit-Local Proxy Compiler, ProxyTemp-5K metadata, and trained MiniMax-H3 structural renderer weights will be released on GitHub.</p></div>
+        <span class="release-status"><i aria-hidden="true"></i>Coming soon</span>
       </aside>
     </section>
 
     <section class="citation-section container">
-      <div><p class="eyebrow">REFERENCE</p><h2>Cite this work</h2><p>Yuanhong Zheng. <em>Code-Guided Video Editing with Source-Grounded Executable Proxies.</em> Technical report, 2026.</p></div>
+      <div><p class="eyebrow">REFERENCE</p><h2>Cite this work</h2><p>Yuanhong Zheng. <em>ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies.</em> Preprint, 2026.</p></div>
       <button type="button" class="button button-paper" id="copy-citation">Copy BibTeX <span aria-hidden="true">↗</span></button>
     </section>
   </main>
   <footer class="site-footer container">
-    <div><a class="footer-name" href="#top">Code-Guided Video Editing</a><p>Yuanhong Zheng · Peking University</p></div>
-    <div class="credits"><p>Source clips and editing tasks: <a href="https://github.com/OpenVE-Team/OpenVE-3M" target="_blank" rel="noopener">OpenVE-Bench</a> and <a href="https://huggingface.co/datasets/HiDream-ai/ReCo-Bench" target="_blank" rel="noopener">ReCo-Bench</a></p><p>Built on <a href="https://code-video-model.github.io/" target="_blank" rel="noopener">Code Video Model</a> and <a href="https://github.com/MiniMax-AI/MiniMax-H3" target="_blank" rel="noopener">MiniMax-H3</a>.</p></div>
+    <div><a class="footer-name" href="#top">ProxyEditor</a><p>Yuanhong Zheng · Peking University</p></div>
+    <div class="credits"><p>Benchmark &amp; visual tasks: <a href="https://arxiv.org/abs/2608.05049" target="_blank" rel="noopener">OmniEdit-Bench</a></p><p>Open-weight video backbone: <a href="https://github.com/MiniMax-AI/MiniMax-H3" target="_blank" rel="noopener">MiniMax-H3</a>.</p></div>
     <a class="back-top" href="#top">Back to top ↑</a>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <noscript><p class="noscript-note">Video comparisons use JavaScript for synchronized playback. Each view also has a direct video link.</p></noscript>
+  <noscript><p class="noscript-note">Video comparisons use JavaScript for synchronized playback. Each view also provides a direct video link.</p></noscript>
 </body>
 </html>

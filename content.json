@@ -1,153 +1,124 @@
 {
-  "title": "Code-Guided Video Editing with Source-Grounded Executable Proxies",
+  "title": "ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies",
+  "short_title": "ProxyEditor",
   "author": "Yuanhong Zheng",
   "affiliation": "Peking University",
   "canonical": "https://yuanhong-zheng.github.io/code-guided-video-editing/",
   "repository": "https://github.com/Yuanhong-Zheng/code-guided-video-editing",
   "categories": [
     {
-      "id": "camera_edit",
-      "title": "Camera editing",
-      "description": "Make the target composition visible before the final video is synthesized.",
+      "id": "temporal",
+      "badge": "In-Domain · Trained on ProxyTemp-5K",
+      "title": "Temporal Editing",
+      "description": "Keyframed 3D timing, articulated growth, and curved motion trajectories directly choreograph multi-second dynamics while keeping the unedited scene intact.",
       "cases": [
         {
-          "id": "0350",
-          "title": "A wider view of the clock tower",
-          "edit": "Reframe the clock tower as a wide shot.",
-          "observation": "Without a proxy, the framing stays close to the source. The guided result reveals more of the surrounding scene."
+          "id": "te-delay",
+          "benchmark_id": "Te_Temporal_delay_02",
+          "title": "Delayed classroom hand raise",
+          "edit": "Make the girl in the video raise her hand to answer a question delayed by a few seconds.",
+          "observation": "Both H3-Open (INT8) and Wan 3.0 trigger the hand raise at the original timestamp. ProxyEditor follows the delayed 3D arm trajectory while preserving the whiteboard, lecturer, and seated classmates."
         },
         {
-          "id": "0355",
-          "title": "More sea around the sailboat",
-          "edit": "Widen the view while retaining the sailboat.",
-          "observation": "The no-proxy result keeps the close framing and cropped sails. The guided result reveals the full sailboat and more surrounding sea."
+          "id": "te-growth",
+          "benchmark_id": "Te_Gradual_state_change_10",
+          "title": "Gradual growth while spinning in dance class",
+          "edit": "The little girl gradually grows into a graceful young woman as she follows the teacher rotating in place.",
+          "observation": "H3-Open (INT8) and Wan 3.0 leave the child's age and height unchanged throughout. Guided by the continuously scaling articulated proxy, ProxyEditor smoothly grows the dancer while preserving the synchronized turn."
+        },
+        {
+          "id": "te-trajectory",
+          "benchmark_id": "Te_Motion_trajectory_change_06",
+          "title": "Curving a beach jogger toward the ocean waves",
+          "edit": "The man runs towards the waves along a curved trajectory.",
+          "observation": "H3-Open (INT8) keeps the jogger running parallel to the shore, and Wan 3.0 alters the sunset beach while still failing to turn. ProxyEditor steers his stride cleanly into the surf with consistent lighting and wet-sand reflections."
         }
       ]
     },
     {
-      "id": "local_add",
-      "title": "Object addition",
-      "description": "Give new objects a concrete location, scale, and behavior in the existing shot.",
+      "id": "reasoning",
+      "badge": "Zero-Shot OOD · Unseen in ProxyTemp-5K",
+      "title": "Causal & Physical Reasoning",
+      "description": "Stage 1 solves physical causality, contacts, and elapsed-time states in 3D code, letting the single-track structural renderer execute unseen reasoning edits zero-shot.",
       "cases": [
         {
-          "id": "0246",
-          "title": "A seagull without losing the sailboat",
-          "edit": "Add a flying seagull in the upper-left sky.",
-          "observation": "The baseline adds the bird but removes the original sailboat. Proxy guidance adds the seagull while retaining the boat and rocky coast."
+          "id": "re-knots",
+          "benchmark_id": "Re_Causal_reasoning_editing_06",
+          "title": "Tying two physical knots in the coiled rope",
+          "edit": "Two knots were tied in the middle of the rope.",
+          "observation": "Both H3-Open (INT8) and Wan 3.0 simply uncoil the rope without tying knots. Our edit-local proxy explicitly routes two interlocking knot loops, enabling ProxyEditor to tighten realistic twine knots in place."
         },
         {
-          "id": "0294",
-          "title": "A seagull on the sunset beach",
-          "edit": "Add a standing seagull near the shoreline.",
-          "observation": "Without a proxy, the wide beach scene becomes a close-up of the bird. The guided result adds a seagull on the sand while retaining the sunset and wide composition."
+          "id": "re-bowling",
+          "benchmark_id": "Re_Spatial_reasoning_editing_09",
+          "title": "Knocking down all bowling pins across the lane",
+          "edit": "All the bowling pins have been knocked down.",
+          "observation": "H3-Open (INT8) distorts the pins and lane consistency, while Wan 3.0 erases the main pin set instead of knocking it down. The 3D contact proxy guides ProxyEditor to scatter fallen pins with coherent reflections."
+        },
+        {
+          "id": "re-hourglass",
+          "benchmark_id": "Re_Temporal_reasoning_editing_06",
+          "title": "Hourglass state three hours later",
+          "edit": "Draw what it looked like three hours later.",
+          "observation": "Both H3-Open (INT8) and Wan 3.0 keep sand actively pouring or stuck in the upper bulb. Stage 1 deduces that all sand must rest statically at the bottom after three hours, and ProxyEditor renders the drained glass cleanly."
         }
       ]
     },
     {
-      "id": "local_change",
-      "title": "Local modification",
-      "description": "Specify the intended change while giving the rest of the scene a persistent reference.",
+      "id": "reference",
+      "badge": "Zero-Shot OOD · Unseen in ProxyTemp-5K",
+      "title": "Reference-Guided Transfer",
+      "description": "Zero reference pairs appear in ProxyTemp-5K. Encoding target geometry, seasonal foliage, and coarse chromatic brushwork in the 3D proxy unlocks zero-shot reference editing.",
       "cases": [
         {
-          "id": "0068",
-          "title": "An armored vehicle in the original chase",
-          "edit": "Replace the car with a matte green armored military vehicle, retaining its position and pose.",
-          "observation": "The baseline turns the vehicle to face the camera and loses the game interface. The guided result keeps the rear chase view, route display, and presenter inset."
+          "id": "ref-cube",
+          "benchmark_id": "Ref_Reference_size_shape_change_10",
+          "title": "Reshaping the Unisphere into a reference-matched steel cube",
+          "edit": "Change the Unisphere sculpture to match the shape in the reference image while maintaining the intricate lattice and continent details.",
+          "observation": "H3-Open (INT8) keeps the landmark spherical, and Wan 3.0 turns it into a colorful Rubik's Cube that loses the steel structure. ProxyEditor maps the 3D cube geometry directly onto the original metallic lattice and continents."
         },
         {
-          "id": "0063",
-          "title": "A new desk, the same office",
-          "edit": "Replace the desk with a rustic farmhouse-style wooden desk.",
-          "observation": "The baseline removes the stacked document trays and replaces the black office chair. Proxy guidance changes the desk while retaining both original items."
+          "id": "ref-starry",
+          "benchmark_id": "Ref_Reference_global_style_change_04",
+          "title": "Swirling Van Gogh starry-night style transfer",
+          "edit": "Turn the video into the style shown in the reference.",
+          "observation": "H3-Open (INT8) leaves the coastal footage untouched, and Wan 3.0 collapses into a nearly static frame. ProxyEditor transfers the swirling brushwork and indigo-gold palette across the entire moving horizon."
+        },
+        {
+          "id": "ref-blossom",
+          "benchmark_id": "Ref_Reference_season_change_02",
+          "title": "Transforming an autumn park path into spring cherry blossoms",
+          "edit": "Transform the scene into a vista that reflects the season in the reference.",
+          "observation": "Wan 3.0 ignores the spring reference and retains the golden autumn leaves, while H3-Open (INT8) only partially recolors the right side. ProxyEditor follows the spring canopy proxy to bloom every tree and green the lawn."
         }
       ]
     },
     {
-      "id": "local_remove",
-      "title": "Object removal",
-      "description": "Render the desired scene without the selected entity, then let the video model realize it.",
+      "id": "spatial",
+      "badge": "Zero-Shot OOD · Unseen in ProxyTemp-5K",
+      "title": "Spatial & Appearance Editing",
+      "description": "Even on conventional spatial edits unseen during training, explicit screen-anchored 3D proxies tighten localization, object swaps, and perspective-correct repositioning.",
       "cases": [
         {
-          "id": "0211",
-          "title": "Remove the surrounding keyboard",
-          "edit": "Remove the crescent-shaped keyboard around the piano.",
-          "observation": "The keyboard ring remains throughout the no-proxy output. The guided result removes the ring while retaining the central piano."
+          "id": "sp-sketch",
+          "benchmark_id": "Sp_Object_style_change_06",
+          "title": "Subject-local hand-drawn sketch over a photorealistic valley",
+          "edit": "Transform the man in the video into the style of hand-drawn sketches.",
+          "observation": "H3-Open (INT8) keeps the man photographic, whereas Wan 3.0 leaks the sketch filter globally across the entire mountain landscape. The edit-local subject proxy isolates the pencil sketch cleanly to the man alone."
         },
         {
-          "id": "reco-remove-0098",
-          "title": "A clear desk, the same workspace",
-          "edit": "Remove the laptop from the desk.",
-          "observation": "The no-proxy output keeps the laptop throughout. Proxy guidance removes it while retaining the seated man, desk, and room."
-        }
-      ]
-    },
-    {
-      "id": "background_change",
-      "title": "Background replacement",
-      "description": "Plan a new environment while retaining the foreground subject.",
-      "cases": [
-        {
-          "id": "0166",
-          "title": "A new set, the same speaker",
-          "edit": "Replace the newsroom with a futuristic cyber command center.",
-          "observation": "The baseline creates an empty command room and loses the speaker. The proxy-guided result retains her in the new environment."
+          "id": "sp-swap",
+          "benchmark_id": "Sp_Object_location_swap_06",
+          "title": "Swapping the orange juice glass and tabletop bonsai",
+          "edit": "Swap the positions of the glass cup with orange juice with the bonsai on the table.",
+          "observation": "Wan 3.0 leaves both objects unmoved, and H3-Open (INT8) swaps them while altering the bonsai pot. Guided by the exact 3D tabletop layout, ProxyEditor exchanges both objects while keeping shadows and lighting consistent."
         },
         {
-          "id": "0150",
-          "title": "A village street around the original pair",
-          "edit": "Replace the roadside background with a Mediterranean village street.",
-          "observation": "Without a proxy, the wooded roadside remains and only sunlight and petals are added. The guided result introduces village buildings while retaining the person and dog."
-        }
-      ]
-    },
-    {
-      "id": "creative_edit",
-      "title": "Creative transformation",
-      "description": "Use procedural shapes and effects to give an imagined transformation a visible plan.",
-      "cases": [
-        {
-          "id": "0329",
-          "title": "A living botanical figure",
-          "edit": "Transform the person into a living figure made of leaves, flowers, and vines.",
-          "observation": "The baseline adds foliage while retaining natural skin. Proxy guidance transforms the visible face and hand into green botanical material and keeps the leaf-raising motion."
-        }
-      ]
-    },
-    {
-      "id": "global_style",
-      "title": "Global stylization",
-      "description": "Give the requested visual treatment a concrete procedural preview.",
-      "cases": [
-        {
-          "id": "0041",
-          "title": "A portrait in graphic color",
-          "edit": "Render the portrait in a Pop Art aesthetic.",
-          "observation": "The baseline mainly recolors photographic texture. Proxy guidance adds the requested graphic outlines and halftone detail."
-        },
-        {
-          "id": "0055",
-          "title": "Rain over the lake",
-          "edit": "Give the lakeside scene a rainy atmosphere.",
-          "observation": "The no-proxy result retains the sunny weather. The guided result introduces visible rain and a darker, cloudier atmosphere."
-        }
-      ]
-    },
-    {
-      "id": "subtitle_edit",
-      "title": "Subtitle editing",
-      "description": "Add, replace, or remove on-screen text while retaining the source scene.",
-      "cases": [
-        {
-          "id": "0405",
-          "title": "Clean sky, no subtitle band",
-          "edit": "Remove the subtitles from the aerial landscape.",
-          "observation": "The no-proxy output retains the top caption. The guided result removes the band while retaining the landscape."
-        },
-        {
-          "id": "0413",
-          "title": "Add a line to the night skyline",
-          "edit": "Add \"Beneath a starless sky, city lights hum a quiet lullaby.\" at the bottom in white text with a black outline.",
-          "observation": "The baseline prints the instruction word \"Add\" and uses black text on a filled white banner. The guided result adds the intended sentence as white outlined text."
+          "id": "sp-canoe",
+          "benchmark_id": "Sp_Object_location_change_02",
+          "title": "Repositioning the canoe further back toward the forest",
+          "edit": "Move the canoe and the person rowing it to a location on the lake that is further back and closer to the forest.",
+          "observation": "Both H3-Open (INT8) and Wan 3.0 leave the canoe anchored in the foreground. ProxyEditor follows the rescaled distant 3D boat proxy to move the rower toward the treeline with realistic perspective and water ripples."
         }
       ]
     }

@@ -1,425 +1,769 @@
 {
-  "experiment": {
-    "id": "selected_video_editing_showcases",
-    "steps": 20,
-    "proxy_steps": 5,
-    "seed": 42
-  },
+  "benchmark": "OmniEdit-Bench",
+  "views": [
+    "source",
+    "proxy",
+    "h3-open",
+    "wan3",
+    "proxyeditor"
+  ],
   "cases": {
-    "0350": {
-      "duration": 5.041666666666667,
-      "frames": 121,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0350/source.mp4",
-          "poster": "assets/cases/0350/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0350/proxy.mp4",
-          "poster": "assets/cases/0350/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0350/without-proxy.mp4",
-          "poster": "assets/cases/0350/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0350/with-proxy.mp4",
-          "poster": "assets/cases/0350/with-proxy.jpg"
-        }
-      ]
-    },
-    "0355": {
-      "duration": 5.041666666666667,
-      "frames": 121,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0355/source.mp4",
-          "poster": "assets/cases/0355/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0355/proxy.mp4",
-          "poster": "assets/cases/0355/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0355/without-proxy.mp4",
-          "poster": "assets/cases/0355/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0355/with-proxy.mp4",
-          "poster": "assets/cases/0355/with-proxy.jpg"
-        }
-      ]
-    },
-    "0246": {
-      "duration": 3.2083333333333335,
-      "frames": 77,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0246/source.mp4",
-          "poster": "assets/cases/0246/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0246/proxy.mp4",
-          "poster": "assets/cases/0246/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0246/without-proxy.mp4",
-          "poster": "assets/cases/0246/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0246/with-proxy.mp4",
-          "poster": "assets/cases/0246/with-proxy.jpg"
-        }
-      ]
-    },
-    "0294": {
-      "duration": 3.0833333333333335,
-      "frames": 74,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0294/source.mp4",
-          "poster": "assets/cases/0294/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0294/proxy.mp4",
-          "poster": "assets/cases/0294/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0294/without-proxy.mp4",
-          "poster": "assets/cases/0294/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0294/with-proxy.mp4",
-          "poster": "assets/cases/0294/with-proxy.jpg"
-        }
-      ]
-    },
-    "0068": {
-      "duration": 3.5,
-      "frames": 84,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0068/source.mp4",
-          "poster": "assets/cases/0068/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0068/proxy.mp4",
-          "poster": "assets/cases/0068/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0068/without-proxy.mp4",
-          "poster": "assets/cases/0068/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0068/with-proxy.mp4",
-          "poster": "assets/cases/0068/with-proxy.jpg"
-        }
-      ]
-    },
-    "0063": {
-      "duration": 2.5833333333333335,
-      "frames": 62,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0063/source.mp4",
-          "poster": "assets/cases/0063/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0063/proxy.mp4",
-          "poster": "assets/cases/0063/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0063/without-proxy.mp4",
-          "poster": "assets/cases/0063/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0063/with-proxy.mp4",
-          "poster": "assets/cases/0063/with-proxy.jpg"
-        }
-      ]
-    },
-    "0211": {
-      "duration": 2.1666666666666665,
-      "frames": 52,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0211/source.mp4",
-          "poster": "assets/cases/0211/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0211/proxy.mp4",
-          "poster": "assets/cases/0211/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0211/without-proxy.mp4",
-          "poster": "assets/cases/0211/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0211/with-proxy.mp4",
-          "poster": "assets/cases/0211/with-proxy.jpg"
-        }
-      ]
-    },
-    "0166": {
-      "duration": 3.0833333333333335,
-      "frames": 74,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0166/source.mp4",
-          "poster": "assets/cases/0166/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0166/proxy.mp4",
-          "poster": "assets/cases/0166/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0166/without-proxy.mp4",
-          "poster": "assets/cases/0166/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0166/with-proxy.mp4",
-          "poster": "assets/cases/0166/with-proxy.jpg"
-        }
-      ]
-    },
-    "0041": {
-      "duration": 4.041666666666667,
-      "frames": 97,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0041/source.mp4",
-          "poster": "assets/cases/0041/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0041/proxy.mp4",
-          "poster": "assets/cases/0041/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0041/without-proxy.mp4",
-          "poster": "assets/cases/0041/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0041/with-proxy.mp4",
-          "poster": "assets/cases/0041/with-proxy.jpg"
-        }
-      ]
-    },
-    "0055": {
-      "duration": 2.7083333333333335,
-      "frames": 65,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0055/source.mp4",
-          "poster": "assets/cases/0055/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0055/proxy.mp4",
-          "poster": "assets/cases/0055/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0055/without-proxy.mp4",
-          "poster": "assets/cases/0055/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0055/with-proxy.mp4",
-          "poster": "assets/cases/0055/with-proxy.jpg"
-        }
-      ]
-    },
-    "0405": {
-      "duration": 2.7083333333333335,
-      "frames": 65,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0405/source.mp4",
-          "poster": "assets/cases/0405/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0405/proxy.mp4",
-          "poster": "assets/cases/0405/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0405/without-proxy.mp4",
-          "poster": "assets/cases/0405/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0405/with-proxy.mp4",
-          "poster": "assets/cases/0405/with-proxy.jpg"
-        }
-      ]
-    },
-    "0413": {
-      "duration": 2.7083333333333335,
-      "frames": 65,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/0413/source.mp4",
-          "poster": "assets/cases/0413/source.jpg"
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/0413/proxy.mp4",
-          "poster": "assets/cases/0413/proxy.jpg"
-        },
-        {
-          "role": "without-proxy",
-          "src": "assets/cases/0413/without-proxy.mp4",
-          "poster": "assets/cases/0413/without-proxy.jpg"
-        },
-        {
-          "role": "with-proxy",
-          "src": "assets/cases/0413/with-proxy.mp4",
-          "poster": "assets/cases/0413/with-proxy.jpg"
-        }
-      ]
-    },
-    "0150": {
-      "duration": 2.7083333333333335,
-      "frames": 65,
+    "te-delay": {
+      "benchmark_id": "Te_Temporal_delay_02",
+      "track": "temporal",
+      "category": "Temporal Composition/Temporal_delay",
       "fps": 24,
+      "duration": 10.0,
       "media": [
         {
           "role": "source",
-          "src": "assets/cases/0150/source.mp4",
-          "poster": "assets/cases/0150/source.jpg",
+          "src": "assets/cases/te-delay/source.mp4",
+          "poster": "assets/cases/te-delay/source.jpg",
           "width": 960,
-          "height": 544
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
         },
         {
           "role": "proxy",
-          "src": "assets/cases/0150/proxy.mp4",
-          "poster": "assets/cases/0150/proxy.jpg",
+          "src": "assets/cases/te-delay/proxy.mp4",
+          "poster": "assets/cases/te-delay/proxy.jpg",
           "width": 960,
-          "height": 544
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
         },
         {
-          "role": "without-proxy",
-          "src": "assets/cases/0150/without-proxy.mp4",
-          "poster": "assets/cases/0150/without-proxy.jpg",
+          "role": "h3-open",
+          "src": "assets/cases/te-delay/h3-open.mp4",
+          "poster": "assets/cases/te-delay/h3-open.jpg",
           "width": 960,
-          "height": 544
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.0
         },
         {
-          "role": "with-proxy",
-          "src": "assets/cases/0150/with-proxy.mp4",
-          "poster": "assets/cases/0150/with-proxy.jpg",
+          "role": "wan3",
+          "src": "assets/cases/te-delay/wan3.mp4",
+          "poster": "assets/cases/te-delay/wan3.jpg",
           "width": 960,
-          "height": 544
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.0
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/te-delay/proxyeditor.mp4",
+          "poster": "assets/cases/te-delay/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 5.0
         }
       ]
     },
-    "0329": {
-      "duration": 5.041666666666667,
-      "frames": 121,
+    "te-growth": {
+      "benchmark_id": "Te_Gradual_state_change_10",
+      "track": "temporal",
+      "category": "Temporal Composition/Gradual_state_change",
       "fps": 24,
+      "duration": 9.083333333333334,
       "media": [
         {
           "role": "source",
-          "src": "assets/cases/0329/source.mp4",
-          "poster": "assets/cases/0329/source.jpg",
+          "src": "assets/cases/te-growth/source.mp4",
+          "poster": "assets/cases/te-growth/source.jpg",
           "width": 960,
-          "height": 544
+          "height": 544,
+          "fps": 24,
+          "frames": 218,
+          "duration": 9.083333
         },
         {
           "role": "proxy",
-          "src": "assets/cases/0329/proxy.mp4",
-          "poster": "assets/cases/0329/proxy.jpg",
+          "src": "assets/cases/te-growth/proxy.mp4",
+          "poster": "assets/cases/te-growth/proxy.jpg",
           "width": 960,
-          "height": 544
+          "height": 544,
+          "fps": 24,
+          "frames": 218,
+          "duration": 9.083333
         },
         {
-          "role": "without-proxy",
-          "src": "assets/cases/0329/without-proxy.mp4",
-          "poster": "assets/cases/0329/without-proxy.jpg",
+          "role": "h3-open",
+          "src": "assets/cases/te-growth/h3-open.mp4",
+          "poster": "assets/cases/te-growth/h3-open.jpg",
           "width": 960,
-          "height": 544
+          "height": 544,
+          "fps": 24,
+          "frames": 218,
+          "duration": 9.083333,
+          "score": 0.0
         },
         {
-          "role": "with-proxy",
-          "src": "assets/cases/0329/with-proxy.mp4",
-          "poster": "assets/cases/0329/with-proxy.jpg",
+          "role": "wan3",
+          "src": "assets/cases/te-growth/wan3.mp4",
+          "poster": "assets/cases/te-growth/wan3.jpg",
           "width": 960,
-          "height": 544
+          "height": 544,
+          "fps": 24,
+          "frames": 218,
+          "duration": 9.083333,
+          "score": 0.0
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/te-growth/proxyeditor.mp4",
+          "poster": "assets/cases/te-growth/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 218,
+          "duration": 9.083333,
+          "score": 4.7
         }
       ]
     },
-    "reco-remove-0098": {
-      "duration": 5.0625,
-      "frames": 81,
-      "fps": 16,
+    "te-trajectory": {
+      "benchmark_id": "Te_Motion_trajectory_change_06",
+      "track": "temporal",
+      "category": "Motion Attribute/Motion_trajectory_change",
+      "fps": 24,
+      "duration": 10.0,
       "media": [
         {
           "role": "source",
-          "src": "assets/cases/reco-remove-0098/source.mp4",
-          "poster": "assets/cases/reco-remove-0098/source.jpg",
-          "width": 832,
-          "height": 480
+          "src": "assets/cases/te-trajectory/source.mp4",
+          "poster": "assets/cases/te-trajectory/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
         },
         {
           "role": "proxy",
-          "src": "assets/cases/reco-remove-0098/proxy.mp4",
-          "poster": "assets/cases/reco-remove-0098/proxy.jpg",
-          "width": 832,
-          "height": 480
+          "src": "assets/cases/te-trajectory/proxy.mp4",
+          "poster": "assets/cases/te-trajectory/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
         },
         {
-          "role": "without-proxy",
-          "src": "assets/cases/reco-remove-0098/without-proxy.mp4",
-          "poster": "assets/cases/reco-remove-0098/without-proxy.jpg",
-          "width": 832,
-          "height": 480
+          "role": "h3-open",
+          "src": "assets/cases/te-trajectory/h3-open.mp4",
+          "poster": "assets/cases/te-trajectory/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.0
         },
         {
-          "role": "with-proxy",
-          "src": "assets/cases/reco-remove-0098/with-proxy.mp4",
-          "poster": "assets/cases/reco-remove-0098/with-proxy.jpg",
-          "width": 832,
-          "height": 480
+          "role": "wan3",
+          "src": "assets/cases/te-trajectory/wan3.mp4",
+          "poster": "assets/cases/te-trajectory/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.0
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/te-trajectory/proxyeditor.mp4",
+          "poster": "assets/cases/te-trajectory/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 4.85
+        }
+      ]
+    },
+    "re-knots": {
+      "benchmark_id": "Re_Causal_reasoning_editing_06",
+      "track": "reasoning",
+      "category": "Causal_reasoning_editing",
+      "fps": 24,
+      "duration": 10.0,
+      "media": [
+        {
+          "role": "source",
+          "src": "assets/cases/re-knots/source.mp4",
+          "poster": "assets/cases/re-knots/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "proxy",
+          "src": "assets/cases/re-knots/proxy.mp4",
+          "poster": "assets/cases/re-knots/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "h3-open",
+          "src": "assets/cases/re-knots/h3-open.mp4",
+          "poster": "assets/cases/re-knots/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.0
+        },
+        {
+          "role": "wan3",
+          "src": "assets/cases/re-knots/wan3.mp4",
+          "poster": "assets/cases/re-knots/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.0
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/re-knots/proxyeditor.mp4",
+          "poster": "assets/cases/re-knots/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 5.0
+        }
+      ]
+    },
+    "re-bowling": {
+      "benchmark_id": "Re_Spatial_reasoning_editing_09",
+      "track": "reasoning",
+      "category": "Spatial_reasoning_editing",
+      "fps": 24,
+      "duration": 10.0,
+      "media": [
+        {
+          "role": "source",
+          "src": "assets/cases/re-bowling/source.mp4",
+          "poster": "assets/cases/re-bowling/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "proxy",
+          "src": "assets/cases/re-bowling/proxy.mp4",
+          "poster": "assets/cases/re-bowling/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "h3-open",
+          "src": "assets/cases/re-bowling/h3-open.mp4",
+          "poster": "assets/cases/re-bowling/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 3.28
+        },
+        {
+          "role": "wan3",
+          "src": "assets/cases/re-bowling/wan3.mp4",
+          "poster": "assets/cases/re-bowling/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 3.0
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/re-bowling/proxyeditor.mp4",
+          "poster": "assets/cases/re-bowling/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 5.0
+        }
+      ]
+    },
+    "re-hourglass": {
+      "benchmark_id": "Re_Temporal_reasoning_editing_06",
+      "track": "reasoning",
+      "category": "Temporal_reasoning_editing",
+      "fps": 24,
+      "duration": 10.0,
+      "media": [
+        {
+          "role": "source",
+          "src": "assets/cases/re-hourglass/source.mp4",
+          "poster": "assets/cases/re-hourglass/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "proxy",
+          "src": "assets/cases/re-hourglass/proxy.mp4",
+          "poster": "assets/cases/re-hourglass/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "h3-open",
+          "src": "assets/cases/re-hourglass/h3-open.mp4",
+          "poster": "assets/cases/re-hourglass/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.72
+        },
+        {
+          "role": "wan3",
+          "src": "assets/cases/re-hourglass/wan3.mp4",
+          "poster": "assets/cases/re-hourglass/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.75
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/re-hourglass/proxyeditor.mp4",
+          "poster": "assets/cases/re-hourglass/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 5.0
+        }
+      ]
+    },
+    "ref-cube": {
+      "benchmark_id": "Ref_Reference_size_shape_change_10",
+      "track": "reference",
+      "category": "Reference_Attribute_Level/Reference_size_shape_change",
+      "fps": 24,
+      "duration": 3.5833333333333335,
+      "media": [
+        {
+          "role": "source",
+          "src": "assets/cases/ref-cube/source.mp4",
+          "poster": "assets/cases/ref-cube/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 86,
+          "duration": 3.583333
+        },
+        {
+          "role": "proxy",
+          "src": "assets/cases/ref-cube/proxy.mp4",
+          "poster": "assets/cases/ref-cube/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 86,
+          "duration": 3.583333
+        },
+        {
+          "role": "h3-open",
+          "src": "assets/cases/ref-cube/h3-open.mp4",
+          "poster": "assets/cases/ref-cube/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 86,
+          "duration": 3.583333,
+          "score": 0.0
+        },
+        {
+          "role": "wan3",
+          "src": "assets/cases/ref-cube/wan3.mp4",
+          "poster": "assets/cases/ref-cube/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 86,
+          "duration": 3.583333,
+          "score": 1.74
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/ref-cube/proxyeditor.mp4",
+          "poster": "assets/cases/ref-cube/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 86,
+          "duration": 3.583333,
+          "score": 5.0
+        }
+      ],
+      "reference": {
+        "src": "assets/cases/ref-cube/reference.jpg",
+        "width": 480,
+        "height": 270
+      }
+    },
+    "ref-starry": {
+      "benchmark_id": "Ref_Reference_global_style_change_04",
+      "track": "reference",
+      "category": "Reference_Global_Level/Reference_global_style_change",
+      "fps": 24,
+      "duration": 9.75,
+      "media": [
+        {
+          "role": "source",
+          "src": "assets/cases/ref-starry/source.mp4",
+          "poster": "assets/cases/ref-starry/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75
+        },
+        {
+          "role": "proxy",
+          "src": "assets/cases/ref-starry/proxy.mp4",
+          "poster": "assets/cases/ref-starry/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75
+        },
+        {
+          "role": "h3-open",
+          "src": "assets/cases/ref-starry/h3-open.mp4",
+          "poster": "assets/cases/ref-starry/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75,
+          "score": 0.0
+        },
+        {
+          "role": "wan3",
+          "src": "assets/cases/ref-starry/wan3.mp4",
+          "poster": "assets/cases/ref-starry/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75,
+          "score": 0.63
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/ref-starry/proxyeditor.mp4",
+          "poster": "assets/cases/ref-starry/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75,
+          "score": 4.85
+        }
+      ],
+      "reference": {
+        "src": "assets/cases/ref-starry/reference.jpg",
+        "width": 480,
+        "height": 270
+      }
+    },
+    "ref-blossom": {
+      "benchmark_id": "Ref_Reference_season_change_02",
+      "track": "reference",
+      "category": "Reference_Global_Level/Reference_season_change",
+      "fps": 24,
+      "duration": 9.75,
+      "media": [
+        {
+          "role": "source",
+          "src": "assets/cases/ref-blossom/source.mp4",
+          "poster": "assets/cases/ref-blossom/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75
+        },
+        {
+          "role": "proxy",
+          "src": "assets/cases/ref-blossom/proxy.mp4",
+          "poster": "assets/cases/ref-blossom/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75
+        },
+        {
+          "role": "h3-open",
+          "src": "assets/cases/ref-blossom/h3-open.mp4",
+          "poster": "assets/cases/ref-blossom/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75,
+          "score": 1.88
+        },
+        {
+          "role": "wan3",
+          "src": "assets/cases/ref-blossom/wan3.mp4",
+          "poster": "assets/cases/ref-blossom/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75,
+          "score": 0.0
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/ref-blossom/proxyeditor.mp4",
+          "poster": "assets/cases/ref-blossom/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 234,
+          "duration": 9.75,
+          "score": 4.85
+        }
+      ],
+      "reference": {
+        "src": "assets/cases/ref-blossom/reference.jpg",
+        "width": 270,
+        "height": 480
+      }
+    },
+    "sp-sketch": {
+      "benchmark_id": "Sp_Object_style_change_06",
+      "track": "spatial",
+      "category": "Subject-Level/Object_style_change",
+      "fps": 24,
+      "duration": 10.0,
+      "media": [
+        {
+          "role": "source",
+          "src": "assets/cases/sp-sketch/source.mp4",
+          "poster": "assets/cases/sp-sketch/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "proxy",
+          "src": "assets/cases/sp-sketch/proxy.mp4",
+          "poster": "assets/cases/sp-sketch/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "h3-open",
+          "src": "assets/cases/sp-sketch/h3-open.mp4",
+          "poster": "assets/cases/sp-sketch/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.9
+        },
+        {
+          "role": "wan3",
+          "src": "assets/cases/sp-sketch/wan3.mp4",
+          "poster": "assets/cases/sp-sketch/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 2.43
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/sp-sketch/proxyeditor.mp4",
+          "poster": "assets/cases/sp-sketch/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 5.0
+        }
+      ]
+    },
+    "sp-swap": {
+      "benchmark_id": "Sp_Object_location_swap_06",
+      "track": "spatial",
+      "category": "Subject-Level/Object_location_swap",
+      "fps": 24,
+      "duration": 10.0,
+      "media": [
+        {
+          "role": "source",
+          "src": "assets/cases/sp-swap/source.mp4",
+          "poster": "assets/cases/sp-swap/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "proxy",
+          "src": "assets/cases/sp-swap/proxy.mp4",
+          "poster": "assets/cases/sp-swap/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "h3-open",
+          "src": "assets/cases/sp-swap/h3-open.mp4",
+          "poster": "assets/cases/sp-swap/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 3.84
+        },
+        {
+          "role": "wan3",
+          "src": "assets/cases/sp-swap/wan3.mp4",
+          "poster": "assets/cases/sp-swap/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.0
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/sp-swap/proxyeditor.mp4",
+          "poster": "assets/cases/sp-swap/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 5.0
+        }
+      ]
+    },
+    "sp-canoe": {
+      "benchmark_id": "Sp_Object_location_change_02",
+      "track": "spatial",
+      "category": "Subject-Level/Object_location_change",
+      "fps": 24,
+      "duration": 10.0,
+      "media": [
+        {
+          "role": "source",
+          "src": "assets/cases/sp-canoe/source.mp4",
+          "poster": "assets/cases/sp-canoe/source.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "proxy",
+          "src": "assets/cases/sp-canoe/proxy.mp4",
+          "poster": "assets/cases/sp-canoe/proxy.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0
+        },
+        {
+          "role": "h3-open",
+          "src": "assets/cases/sp-canoe/h3-open.mp4",
+          "poster": "assets/cases/sp-canoe/h3-open.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.0
+        },
+        {
+          "role": "wan3",
+          "src": "assets/cases/sp-canoe/wan3.mp4",
+          "poster": "assets/cases/sp-canoe/wan3.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.0
+        },
+        {
+          "role": "proxyeditor",
+          "src": "assets/cases/sp-canoe/proxyeditor.mp4",
+          "poster": "assets/cases/sp-canoe/proxyeditor.jpg",
+          "width": 960,
+          "height": 544,
+          "fps": 24,
+          "frames": 240,
+          "duration": 10.0,
+          "score": 4.5
         }
       ]
     }

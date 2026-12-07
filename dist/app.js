@@ -1,4 +1,4 @@
-/* Four aligned views per case; only nearby cases acquire media sources. */
+/* Five aligned views per case; only nearby cases acquire media sources. */
 "use strict";
 
 const messages = JSON.parse(document.getElementById("ui-copy").textContent);
@@ -144,8 +144,6 @@ class Comparison {
     } catch (error) {
       if (epoch !== this.playEpoch || error.name === "AbortError") return;
       this.pause();
-      // Muted autoplay is normally allowed. Retain a usable Play control when
-      // a browser's user policy requires an explicit gesture.
       this.userPaused = true;
       this.renderControls();
     }
@@ -166,7 +164,10 @@ class Comparison {
     this.position = clamp(value, 0, Math.max(0, this.duration - 1 / this.fps));
     if (this.loaded && this.ready) {
       for (const video of this.videos) {
-        if (video.readyState >= 1) video.currentTime = this.position;
+        if (video.readyState >= 1) {
+          const limit = Number.isFinite(video.duration) && video.duration > 0 ? Math.max(0, video.duration - 0.04) : this.duration;
+          video.currentTime = Math.min(this.position, limit);
+        }
       }
     }
     this.renderTime();
@@ -177,8 +178,12 @@ class Comparison {
     this.position = this.videos[0].currentTime;
     if (now - this.lastCorrection > 200) {
       for (const video of this.videos.slice(1)) {
-        if (!video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - this.position) > 0.14) {
-          video.currentTime = this.position;
+        if (!video.seeking && video.readyState >= 2) {
+          const limit = Number.isFinite(video.duration) && video.duration > 0 ? Math.max(0, video.duration - 0.04) : this.duration;
+          const target = Math.min(this.position, limit);
+          if (Math.abs(video.currentTime - target) > 0.14) {
+            video.currentTime = target;
+          }
         }
       }
       this.lastCorrection = now;
@@ -226,8 +231,6 @@ function updateViewport() {
     if (selected.size >= limit) break;
     selected.add(item.comparison);
   }
-  // Release distant decoders before loading the next group, keeping the long
-  // page inexpensive without hiding any task or case.
   for (const { comparison, visible: isVisible } of geometry) {
     comparison.setVisible(isVisible);
     if (!selected.has(comparison)) comparison.unload();
@@ -255,11 +258,11 @@ if ("IntersectionObserver" in window) {
 }
 scheduleViewportUpdate();
 
-const citation = `@misc{zheng2026codeguided,
-  title = {Code-Guided Video Editing with Source-Grounded Executable Proxies},
+const citation = `@misc{zheng2026proxyeditor,
+  title = {ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies},
   author = {Zheng, Yuanhong},
   year = {2026},
-  note = {Technical report},
+  note = {Preprint},
   url = {https://yuanhong-zheng.github.io/code-guided-video-editing/}
 }`;
 let toastTimer;

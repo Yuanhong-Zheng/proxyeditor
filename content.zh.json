@@ -1,153 +1,124 @@
 {
-  "title": "代码引导的视频编辑：以源视频为依据的可执行代理",
+  "title": "ProxyEditor：基于编辑局部可执行三维代理的任务无关视频编辑",
+  "short_title": "ProxyEditor",
   "author": "Yuanhong Zheng",
   "affiliation": "北京大学",
   "canonical": "https://yuanhong-zheng.github.io/code-guided-video-editing/",
   "repository": "https://github.com/Yuanhong-Zheng/code-guided-video-editing",
   "categories": [
     {
-      "id": "camera_edit",
-      "title": "镜头编辑",
-      "description": "在合成最终视频前，先将目标构图呈现出来。",
+      "id": "temporal",
+      "badge": "域内任务 · 仅在 ProxyTemp-5K 训练",
+      "title": "时序编辑（Temporal）",
+      "description": "通过关键帧三维时序、连续尺度变化与弯曲运动轨迹精确编排跨秒级动态，同时完整保留未编辑场景。",
       "cases": [
         {
-          "id": "0350",
-          "title": "钟楼的更宽视角",
-          "edit": "将钟楼画面改为全景构图。",
-          "observation": "无代理结果的构图仍接近源视频。代理引导结果展示了更多周围场景。"
+          "id": "te-delay",
+          "benchmark_id": "Te_Temporal_delay_02",
+          "title": "延迟女孩在课堂上的举手动作",
+          "edit": "让视频中的女孩延迟几秒再举手回答问题。",
+          "observation": "H3-Open (INT8) 与 Wan 3.0 均仍在原始时刻举手；ProxyEditor 严格跟随延迟后的三维手臂轨迹，同时完整保持白板、讲师与同班同学。"
         },
         {
-          "id": "0355",
-          "title": "帆船周围的更多海面",
-          "edit": "扩大取景范围，同时保留帆船。",
-          "observation": "无代理结果仍采用近景构图，船帆被裁切。代理引导结果展示了完整帆船和更多周围海面。"
+          "id": "te-growth",
+          "benchmark_id": "Te_Gradual_state_change_10",
+          "title": "舞蹈课旋转中从女孩渐变为年轻女性",
+          "edit": "小女孩跟随老师原地旋转时，逐渐成长为一名优雅的年轻女性。",
+          "observation": "H3-Open (INT8) 与 Wan 3.0 均未能呈现成长变化；在连续生长的关节三维代理引导下，ProxyEditor 平滑完成了身高与体态演变，并保持同步旋转。"
+        },
+        {
+          "id": "te-trajectory",
+          "benchmark_id": "Te_Motion_trajectory_change_06",
+          "title": "让海滩跑者沿弧线转向奔向海浪",
+          "edit": "男子沿着一条弯曲轨迹跑向海浪。",
+          "observation": "H3-Open (INT8) 仍沿海岸线直跑，Wan 3.0 改变了原始海滩场景且依旧平行海岸奔跑；ProxyEditor 自然转向海浪并保持原始光影与湿沙滩倒影。"
         }
       ]
     },
     {
-      "id": "local_add",
-      "title": "物体添加",
-      "description": "为原有镜头中的新增物体明确位置、尺度和行为。",
+      "id": "reasoning",
+      "badge": "零样本跨域 · 训练集中从未出现",
+      "title": "因果与物理推理（Reasoning）",
+      "description": "第一阶段在三维代码中显式求解物理因果、接触碰撞与时间推演状态，使单轨训练的结构渲染器可直接零样本泛化至推理任务。",
       "cases": [
         {
-          "id": "0246",
-          "title": "添加海鸥，保留帆船",
-          "edit": "在左上方天空中添加一只飞翔的海鸥。",
-          "observation": "无代理结果添加了鸟，却移除了原有帆船。代理引导结果添加了海鸥，同时保留帆船和岩石海岸。"
+          "id": "re-knots",
+          "benchmark_id": "Re_Causal_reasoning_editing_06",
+          "title": "在盘绕麻绳中央系出两个物理绳结",
+          "edit": "在绳子中间系上两个结。",
+          "observation": "H3-Open (INT8) 与 Wan 3.0 均只是将绳索展开而未打结；编辑局部三维代理显式构建了两处互锁绳结，ProxyEditor 据此在原位收紧真实麻绳绳结。"
         },
         {
-          "id": "0294",
-          "title": "落日海滩上的海鸥",
-          "edit": "在岸边附近添加一只站立的海鸥。",
-          "observation": "无代理结果将海滩全景变成了鸟的特写。代理引导结果在沙滩上添加海鸥，同时保留落日和宽阔构图。"
+          "id": "re-bowling",
+          "benchmark_id": "Re_Spatial_reasoning_editing_09",
+          "title": "将球道上的保龄球瓶全部击倒",
+          "edit": "所有保龄球瓶都已被击倒。",
+          "observation": "H3-Open (INT8) 的球瓶形变且一致性较差，Wan 3.0 则直接抹除了主球道球瓶；三维接触代理引导 ProxyEditor 渲染出散落倒地的球瓶与真实球道倒影。"
+        },
+        {
+          "id": "re-hourglass",
+          "benchmark_id": "Re_Temporal_reasoning_editing_06",
+          "title": "推理三小时后沙漏的静止状态",
+          "edit": "画出三小时后的画面状态。",
+          "observation": "H3-Open (INT8) 与 Wan 3.0 仍保留流沙或上室残沙；第一阶段推导出三小时后沙粒应全部落底静止，ProxyEditor 据此准确还原排空的玻璃沙漏。"
         }
       ]
     },
     {
-      "id": "local_change",
-      "title": "局部修改",
-      "description": "明确需要修改的内容，并为场景其余部分提供持续参考。",
+      "id": "reference",
+      "badge": "零样本跨域 · 训练集中从未出现",
+      "title": "参考图引导迁移（Reference）",
+      "description": "ProxyTemp-5K 不含任何参考图训练对；通过在三维代理中编码目标几何、季节植被与粗粒度笔触色彩，模型可零样本完成参考迁移。",
       "cases": [
         {
-          "id": "0068",
-          "title": "保持原追车视角的装甲车",
-          "edit": "将汽车替换为哑光绿色军用装甲车，保留其位置和姿态。",
-          "observation": "无代理结果让车辆转向镜头，并丢失了游戏界面。代理引导结果保留了后方追车视角、路线显示和解说者画中画。"
+          "id": "ref-cube",
+          "benchmark_id": "Ref_Reference_size_shape_change_10",
+          "title": "将球形地球仪雕塑重塑为参考立方体",
+          "edit": "将大地球仪雕塑的形状改为与参考图一致的立方体，同时保留精细的金属网格与大洲轮廓细节。",
+          "observation": "H3-Open (INT8) 仍保持球形，Wan 3.0 将其变为彩色魔方并丢失金属镂空结构；ProxyEditor 忠实贴合三维立方体轮廓并保留原有钢格与大洲细节。"
         },
         {
-          "id": "0063",
-          "title": "换一张桌子，保留原办公室",
-          "edit": "将办公桌替换为质朴的农舍风格木桌。",
-          "observation": "无代理结果移除了叠放的文件托盘，并替换了黑色办公椅。代理引导结果修改了桌子，同时保留这两件原有物品。"
+          "id": "ref-starry",
+          "benchmark_id": "Ref_Reference_global_style_change_04",
+          "title": "迁移参考图中的梵高星空笔触风格",
+          "edit": "将视频转换为参考图所示的艺术风格。",
+          "observation": "H3-Open (INT8) 几乎未对原视频做风格化，Wan 3.0 坍缩为近乎静止的画面；ProxyEditor 跟随代理色彩与笔触将漩涡星空风格稳定迁移至整段动态海景。"
+        },
+        {
+          "id": "ref-blossom",
+          "benchmark_id": "Ref_Reference_season_change_02",
+          "title": "将秋日林荫道变换为春日樱花景观",
+          "edit": "将场景转变为与参考图季节一致的风景。",
+          "observation": "Wan 3.0 忽略春日参考而保留满树金黄秋叶，H3-Open (INT8) 仅局部改变了右侧树冠；ProxyEditor 跟随春季树冠代理让两侧林木全面绽放樱花并转绿草坪。"
         }
       ]
     },
     {
-      "id": "local_remove",
-      "title": "物体移除",
-      "description": "先渲染移除目标物体后的场景，再由视频模型实现最终效果。",
+      "id": "spatial",
+      "badge": "零样本跨域 · 训练集中从未出现",
+      "title": "空间与外观编辑（Spatial）",
+      "description": "即使在训练未见的常规空间编辑上，屏幕锚定的三维代理也能显著提升主体局域性、物体对调与透视位移精度。",
       "cases": [
         {
-          "id": "0211",
-          "title": "移除钢琴周围的键盘",
-          "edit": "移除钢琴周围的新月形键盘。",
-          "observation": "无代理结果中，环形键盘始终存在。代理引导结果移除了外围键盘，同时保留中央钢琴。"
+          "id": "sp-sketch",
+          "benchmark_id": "Sp_Object_style_change_06",
+          "title": "仅将人物转为手绘素描，保留真实山谷背景",
+          "edit": "将视频中的男子转换为手绘素描风格。",
+          "observation": "H3-Open (INT8) 保持人物写实外观，Wan 3.0 则将素描滤镜泄漏至整片山谷背景；编辑局部人物代理使 ProxyEditor 精准只对人物应用手绘笔触。"
         },
         {
-          "id": "reco-remove-0098",
-          "title": "移除电脑，保留原办公场景",
-          "edit": "移除桌上的笔记本电脑。",
-          "observation": "无代理结果始终保留笔记本电脑。代理引导结果移除了电脑，同时保留坐着的人物、桌子和房间。"
-        }
-      ]
-    },
-    {
-      "id": "background_change",
-      "title": "背景替换",
-      "description": "规划新环境，同时保留前景主体。",
-      "cases": [
-        {
-          "id": "0166",
-          "title": "更换演播环境，保留发言人",
-          "edit": "将新闻演播室替换为未来感的赛博指挥中心。",
-          "observation": "无代理结果生成了空无一人的指挥室，丢失了发言人。代理引导结果在新环境中保留了她。"
+          "id": "sp-swap",
+          "benchmark_id": "Sp_Object_location_swap_06",
+          "title": "互换餐桌上橙汁玻璃杯与盆栽的位置",
+          "edit": "交换桌面上橙汁玻璃杯与盆栽的位置。",
+          "observation": "Wan 3.0 完全未移动两件物体，H3-Open (INT8) 虽对调位置但改变了盆栽花盆形态；ProxyEditor 依据桌面三维代理精确互换两者并保持自然光影。"
         },
         {
-          "id": "0150",
-          "title": "人和狗仍在，街景已换",
-          "edit": "将路边背景替换为地中海村庄街道。",
-          "observation": "无代理结果仍保留林间路边，只添加了阳光和花瓣。代理引导结果呈现了村庄建筑，同时保留前景的人和狗。"
-        }
-      ]
-    },
-    {
-      "id": "creative_edit",
-      "title": "创意变换",
-      "description": "用程序化形状和特效，将设想中的变换呈现为可见方案。",
-      "cases": [
-        {
-          "id": "0329",
-          "title": "让人物化为植物生命",
-          "edit": "将人物变成由叶片、花朵和藤蔓组成的植物生命。",
-          "observation": "无代理结果添加了植物装饰，但保留自然肤色。代理引导结果将可见的面部和手部变成绿色植物材质，并保留举起叶子的动作。"
-        }
-      ]
-    },
-    {
-      "id": "global_style",
-      "title": "全局风格化",
-      "description": "为所需的视觉风格提供具体的程序化预览。",
-      "cases": [
-        {
-          "id": "0041",
-          "title": "波普色彩人像",
-          "edit": "将人像转换为波普艺术风格。",
-          "observation": "无代理结果主要对照片纹理重新着色。代理引导结果添加了所需的图形化轮廓和半色调细节。"
-        },
-        {
-          "id": "0055",
-          "title": "湖面上的雨",
-          "edit": "为湖畔场景营造下雨的氛围。",
-          "observation": "无代理结果保留了晴朗天气。代理引导结果呈现了可见的雨丝，以及更暗、云层更多的氛围。"
-        }
-      ]
-    },
-    {
-      "id": "subtitle_edit",
-      "title": "字幕编辑",
-      "description": "在保留源视频场景的同时，添加、替换或移除画面文字。",
-      "cases": [
-        {
-          "id": "0405",
-          "title": "移除字幕带，恢复干净天空",
-          "edit": "移除航拍风景中的字幕。",
-          "observation": "无代理结果保留了顶部字幕。代理引导结果移除了字幕带，同时保留风景。"
-        },
-        {
-          "id": "0413",
-          "title": "为城市夜景添加一行字幕",
-          "edit": "在底部添加白色文字、黑色描边的字幕：“Beneath a starless sky, city lights hum a quiet lullaby.”",
-          "observation": "无代理结果将英文指令词“Add”也写入画面，并采用黑字、实心白底的字幕带。代理引导结果以带描边的白色文字呈现了目标句子。"
+          "id": "sp-canoe",
+          "benchmark_id": "Sp_Object_location_change_02",
+          "title": "将湖面独木舟及划船者移向远方林岸",
+          "edit": "将独木舟与划船人移至湖面更靠后、更靠近森林的位置。",
+          "observation": "H3-Open (INT8) 与 Wan 3.0 均让独木舟停留在近景原处；ProxyEditor 跟随缩放后的远景三维小船代理，准确呈现透视尺度变化与湖面涟漪。"
         }
       ]
     }
