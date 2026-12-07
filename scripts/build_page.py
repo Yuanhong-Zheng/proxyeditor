@@ -64,10 +64,6 @@ def card(case, media, ui):
     return f'''<article class="case-card" id="case-{cid}" data-case-id="{cid}" data-benchmark-id="{bench_id}" data-duration="{duration:.8f}" data-fps="{fps}" aria-labelledby="title-{cid}">
     <div class="case-heading">
       <h3 id="title-{cid}">{title}</h3>
-      <div class="case-meta-links">
-        <span class="bench-chip">{bench_id}</span>
-        <a class="case-id" href="#case-{cid}" aria-label="{text(ui, "CASE_LINK", id=cid)}">#{cid} ↗</a>
-      </div>
     </div>
     <div class="case-prompt-bar">
       <p class="edit-request"><b>{text(ui, "EDIT_REQUEST")}</b>{escape(case["edit"])}</p>
@@ -147,7 +143,7 @@ def benchmark_main_table(benchmark, ui):
         for key in ["COL_METHOD", "COL_OVERALL", "COL_SPATIAL", "COL_TEMPORAL", "COL_REASONING", "COL_REFERENCE"]
     )
     return (
-        f'<table class="benchmark-table" aria-describedby="benchmark-protocol">'
+        f'<table class="benchmark-table">'
         f'<caption>{text(ui, "TABLE_MAIN_CAPTION")}</caption>'
         f'<thead><tr>{headers}</tr></thead>'
         f'<tbody>{"".join(body)}</tbody></table>'
@@ -174,29 +170,6 @@ def benchmark_ablation_table(benchmark, ui):
     return (
         f'<table class="benchmark-table">'
         f'<caption>{text(ui, "TABLE_ABLATION_CAPTION")}</caption>'
-        f'<thead><tr>{headers}</tr></thead>'
-        f'<tbody>{"".join(body)}</tbody></table>'
-    )
-
-
-def benchmark_schedule_table(benchmark, ui):
-    cols = ["overall", "accuracy", "preservation", "realism", "consistency"]
-    best = {col: max(r[col] for r in benchmark["schedule_ablation"]) for col in cols}
-    body = []
-    for r in benchmark["schedule_ablation"]:
-        row_cls = ' class="ours-row"' if r.get("ours") else ""
-        cells = "".join(
-            f'<td><strong>{r[col]:.2f}</strong></td>' if abs(r[col] - best[col]) < 1e-9 else f'<td>{r[col]:.2f}</td>'
-            for col in cols
-        )
-        body.append(f'<tr{row_cls} data-schedule="{escape(r["id"])}"><th scope="row">{escape(r["name"])}</th>{cells}</tr>')
-    headers = "".join(
-        f'<th scope="col">{text(ui, key)}</th>'
-        for key in ["COL_SCHEDULE", "COL_OVERALL", "COL_ACC", "COL_PRES", "COL_REAL", "COL_CONS"]
-    )
-    return (
-        f'<table class="benchmark-table">'
-        f'<caption>{text(ui, "TABLE_SCHEDULE_CAPTION")}</caption>'
         f'<thead><tr>{headers}</tr></thead>'
         f'<tbody>{"".join(body)}</tbody></table>'
     )
@@ -239,7 +212,6 @@ def edition(content, media, benchmark, ui, lang, output):
         "BENCHMARK_HIGHLIGHTS": benchmark_highlights(benchmark, ui),
         "BENCHMARK_MAIN_TABLE": benchmark_main_table(benchmark, ui),
         "BENCHMARK_ABLATION_TABLE": benchmark_ablation_table(benchmark, ui),
-        "BENCHMARK_SCHEDULE_TABLE": benchmark_schedule_table(benchmark, ui),
         "RUNTIME_COPY": json.dumps({
             "play": ui["PLAY"],
             "pause": ui["PAUSE"],
@@ -257,7 +229,6 @@ def edition(content, media, benchmark, ui, lang, output):
         "BENCHMARK_HIGHLIGHTS",
         "BENCHMARK_MAIN_TABLE",
         "BENCHMARK_ABLATION_TABLE",
-        "BENCHMARK_SCHEDULE_TABLE",
     }
 
     def replace(match):
@@ -275,8 +246,6 @@ def edition(content, media, benchmark, ui, lang, output):
         ("assets/method-overview.webp", "src"),
         ("assets/scaling.pdf", "href"),
         ("assets/scaling.webp", "src"),
-        ("assets/pareto.pdf", "href"),
-        ("assets/pareto.webp", "src"),
         ("styles.css", "href"),
         ("app.js", "src"),
         ("assets/project-logo.svg", "src"),

@@ -59,12 +59,11 @@
         <div class="method-copy">
           <p>{{METHOD_PARAGRAPH}}</p>
           <p>{{METHOD_PROTOTYPE}}</p>
-          <a class="text-link" href="assets/paper.pdf" target="_blank" rel="noopener">{{METHOD_PAPER_LINK}} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <figure class="method-figure figure-card" id="method-figure">
         <a class="method-figure-image" title="{{FIGURE_OPEN}}" href="assets/method-overview.pdf" target="_blank" rel="noopener" aria-label="{{FIGURE_OPEN}}">
-          <img src="assets/method-overview.webp" width="2600" height="1050" loading="lazy" decoding="async" alt="{{FIGURE_ALT}}">
+          <img src="assets/method-overview.webp" width="2600" height="1030" loading="lazy" decoding="async" alt="{{FIGURE_ALT}}">
         </a>
       </figure>
     </section>
@@ -73,18 +72,7 @@
       <div class="section-intro container">
         <div><p class="eyebrow">{{RESULTS_EYEBROW}}</p><h2>{{RESULTS_TITLE}}</h2></div>
       </div>
-      <div class="comparison-key container">
-        <span><i class="dot-source"></i> {{SOURCE}}</span>
-        <span><i class="dot-proxy"></i> {{PROXY}}</span>
-        <span><i class="dot-baseline"></i> {{H3_OPEN}} <small class="tag-neutral">{{KEY_NO_PROXY_TAG}}</small></span>
-        <span><i class="dot-wan"></i> {{WAN3}} <small class="tag-commercial">{{KEY_COMMERCIAL_TAG}}</small></span>
-        <span><i class="dot-guided"></i> {{PROXYEDITOR}} <small>{{KEY_OURS_TAG}}</small></span>
-      </div>
       {{SHOWCASES}}
-      <div class="gallery-note container">
-        <span class="note-line"></span>
-        <p>{{GALLERY_NOTE}}</p>
-      </div>
     </section>
 
     <section id="benchmark" class="benchmark-section container" aria-labelledby="benchmark-title">
@@ -104,23 +92,12 @@
             <img src="assets/scaling.webp" width="2400" height="825" loading="lazy" decoding="async" alt="{{SCALING_ALT}}">
           </a>
         </figure>
-        <figure class="analysis-figure figure-card" id="pareto-figure">
-          <div class="figure-card-head">
-            <h3>{{PARETO_TITLE}}</h3>
-            <p>{{PARETO_CAPTION}}</p>
-          </div>
-          <a class="method-figure-image" title="{{PARETO_OPEN}}" href="assets/pareto.pdf" target="_blank" rel="noopener" aria-label="{{PARETO_OPEN}}">
-            <img src="assets/pareto.webp" width="1400" height="1069" loading="lazy" decoding="async" alt="{{PARETO_ALT}}">
-          </a>
-        </figure>
       </div>
 
       <div class="ablation-grid">
         <div class="benchmark-table-wrap">{{BENCHMARK_ABLATION_TABLE}}</div>
-        <div class="benchmark-table-wrap">{{BENCHMARK_SCHEDULE_TABLE}}</div>
       </div>
 
-      <div class="benchmark-notes" id="benchmark-protocol"><p>{{BENCHMARK_PROTOCOL}}</p><p>{{BENCHMARK_SCOPE}}</p><p>{{BENCHMARK_MODEL}}</p></div>
       <aside class="release-note" aria-labelledby="release-title">
         <div><p class="eyebrow">{{RELEASE_EYEBROW}}</p><h3 id="release-title">{{RELEASE_NAME}}</h3><p>{{RELEASE_DESCRIPTION}}</p></div>
         <span class="release-status"><i aria-hidden="true"></i>{{RELEASE_STATUS}}</span>

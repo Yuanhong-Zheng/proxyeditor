@@ -107,7 +107,8 @@ def main():
         require(document.index('id="benchmark"') < document.index('class="citation-section'), "Benchmark must precede citation")
         # Ensure deprecated OpenVE prototype labels are gone and ProxyEditor key markers exist
         require("OpenVE-Bench" not in document, "Deprecated OpenVE-Bench copy still present")
-        require("ProxyEditor" in document and "Wan 3.0" in document and "H3-Open (INT8)" in document, "Core ProxyEditor entities missing")
+        require("ProxyEditor" in document and "Wan 3.0" in document and "H3-Open" in document, "Core ProxyEditor entities missing")
+        require("INT8" not in document, "Raw INT8 label should be replaced with quantized wording")
         require("3.34" in document and "3.06" in document and "3.02" in document and "2.62" in document, "Core Table 1 numbers missing")
         # Paper button must NOT say Coming soon; GitHub button MUST say Coming soon
         paper_btn = re.search(r'<a class="button button-paper"[^>]*>(.*?)</a>', document, re.S)

@@ -17,21 +17,21 @@
           "benchmark_id": "Te_Temporal_delay_02",
           "title": "延迟女孩在课堂上的举手动作",
           "edit": "让视频中的女孩延迟几秒再举手回答问题。",
-          "observation": "H3-Open (INT8) 与 Wan 3.0 均仍在原始时刻举手；ProxyEditor 严格跟随延迟后的三维手臂轨迹，同时完整保持白板、讲师与同班同学。"
+          "observation": "H3-Open（量化版）与 Wan 3.0 均仍在原始时刻举手；ProxyEditor 严格跟随延迟后的三维手臂轨迹，同时完整保持白板、讲师与同班同学。"
         },
         {
           "id": "te-growth",
           "benchmark_id": "Te_Gradual_state_change_10",
           "title": "舞蹈课旋转中从女孩渐变为年轻女性",
           "edit": "小女孩跟随老师原地旋转时，逐渐成长为一名优雅的年轻女性。",
-          "observation": "H3-Open (INT8) 与 Wan 3.0 均未能呈现成长变化；在连续生长的关节三维代理引导下，ProxyEditor 平滑完成了身高与体态演变，并保持同步旋转。"
+          "observation": "H3-Open（量化版）与 Wan 3.0 均未能呈现成长变化；在连续生长的关节三维代理引导下，ProxyEditor 平滑完成了身高与体态演变，并保持同步旋转。"
         },
         {
           "id": "te-trajectory",
           "benchmark_id": "Te_Motion_trajectory_change_06",
           "title": "让海滩跑者沿弧线转向奔向海浪",
           "edit": "男子沿着一条弯曲轨迹跑向海浪。",
-          "observation": "H3-Open (INT8) 仍沿海岸线直跑，Wan 3.0 改变了原始海滩场景且依旧平行海岸奔跑；ProxyEditor 自然转向海浪并保持原始光影与湿沙滩倒影。"
+          "observation": "H3-Open（量化版）仍沿海岸线直跑，Wan 3.0 改变了原始海滩场景且依旧平行海岸奔跑；ProxyEditor 自然转向海浪并保持原始光影与湿沙滩倒影。"
         }
       ]
     },
@@ -46,21 +46,21 @@
           "benchmark_id": "Re_Causal_reasoning_editing_06",
           "title": "在盘绕麻绳中央系出两个物理绳结",
           "edit": "在绳子中间系上两个结。",
-          "observation": "H3-Open (INT8) 与 Wan 3.0 均只是将绳索展开而未打结；编辑局部三维代理显式构建了两处互锁绳结，ProxyEditor 据此在原位收紧真实麻绳绳结。"
+          "observation": "H3-Open（量化版）与 Wan 3.0 均只是将绳索展开而未打结；编辑局部三维代理显式构建了两处互锁绳结，ProxyEditor 据此在原位收紧真实麻绳绳结。"
         },
         {
           "id": "re-bowling",
           "benchmark_id": "Re_Spatial_reasoning_editing_09",
           "title": "将球道上的保龄球瓶全部击倒",
           "edit": "所有保龄球瓶都已被击倒。",
-          "observation": "H3-Open (INT8) 的球瓶形变且一致性较差，Wan 3.0 则直接抹除了主球道球瓶；三维接触代理引导 ProxyEditor 渲染出散落倒地的球瓶与真实球道倒影。"
+          "observation": "H3-Open（量化版）的球瓶形变且一致性较差，Wan 3.0 则直接抹除了主球道球瓶；三维接触代理引导 ProxyEditor 渲染出散落倒地的球瓶与真实球道倒影。"
         },
         {
           "id": "re-hourglass",
           "benchmark_id": "Re_Temporal_reasoning_editing_06",
           "title": "推理三小时后沙漏的静止状态",
           "edit": "画出三小时后的画面状态。",
-          "observation": "H3-Open (INT8) 与 Wan 3.0 仍保留流沙或上室残沙；第一阶段推导出三小时后沙粒应全部落底静止，ProxyEditor 据此准确还原排空的玻璃沙漏。"
+          "observation": "H3-Open（量化版）与 Wan 3.0 仍保留流沙或上室残沙；第一阶段推导出三小时后沙粒应全部落底静止，ProxyEditor 据此准确还原排空的玻璃沙漏。"
         }
       ]
     },
@@ -68,28 +68,28 @@
       "id": "reference",
       "badge": "零样本跨域 · 训练集中从未出现",
       "title": "参考图引导迁移（Reference）",
-      "description": "ProxyTemp-5K 不含任何参考图训练对；通过在三维代理中编码目标几何、季节植被与粗粒度笔触色彩，模型可零样本完成参考迁移。",
+      "description": "ProxyTemp-5K 不含任何参考图训练对；通过在三维代理中编码目标几何、艺术笔触色彩与表面材质线索，模型可零样本完成参考迁移。",
       "cases": [
         {
           "id": "ref-cube",
           "benchmark_id": "Ref_Reference_size_shape_change_10",
           "title": "将球形地球仪雕塑重塑为参考立方体",
           "edit": "将大地球仪雕塑的形状改为与参考图一致的立方体，同时保留精细的金属网格与大洲轮廓细节。",
-          "observation": "H3-Open (INT8) 仍保持球形，Wan 3.0 将其变为彩色魔方并丢失金属镂空结构；ProxyEditor 忠实贴合三维立方体轮廓并保留原有钢格与大洲细节。"
+          "observation": "H3-Open（量化版）仍保持球形，Wan 3.0 将其变为彩色魔方并丢失金属镂空结构；ProxyEditor 忠实贴合三维立方体轮廓并保留原有钢格与大洲细节。"
         },
         {
           "id": "ref-starry",
           "benchmark_id": "Ref_Reference_global_style_change_04",
           "title": "迁移参考图中的梵高星空笔触风格",
           "edit": "将视频转换为参考图所示的艺术风格。",
-          "observation": "H3-Open (INT8) 几乎未对原视频做风格化，Wan 3.0 坍缩为近乎静止的画面；ProxyEditor 跟随代理色彩与笔触将漩涡星空风格稳定迁移至整段动态海景。"
+          "observation": "H3-Open（量化版）几乎未对原视频做风格化，Wan 3.0 坍缩为近乎静止的画面；ProxyEditor 跟随代理色彩与笔触将漩涡星空风格稳定迁移至整段动态海景。"
         },
         {
-          "id": "ref-blossom",
-          "benchmark_id": "Ref_Reference_season_change_02",
-          "title": "将秋日林荫道变换为春日樱花景观",
-          "edit": "将场景转变为与参考图季节一致的风景。",
-          "observation": "Wan 3.0 忽略春日参考而保留满树金黄秋叶，H3-Open (INT8) 仅局部改变了右侧树冠；ProxyEditor 跟随春季树冠代理让两侧林木全面绽放樱花并转绿草坪。"
+          "id": "ref-turtle",
+          "benchmark_id": "Ref_Reference_texture_change_09",
+          "title": "将参考图的大象皮肤纹理迁移至行进中的龟壳",
+          "edit": "将视频中乌龟背壳的纹理修改为参考图中大象皮肤的质感。",
+          "observation": "H3-Open（量化版）与 Wan 3.0 均完全未改变龟壳外观；在贴合龟壳运动的三维代理引导下，ProxyEditor 将灰褐色褶皱象皮纹理精准附着于龟壳表面，同时完整保留四肢、头部与草地背景。"
         }
       ]
     },
@@ -97,28 +97,28 @@
       "id": "spatial",
       "badge": "零样本跨域 · 训练集中从未出现",
       "title": "空间与外观编辑（Spatial）",
-      "description": "即使在训练未见的常规空间编辑上，屏幕锚定的三维代理也能显著提升主体局域性、物体对调与透视位移精度。",
+      "description": "即使在训练未见的常规空间编辑上，屏幕锚定的三维代理也能显著提升主体隔离、精细局部换色与透视位移精度。",
       "cases": [
         {
           "id": "sp-sketch",
           "benchmark_id": "Sp_Object_style_change_06",
           "title": "仅将人物转为手绘素描，保留真实山谷背景",
           "edit": "将视频中的男子转换为手绘素描风格。",
-          "observation": "H3-Open (INT8) 保持人物写实外观，Wan 3.0 则将素描滤镜泄漏至整片山谷背景；编辑局部人物代理使 ProxyEditor 精准只对人物应用手绘笔触。"
+          "observation": "H3-Open（量化版）保持人物写实外观，Wan 3.0 则将素描滤镜泄漏至整片山谷背景；编辑局部人物代理使 ProxyEditor 精准只对人物应用手绘笔触。"
         },
         {
-          "id": "sp-swap",
-          "benchmark_id": "Sp_Object_location_swap_06",
-          "title": "互换餐桌上橙汁玻璃杯与盆栽的位置",
-          "edit": "交换桌面上橙汁玻璃杯与盆栽的位置。",
-          "observation": "Wan 3.0 完全未移动两件物体，H3-Open (INT8) 虽对调位置但改变了盆栽花盆形态；ProxyEditor 依据桌面三维代理精确互换两者并保持自然光影。"
+          "id": "sp-petal",
+          "benchmark_id": "Sp_Color_change_03",
+          "title": "仅将一朵郁金香的单片花瓣改为粉色",
+          "edit": "将这朵花的其中一片花瓣变为粉色。",
+          "observation": "H3-Open（量化版）将整朵花染粉，Wan 3.0 则出现跨帧漂移；在单片花瓣三维代理的定位下，ProxyEditor 精准只对前景单片花瓣换色，其余黄色花瓣与绿叶完整保留。"
         },
         {
-          "id": "sp-canoe",
-          "benchmark_id": "Sp_Object_location_change_02",
-          "title": "将湖面独木舟及划船者移向远方林岸",
-          "edit": "将独木舟与划船人移至湖面更靠后、更靠近森林的位置。",
-          "observation": "H3-Open (INT8) 与 Wan 3.0 均让独木舟停留在近景原处；ProxyEditor 跟随缩放后的远景三维小船代理，准确呈现透视尺度变化与湖面涟漪。"
+          "id": "sp-boat",
+          "benchmark_id": "Sp_Object_location_change_01",
+          "title": "将画面中央的船只移动至远处海湾",
+          "edit": "将视频中央的船只移到远处。",
+          "observation": "H3-Open（量化版）仍将船体停留在近景原处，Wan 3.0 则替换为形态不符的帆船；ProxyEditor 跟随缩放后的远景三维船体代理，自然呈现透视缩小与水面波纹。"
         }
       ]
     }

@@ -20,7 +20,7 @@
     "curation_cost_usd": 0.336
   },
   "inference": {
-    "backbone": "MiniMax-H3 (INT8)",
+    "backbone": "MiniMax-H3 (Quantized)",
     "lora_rank": 32,
     "steps": 20,
     "proxy_steps": 5,
@@ -84,7 +84,7 @@
     {
       "group": "open_weight_h3",
       "rows": [
-        {"id": "h3-open", "name": "H3-Open (INT8)", "overall": 2.62, "spatial": 3.76, "temporal": 1.30, "reasoning": 1.98, "reference": 2.77},
+        {"id": "h3-open", "name": "H3-Open (Quantized)", "overall": 2.62, "spatial": 3.76, "temporal": 1.30, "reasoning": 1.98, "reference": 2.77},
         {"id": "proxyeditor", "name": "ProxyEditor (Ours)", "ours": true, "overall": 3.34, "spatial": 4.03, "temporal": 2.51, "reasoning": 2.88, "reference": 3.47}
       ]
     }
@@ -106,9 +106,5 @@
         {"id": "ab-editlocal", "name": "Edit-Local 3D Proxy (Ours)", "ours": true, "overall": 3.34, "spatial": 4.03, "temporal": 2.51, "reasoning": 2.88, "reference": 3.47, "cost": "$0.28"}
       ]
     }
-  ],
-  "schedule_ablation": [
-    {"id": "sched-full", "name": "Full-Step (20/20)", "overall": 3.38, "accuracy": 3.74, "preservation": 3.96, "realism": 3.61, "consistency": 4.01},
-    {"id": "sched-early", "name": "Early-Step (5/20, Ours)", "ours": true, "overall": 3.34, "accuracy": 3.65, "preservation": 4.15, "realism": 3.76, "consistency": 4.16}
   ]
 }

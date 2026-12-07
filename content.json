@@ -17,21 +17,21 @@
           "benchmark_id": "Te_Temporal_delay_02",
           "title": "Delayed classroom hand raise",
           "edit": "Make the girl in the video raise her hand to answer a question delayed by a few seconds.",
-          "observation": "Both H3-Open (INT8) and Wan 3.0 trigger the hand raise at the original timestamp. ProxyEditor follows the delayed 3D arm trajectory while preserving the whiteboard, lecturer, and seated classmates."
+          "observation": "Both H3-Open (Quantized) and Wan 3.0 trigger the hand raise at the original timestamp. ProxyEditor follows the delayed 3D arm trajectory while preserving the whiteboard, lecturer, and seated classmates."
         },
         {
           "id": "te-growth",
           "benchmark_id": "Te_Gradual_state_change_10",
           "title": "Gradual growth while spinning in dance class",
           "edit": "The little girl gradually grows into a graceful young woman as she follows the teacher rotating in place.",
-          "observation": "H3-Open (INT8) and Wan 3.0 leave the child's age and height unchanged throughout. Guided by the continuously scaling articulated proxy, ProxyEditor smoothly grows the dancer while preserving the synchronized turn."
+          "observation": "H3-Open (Quantized) and Wan 3.0 leave the child's age and height unchanged throughout. Guided by the continuously scaling articulated proxy, ProxyEditor smoothly grows the dancer while preserving the synchronized turn."
         },
         {
           "id": "te-trajectory",
           "benchmark_id": "Te_Motion_trajectory_change_06",
           "title": "Curving a beach jogger toward the ocean waves",
           "edit": "The man runs towards the waves along a curved trajectory.",
-          "observation": "H3-Open (INT8) keeps the jogger running parallel to the shore, and Wan 3.0 alters the sunset beach while still failing to turn. ProxyEditor steers his stride cleanly into the surf with consistent lighting and wet-sand reflections."
+          "observation": "H3-Open (Quantized) keeps the jogger running parallel to the shore, and Wan 3.0 alters the sunset beach while still failing to turn. ProxyEditor steers his stride cleanly into the surf with consistent lighting and wet-sand reflections."
         }
       ]
     },
@@ -46,21 +46,21 @@
           "benchmark_id": "Re_Causal_reasoning_editing_06",
           "title": "Tying two physical knots in the coiled rope",
           "edit": "Two knots were tied in the middle of the rope.",
-          "observation": "Both H3-Open (INT8) and Wan 3.0 simply uncoil the rope without tying knots. Our edit-local proxy explicitly routes two interlocking knot loops, enabling ProxyEditor to tighten realistic twine knots in place."
+          "observation": "Both H3-Open (Quantized) and Wan 3.0 simply uncoil the rope without tying knots. Our edit-local proxy explicitly routes two interlocking knot loops, enabling ProxyEditor to tighten realistic twine knots in place."
         },
         {
           "id": "re-bowling",
           "benchmark_id": "Re_Spatial_reasoning_editing_09",
           "title": "Knocking down all bowling pins across the lane",
           "edit": "All the bowling pins have been knocked down.",
-          "observation": "H3-Open (INT8) distorts the pins and lane consistency, while Wan 3.0 erases the main pin set instead of knocking it down. The 3D contact proxy guides ProxyEditor to scatter fallen pins with coherent reflections."
+          "observation": "H3-Open (Quantized) distorts the pins and lane consistency, while Wan 3.0 erases the main pin set instead of knocking it down. The 3D contact proxy guides ProxyEditor to scatter fallen pins with coherent reflections."
         },
         {
           "id": "re-hourglass",
           "benchmark_id": "Re_Temporal_reasoning_editing_06",
           "title": "Hourglass state three hours later",
           "edit": "Draw what it looked like three hours later.",
-          "observation": "Both H3-Open (INT8) and Wan 3.0 keep sand actively pouring or stuck in the upper bulb. Stage 1 deduces that all sand must rest statically at the bottom after three hours, and ProxyEditor renders the drained glass cleanly."
+          "observation": "Both H3-Open (Quantized) and Wan 3.0 keep sand actively pouring or stuck in the upper bulb. Stage 1 deduces that all sand must rest statically at the bottom after three hours, and ProxyEditor renders the drained glass cleanly."
         }
       ]
     },
@@ -68,28 +68,28 @@
       "id": "reference",
       "badge": "Zero-Shot OOD · Unseen in ProxyTemp-5K",
       "title": "Reference-Guided Transfer",
-      "description": "Zero reference pairs appear in ProxyTemp-5K. Encoding target geometry, seasonal foliage, and coarse chromatic brushwork in the 3D proxy unlocks zero-shot reference editing.",
+      "description": "Zero reference pairs appear in ProxyTemp-5K. Encoding target geometry, chromatic brushwork, and surface texture cues in the 3D proxy unlocks zero-shot reference editing.",
       "cases": [
         {
           "id": "ref-cube",
           "benchmark_id": "Ref_Reference_size_shape_change_10",
           "title": "Reshaping the Unisphere into a reference-matched steel cube",
           "edit": "Change the Unisphere sculpture to match the shape in the reference image while maintaining the intricate lattice and continent details.",
-          "observation": "H3-Open (INT8) keeps the landmark spherical, and Wan 3.0 turns it into a colorful Rubik's Cube that loses the steel structure. ProxyEditor maps the 3D cube geometry directly onto the original metallic lattice and continents."
+          "observation": "H3-Open (Quantized) keeps the landmark spherical, and Wan 3.0 turns it into a colorful Rubik's Cube that loses the steel structure. ProxyEditor maps the 3D cube geometry directly onto the original metallic lattice and continents."
         },
         {
           "id": "ref-starry",
           "benchmark_id": "Ref_Reference_global_style_change_04",
           "title": "Swirling Van Gogh starry-night style transfer",
           "edit": "Turn the video into the style shown in the reference.",
-          "observation": "H3-Open (INT8) leaves the coastal footage untouched, and Wan 3.0 collapses into a nearly static frame. ProxyEditor transfers the swirling brushwork and indigo-gold palette across the entire moving horizon."
+          "observation": "H3-Open (Quantized) leaves the coastal footage untouched, and Wan 3.0 collapses into a nearly static frame. ProxyEditor transfers the swirling brushwork and indigo-gold palette across the entire moving horizon."
         },
         {
-          "id": "ref-blossom",
-          "benchmark_id": "Ref_Reference_season_change_02",
-          "title": "Transforming an autumn park path into spring cherry blossoms",
-          "edit": "Transform the scene into a vista that reflects the season in the reference.",
-          "observation": "Wan 3.0 ignores the spring reference and retains the golden autumn leaves, while H3-Open (INT8) only partially recolors the right side. ProxyEditor follows the spring canopy proxy to bloom every tree and green the lawn."
+          "id": "ref-turtle",
+          "benchmark_id": "Ref_Reference_texture_change_09",
+          "title": "Transferring elephant-hide texture onto a walking tortoise shell",
+          "edit": "Modify the turtle's shell texture to look like the texture of elephant in the reference image.",
+          "observation": "Both H3-Open (Quantized) and Wan 3.0 leave the tortoise shell completely unchanged. Anchored to the moving shell proxy, ProxyEditor wraps wrinkled grey elephant hide cleanly onto the carapace while keeping the legs, head, and garden path intact."
         }
       ]
     },
@@ -97,28 +97,28 @@
       "id": "spatial",
       "badge": "Zero-Shot OOD · Unseen in ProxyTemp-5K",
       "title": "Spatial & Appearance Editing",
-      "description": "Even on conventional spatial edits unseen during training, explicit screen-anchored 3D proxies tighten localization, object swaps, and perspective-correct repositioning.",
+      "description": "Even on conventional spatial edits unseen during training, explicit screen-anchored 3D proxies tighten subject isolation, fine-grained color localization, and perspective-correct repositioning.",
       "cases": [
         {
           "id": "sp-sketch",
           "benchmark_id": "Sp_Object_style_change_06",
           "title": "Subject-local hand-drawn sketch over a photorealistic valley",
           "edit": "Transform the man in the video into the style of hand-drawn sketches.",
-          "observation": "H3-Open (INT8) keeps the man photographic, whereas Wan 3.0 leaks the sketch filter globally across the entire mountain landscape. The edit-local subject proxy isolates the pencil sketch cleanly to the man alone."
+          "observation": "H3-Open (Quantized) keeps the man photographic, whereas Wan 3.0 leaks the sketch filter globally across the entire mountain landscape. The edit-local subject proxy isolates the pencil sketch cleanly to the man alone."
         },
         {
-          "id": "sp-swap",
-          "benchmark_id": "Sp_Object_location_swap_06",
-          "title": "Swapping the orange juice glass and tabletop bonsai",
-          "edit": "Swap the positions of the glass cup with orange juice with the bonsai on the table.",
-          "observation": "Wan 3.0 leaves both objects unmoved, and H3-Open (INT8) swaps them while altering the bonsai pot. Guided by the exact 3D tabletop layout, ProxyEditor exchanges both objects while keeping shadows and lighting consistent."
+          "id": "sp-petal",
+          "benchmark_id": "Sp_Color_change_03",
+          "title": "Recoloring a single tulip petal to pink",
+          "edit": "turn one of the flower's petal to pink",
+          "observation": "H3-Open (Quantized) bleeds pink across the entire tulip blossom, and Wan 3.0 drifts inconsistently over time. Guided by the single-petal 3D proxy, ProxyEditor recolors exactly one foreground petal while keeping every neighboring yellow petal intact."
         },
         {
-          "id": "sp-canoe",
-          "benchmark_id": "Sp_Object_location_change_02",
-          "title": "Repositioning the canoe further back toward the forest",
-          "edit": "Move the canoe and the person rowing it to a location on the lake that is further back and closer to the forest.",
-          "observation": "Both H3-Open (INT8) and Wan 3.0 leave the canoe anchored in the foreground. ProxyEditor follows the rescaled distant 3D boat proxy to move the rower toward the treeline with realistic perspective and water ripples."
+          "id": "sp-boat",
+          "benchmark_id": "Sp_Object_location_change_01",
+          "title": "Moving the central boat into the distant bay",
+          "edit": "Move the boat in the center of the video to the distance.",
+          "observation": "H3-Open (Quantized) keeps the vessel anchored in the foreground, while Wan 3.0 swaps the trawler for mismatched sailboats. ProxyEditor follows the rescaled distant 3D boat proxy, shrinking the hull cleanly into the far water with natural wakes."
         }
       ]
     }

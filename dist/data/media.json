@@ -514,17 +514,17 @@
         "height": 270
       }
     },
-    "ref-blossom": {
-      "benchmark_id": "Ref_Reference_season_change_02",
+    "ref-turtle": {
+      "benchmark_id": "Ref_Reference_texture_change_09",
       "track": "reference",
-      "category": "Reference_Global_Level/Reference_season_change",
+      "category": "Reference_Attribute_Level/Reference_texture_change",
       "fps": 24,
       "duration": 9.75,
       "media": [
         {
           "role": "source",
-          "src": "assets/cases/ref-blossom/source.mp4",
-          "poster": "assets/cases/ref-blossom/source.jpg",
+          "src": "assets/cases/ref-turtle/source.mp4",
+          "poster": "assets/cases/ref-turtle/source.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
@@ -533,8 +533,8 @@
         },
         {
           "role": "proxy",
-          "src": "assets/cases/ref-blossom/proxy.mp4",
-          "poster": "assets/cases/ref-blossom/proxy.jpg",
+          "src": "assets/cases/ref-turtle/proxy.mp4",
+          "poster": "assets/cases/ref-turtle/proxy.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
@@ -543,19 +543,19 @@
         },
         {
           "role": "h3-open",
-          "src": "assets/cases/ref-blossom/h3-open.mp4",
-          "poster": "assets/cases/ref-blossom/h3-open.jpg",
+          "src": "assets/cases/ref-turtle/h3-open.mp4",
+          "poster": "assets/cases/ref-turtle/h3-open.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
           "frames": 234,
           "duration": 9.75,
-          "score": 1.88
+          "score": 0.0
         },
         {
           "role": "wan3",
-          "src": "assets/cases/ref-blossom/wan3.mp4",
-          "poster": "assets/cases/ref-blossom/wan3.jpg",
+          "src": "assets/cases/ref-turtle/wan3.mp4",
+          "poster": "assets/cases/ref-turtle/wan3.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
@@ -565,8 +565,8 @@
         },
         {
           "role": "proxyeditor",
-          "src": "assets/cases/ref-blossom/proxyeditor.mp4",
-          "poster": "assets/cases/ref-blossom/proxyeditor.jpg",
+          "src": "assets/cases/ref-turtle/proxyeditor.mp4",
+          "poster": "assets/cases/ref-turtle/proxyeditor.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
@@ -576,7 +576,7 @@
         }
       ],
       "reference": {
-        "src": "assets/cases/ref-blossom/reference.jpg",
+        "src": "assets/cases/ref-turtle/reference.jpg",
         "width": 270,
         "height": 480
       }
@@ -643,126 +643,126 @@
         }
       ]
     },
-    "sp-swap": {
-      "benchmark_id": "Sp_Object_location_swap_06",
+    "sp-petal": {
+      "benchmark_id": "Sp_Color_change_03",
       "track": "spatial",
-      "category": "Subject-Level/Object_location_swap",
+      "category": "Attribute-Level/Color_change",
       "fps": 24,
-      "duration": 10.0,
+      "duration": 8.5,
       "media": [
         {
           "role": "source",
-          "src": "assets/cases/sp-swap/source.mp4",
-          "poster": "assets/cases/sp-swap/source.jpg",
+          "src": "assets/cases/sp-petal/source.mp4",
+          "poster": "assets/cases/sp-petal/source.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0
+          "frames": 204,
+          "duration": 8.5
         },
         {
           "role": "proxy",
-          "src": "assets/cases/sp-swap/proxy.mp4",
-          "poster": "assets/cases/sp-swap/proxy.jpg",
+          "src": "assets/cases/sp-petal/proxy.mp4",
+          "poster": "assets/cases/sp-petal/proxy.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0
+          "frames": 204,
+          "duration": 8.5
         },
         {
           "role": "h3-open",
-          "src": "assets/cases/sp-swap/h3-open.mp4",
-          "poster": "assets/cases/sp-swap/h3-open.jpg",
+          "src": "assets/cases/sp-petal/h3-open.mp4",
+          "poster": "assets/cases/sp-petal/h3-open.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0,
-          "score": 3.84
+          "frames": 204,
+          "duration": 8.5,
+          "score": 1.0
         },
         {
           "role": "wan3",
-          "src": "assets/cases/sp-swap/wan3.mp4",
-          "poster": "assets/cases/sp-swap/wan3.jpg",
+          "src": "assets/cases/sp-petal/wan3.mp4",
+          "poster": "assets/cases/sp-petal/wan3.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0,
-          "score": 0.0
+          "frames": 204,
+          "duration": 8.5,
+          "score": 2.79
         },
         {
           "role": "proxyeditor",
-          "src": "assets/cases/sp-swap/proxyeditor.mp4",
-          "poster": "assets/cases/sp-swap/proxyeditor.jpg",
+          "src": "assets/cases/sp-petal/proxyeditor.mp4",
+          "poster": "assets/cases/sp-petal/proxyeditor.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0,
-          "score": 5.0
+          "frames": 204,
+          "duration": 8.5,
+          "score": 4.55
         }
       ]
     },
-    "sp-canoe": {
-      "benchmark_id": "Sp_Object_location_change_02",
+    "sp-boat": {
+      "benchmark_id": "Sp_Object_location_change_01",
       "track": "spatial",
       "category": "Subject-Level/Object_location_change",
       "fps": 24,
-      "duration": 10.0,
+      "duration": 7.666666666666667,
       "media": [
         {
           "role": "source",
-          "src": "assets/cases/sp-canoe/source.mp4",
-          "poster": "assets/cases/sp-canoe/source.jpg",
+          "src": "assets/cases/sp-boat/source.mp4",
+          "poster": "assets/cases/sp-boat/source.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0
+          "frames": 184,
+          "duration": 7.666667
         },
         {
           "role": "proxy",
-          "src": "assets/cases/sp-canoe/proxy.mp4",
-          "poster": "assets/cases/sp-canoe/proxy.jpg",
+          "src": "assets/cases/sp-boat/proxy.mp4",
+          "poster": "assets/cases/sp-boat/proxy.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0
+          "frames": 184,
+          "duration": 7.666667
         },
         {
           "role": "h3-open",
-          "src": "assets/cases/sp-canoe/h3-open.mp4",
-          "poster": "assets/cases/sp-canoe/h3-open.jpg",
+          "src": "assets/cases/sp-boat/h3-open.mp4",
+          "poster": "assets/cases/sp-boat/h3-open.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0,
+          "frames": 184,
+          "duration": 7.666667,
           "score": 0.0
         },
         {
           "role": "wan3",
-          "src": "assets/cases/sp-canoe/wan3.mp4",
-          "poster": "assets/cases/sp-canoe/wan3.jpg",
+          "src": "assets/cases/sp-boat/wan3.mp4",
+          "poster": "assets/cases/sp-boat/wan3.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0,
-          "score": 0.0
+          "frames": 184,
+          "duration": 7.666667,
+          "score": 1.64
         },
         {
           "role": "proxyeditor",
-          "src": "assets/cases/sp-canoe/proxyeditor.mp4",
-          "poster": "assets/cases/sp-canoe/proxyeditor.jpg",
+          "src": "assets/cases/sp-boat/proxyeditor.mp4",
+          "poster": "assets/cases/sp-boat/proxyeditor.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 240,
-          "duration": 10.0,
+          "frames": 184,
+          "duration": 7.666667,
           "score": 4.5
         }
       ]

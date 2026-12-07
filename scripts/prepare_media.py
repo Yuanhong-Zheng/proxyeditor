@@ -27,11 +27,11 @@ SELECTED_CASES = [
     # Reference (Zero-Shot OOD)
     ("ref-cube", "Ref_Reference_size_shape_change_10", 0.55),
     ("ref-starry", "Ref_Reference_global_style_change_04", 0.55),
-    ("ref-blossom", "Ref_Reference_season_change_02", 0.55),
+    ("ref-turtle", "Ref_Reference_texture_change_09", 0.55),
     # Spatial (Zero-Shot OOD)
     ("sp-sketch", "Sp_Object_style_change_06", 0.50),
-    ("sp-swap", "Sp_Object_location_swap_06", 0.50),
-    ("sp-canoe", "Sp_Object_location_change_02", 0.55),
+    ("sp-petal", "Sp_Color_change_03", 0.50),
+    ("sp-boat", "Sp_Object_location_change_01", 0.55),
 ]
 
 TARGET_W = 960
@@ -240,7 +240,7 @@ def process_case(slug: str, bench_id: str, poster_frac: float, item: dict, proxy
         "proxy_schedule": {
             "source_condition_steps": list(range(1, 21)),
             "proxy_condition_steps": list(range(1, 6)),
-            "backbone": "MiniMax-H3 (INT8)",
+            "backbone": "MiniMax-H3 (Quantized)",
             "adapter": "ProxyEditor LoRA (ProxyTemp-5K, rank 32)",
             "shift": 12.0,
         },
