@@ -9,60 +9,85 @@
       <stop offset="0%" stop-color="#8de8c5" stop-opacity="0.44"/>
       <stop offset="100%" stop-color="#38b896" stop-opacity="0.18"/>
     </linearGradient>
-    <linearGradient id="pef_bg" x1="32.00" y1="7.60" x2="32.00" y2="56.40" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pef_bg" x1="32.00" y1="8.20" x2="32.00" y2="56.20" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2ea888"/>
       <stop offset="100%" stop-color="#113931"/>
     </linearGradient>
-    <linearGradient id="pef_rim" x1="32.00" y1="7.60" x2="32.00" y2="56.40" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pef_rim" x1="32.00" y1="8.20" x2="32.00" y2="56.20" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#b4f8e0" stop-opacity="0.85"/>
       <stop offset="50%" stop-color="#38b896" stop-opacity="0.58"/>
       <stop offset="100%" stop-color="#2ea888" stop-opacity="0.58"/>
     </linearGradient>
-    <linearGradient id="pef_top" x1="16.14" y1="11.26" x2="47.86" y2="33.22" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pef_top" x1="16.40" y1="11.80" x2="47.60" y2="33.40" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#aaf6dc"/>
       <stop offset="54%" stop-color="#5cdab3"/>
       <stop offset="100%" stop-color="#31b490"/>
     </linearGradient>
-    <linearGradient id="pef_left" x1="12.48" y1="23.46" x2="32.00" y2="56.40" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pef_left" x1="12.80" y1="23.80" x2="32.00" y2="56.20" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#249882"/>
       <stop offset="100%" stop-color="#145e50"/>
     </linearGradient>
-    <linearGradient id="pef_right" x1="32.00" y1="23.46" x2="52.74" y2="52.74" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pef_right" x1="32.00" y1="23.80" x2="52.40" y2="52.60" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#1f6356"/>
       <stop offset="100%" stop-color="#154339"/>
     </linearGradient>
-    <linearGradient id="pef_play" x1="36.39" y1="30.54" x2="48.59" y2="45.66" gradientUnits="userSpaceOnUse">
+    <linearGradient id="pef_play" x1="36.32" y1="30.76" x2="48.32" y2="45.64" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fde7ad"/>
       <stop offset="46%" stop-color="#ebb455"/>
       <stop offset="100%" stop-color="#cf8d30"/>
     </linearGradient>
+    <clipPath id="pef_topclip"><path d="M 30.42,9.80 Q 32.00,8.89 33.58,9.80 L 50.02,19.29 Q 51.59,20.20 50.02,21.11 L 33.58,30.60 Q 32.00,31.51 30.42,30.60 L 13.98,21.11 Q 12.41,20.20 13.98,19.29 Z"/></clipPath>
+    <linearGradient id="pef_st_hi" x1="38.22" y1="23.06" x2="44.19" y2="11.26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff0c6"/>
+      <stop offset="100%" stop-color="#f0bd5c"/>
+    </linearGradient>
+    <linearGradient id="pef_st_lo" x1="38.22" y1="23.06" x2="44.19" y2="11.26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e3a43e"/>
+      <stop offset="100%" stop-color="#ba761d"/>
+    </linearGradient>
   </defs>
   <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="url(#pef_tile)" stroke="url(#pef_tilerim)" stroke-width="1.5"/>
   <!-- Machined Isometric 3D Proxy Cube Silhouette -->
-  <path d="M 29.23,9.20 Q 32.00,7.60 34.77,9.20 L 50.36,18.20 Q 53.13,19.80 53.13,23.00 L 53.13,41.00 Q 53.13,44.20 50.36,45.80 L 34.77,54.80 Q 32.00,56.40 29.23,54.80 L 13.64,45.80 Q 10.87,44.20 10.87,41.00 L 10.87,23.00 Q 10.87,19.80 13.64,18.20 Z" fill="url(#pef_bg)" stroke="url(#pef_rim)" stroke-width="0.88"/>
+  <path d="M 29.28,9.77 Q 32.00,8.20 34.72,9.77 L 50.06,18.63 Q 52.78,20.20 52.78,23.34 L 52.78,41.06 Q 52.78,44.20 50.06,45.77 L 34.72,54.63 Q 32.00,56.20 29.28,54.63 L 13.94,45.77 Q 11.22,44.20 11.22,41.06 L 11.22,23.34 Q 11.22,20.20 13.94,18.63 Z" fill="url(#pef_bg)" stroke="url(#pef_rim)" stroke-width="0.87"/>
   <!-- Concentric Rounded Architectural Facets -->
-  <path d="M 30.40,9.23 Q 32.00,8.30 33.60,9.23 L 50.32,18.87 Q 51.92,19.80 50.32,20.73 L 33.60,30.37 Q 32.00,31.30 30.40,30.37 L 13.68,20.73 Q 12.08,19.80 13.68,18.87 Z" fill="url(#pef_top)"/>
-  <path d="M 11.47,22.70 Q 11.47,20.85 13.08,21.77 L 29.79,31.42 Q 31.39,32.35 31.39,34.20 L 31.39,53.50 Q 31.39,55.35 29.79,54.43 L 13.08,44.78 Q 11.47,43.85 11.47,42.00 Z" fill="url(#pef_left)"/>
-  <path d="M 32.61,34.20 Q 32.61,32.35 34.21,31.42 L 50.92,21.77 Q 52.53,20.85 52.53,22.70 L 52.53,42.00 Q 52.53,43.85 50.92,44.78 L 34.21,54.43 Q 32.61,55.35 32.61,53.50 Z" fill="url(#pef_right)"/>
+  <path d="M 30.42,9.80 Q 32.00,8.89 33.58,9.80 L 50.02,19.29 Q 51.59,20.20 50.02,21.11 L 33.58,30.60 Q 32.00,31.51 30.42,30.60 L 13.98,21.11 Q 12.41,20.20 13.98,19.29 Z" fill="url(#pef_top)"/>
+  <path d="M 11.81,23.05 Q 11.81,21.23 13.39,22.14 L 29.83,31.63 Q 31.40,32.54 31.40,34.36 L 31.40,53.35 Q 31.40,55.17 29.83,54.26 L 13.39,44.77 Q 11.81,43.86 11.81,42.04 Z" fill="url(#pef_left)"/>
+  <path d="M 32.60,34.36 Q 32.60,32.54 34.17,31.63 L 50.61,22.14 Q 52.19,21.23 52.19,23.05 L 52.19,42.04 Q 52.19,43.86 50.61,44.77 L 34.17,54.26 Q 32.60,55.17 32.60,53.35 Z" fill="url(#pef_right)"/>
   <!-- Parallel Edge Bevel Specular Highlights -->
-  <line x1="14.26" y1="22.46" x2="28.61" y2="30.74" stroke="#9cf0d2" stroke-width="0.72" stroke-linecap="round" stroke-opacity="0.38"/>
-  <line x1="35.39" y1="30.74" x2="49.74" y2="22.46" stroke="#8de8c5" stroke-width="0.72" stroke-linecap="round" stroke-opacity="0.30"/>
-  <!-- Top Face: Edit-Local 3D Proxy Reticle & Keyframe Vertices -->
-  <path d="M 31.27,14.85 Q 32.00,14.43 32.73,14.85 L 40.57,19.38 Q 41.30,19.80 40.57,20.22 L 32.73,24.75 Q 32.00,25.17 31.27,24.75 L 23.43,20.22 Q 22.70,19.80 23.43,19.38 Z" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-width="1.22" stroke-opacity="0.80"/>
-  <circle cx="32.00" cy="14.43" r="1.14" fill="#ffffff" fill-opacity="0.92"/>
-  <circle cx="41.30" cy="19.80" r="1.14" fill="#ffffff" fill-opacity="0.92"/>
-  <circle cx="22.70" cy="19.80" r="1.14" fill="#ffffff" fill-opacity="0.92"/>
-  <circle cx="32.00" cy="25.17" r="1.81" fill="#fae09e"/>
-  <circle cx="31.62" cy="24.79" r="0.63" fill="#fffaf0" fill-opacity="0.85"/>
+  <line x1="14.55" y1="22.82" x2="28.66" y2="30.96" stroke="#9cf0d2" stroke-width="0.70" stroke-linecap="round" stroke-opacity="0.38"/>
+  <line x1="35.34" y1="30.96" x2="49.45" y2="22.82" stroke="#8de8c5" stroke-width="0.70" stroke-linecap="round" stroke-opacity="0.30"/>
+  <!-- Top Face: Actively Edited 3D Proxy Reticle & Keyframe Vertices -->
+  <path d="M 31.28,15.09 Q 32.00,14.68 32.72,15.09 L 40.84,19.79 Q 41.56,20.20 40.84,20.61 L 32.72,25.31 Q 32.00,25.72 31.28,25.31 L 23.16,20.61 Q 22.44,20.20 23.16,19.79 Z" fill="#ffffff" fill-opacity="0.14"/>
+  <path d="M 22.44,20.20 L 32.00,14.68 L 41.56,20.20" fill="none" stroke="#ffffff" stroke-width="1.16" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.82"/>
+  <path d="M 22.44,20.20 L 32.00,25.72 L 41.56,20.20" fill="none" stroke="#fff4d2" stroke-width="1.20" stroke-dasharray="1.82,1.16" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <circle cx="32.00" cy="14.68" r="1.12" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="41.56" cy="20.20" r="1.12" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="22.44" cy="20.20" r="1.12" fill="#ffffff" fill-opacity="0.92"/>
+  <!-- Glowing Active Edited Vertex Target Halo -->
+  <circle cx="32.00" cy="25.72" r="3.39" fill="#fde7ad" fill-opacity="0.36"/>
+  <circle cx="32.00" cy="25.72" r="1.78" fill="#fae09e"/>
+  <circle cx="31.63" cy="25.35" r="0.62" fill="#fffdf5" fill-opacity="0.90"/>
   <!-- Left Face: Executable Code (</>) -->
-  <path d="M 18.15,33.66 L 14.62,36.40 L 18.15,40.90 M 24.72,35.30 L 28.25,39.80 L 24.72,42.54" fill="none" stroke="#e8fef6" stroke-width="1.89" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 22.74,34.05 L 20.05,42.13" fill="none" stroke="#b5f7e0" stroke-width="1.74" stroke-linecap="round"/>
-  <!-- Right Face: Video Editing (Filmstrip Sprockets + Upright Golden Play + Timeline Scrubber) -->
-  <path d="M 34.96,33.32 Q 34.96,32.85 35.36,32.62 L 38.36,30.89 Q 38.76,30.66 38.76,31.12 L 38.76,32.15 Q 38.76,32.61 38.36,32.84 L 35.36,34.57 Q 34.96,34.81 34.96,34.34 Z" fill="#baf6e1" fill-opacity="0.54"/>
-  <path d="M 40.66,30.02 Q 40.66,29.56 41.06,29.33 L 44.07,27.60 Q 44.47,27.36 44.47,27.83 L 44.47,28.85 Q 44.47,29.32 44.07,29.55 L 41.06,31.28 Q 40.66,31.51 40.66,31.05 Z" fill="#baf6e1" fill-opacity="0.54"/>
-  <path d="M 46.37,26.73 Q 46.37,26.27 46.77,26.03 L 49.77,24.30 Q 50.17,24.07 50.17,24.53 L 50.17,25.56 Q 50.17,26.02 49.77,26.25 L 46.77,27.99 Q 46.37,28.22 46.37,27.76 Z" fill="#baf6e1" fill-opacity="0.54"/>
-  <line x1="34.96" y1="51.15" x2="50.17" y2="42.37" stroke="#baf6e1" stroke-width="1.26" stroke-linecap="round" stroke-opacity="0.36"/>
-  <line x1="34.96" y1="51.15" x2="43.41" y2="46.27" stroke="#f4c76e" stroke-width="1.26" stroke-linecap="round" stroke-opacity="0.90"/>
-  <line x1="43.41" y1="44.69" x2="43.41" y2="47.86" stroke="#fff5d8" stroke-width="1.22" stroke-linecap="round" stroke-opacity="0.96"/>
-  <path d="M 40.26,33.41 Q 38.95,32.75 38.95,34.22 L 38.95,41.62 Q 38.95,43.10 40.19,42.30 L 46.79,38.08 Q 48.03,37.29 46.72,36.63 Z" fill="url(#pef_play)"/>
+  <path d="M 18.38,33.83 L 14.90,36.52 L 18.38,40.95 M 24.84,35.45 L 28.31,39.88 L 24.84,42.57" fill="none" stroke="#e8fef6" stroke-width="1.86" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22.89,34.22 L 20.24,42.16" fill="none" stroke="#b5f7e0" stroke-width="1.71" stroke-linecap="round"/>
+  <!-- Right Face: Video Editing (Filmstrip Sprockets + Upright Golden Play + Two-Segment NLE Cut Timeline) -->
+  <path d="M 34.91,33.29 Q 34.91,32.87 35.27,32.67 L 38.29,30.92 Q 38.65,30.71 38.65,31.13 L 38.65,32.07 Q 38.65,32.49 38.29,32.69 L 35.27,34.44 Q 34.91,34.65 34.91,34.23 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 40.52,30.05 Q 40.52,29.63 40.88,29.43 L 43.90,27.68 Q 44.26,27.47 44.26,27.89 L 44.26,28.83 Q 44.26,29.25 43.90,29.45 L 40.88,31.20 Q 40.52,31.41 40.52,30.99 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 46.13,26.81 Q 46.13,26.39 46.49,26.19 L 49.52,24.44 Q 49.87,24.23 49.87,24.65 L 49.87,25.59 Q 49.87,26.01 49.52,26.21 L 46.49,27.96 Q 46.13,28.17 46.13,27.75 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 34.29,50.98 Q 34.29,50.44 34.75,50.17 L 40.99,46.57 Q 41.46,46.30 41.46,46.84 L 41.46,47.92 Q 41.46,48.46 40.99,48.73 L 34.75,52.33 Q 34.29,52.60 34.29,52.06 Z" fill="#8de8c5" fill-opacity="0.34" stroke="#baf6e1" stroke-width="0.62" stroke-opacity="0.68"/>
+  <path d="M 43.74,45.52 Q 43.74,44.98 44.21,44.71 L 50.03,41.35 Q 50.50,41.08 50.50,41.62 L 50.50,42.70 Q 50.50,43.24 50.03,43.51 L 44.21,46.87 Q 43.74,47.14 43.74,46.60 Z" fill="#f2bf60" fill-opacity="0.96"/>
+  <line x1="42.60" y1="44.32" x2="42.60" y2="48.78" stroke="#fff9e8" stroke-width="1.08" stroke-linecap="round"/>
+  <polygon points="42.60,43.37 43.63,44.32 42.60,45.27 41.57,44.32" fill="#fff9e8"/>
+  <path d="M 40.14,33.28 Q 38.92,32.68 38.92,34.05 L 38.92,41.08 Q 38.92,42.45 40.07,41.72 L 46.53,37.68 Q 47.69,36.95 46.46,36.35 Z" fill="url(#pef_play)"/>
+  <!-- Subtle Cast Shadow of Stylus Clipped to Top Plane -->
+  <polygon points="33.32,25.64 36.60,22.21 43.94,16.50 45.28,17.50" fill="#0d4237" fill-opacity="0.22" clip-path="url(#pef_topclip)"/>
+  <!-- Minimalist Warm-Amber Edit Stylus / Pencil with Crisp Emerald Separation Halo -->
+  <path d="M 32.91,24.89 L 38.22,23.06 L 49.15,12.86 Q 50.56,11.54 49.01,9.88 Q 47.46,8.21 46.04,9.53 L 35.11,19.73 Z" fill="#0e3129" stroke="#0e3129" stroke-width="1.32" stroke-linejoin="round"/>
+  <polygon points="32.91,24.89 38.22,23.06 35.11,19.73" fill="#fff5da"/>
+  <polygon points="32.91,24.89 34.79,24.24 33.69,23.06" fill="#103830"/>
+  <polygon points="38.22,23.06 47.29,14.59 45.74,12.93 36.66,21.39" fill="url(#pef_st_hi)"/>
+  <polygon points="36.66,21.39 45.74,12.93 44.19,11.26 35.11,19.73" fill="url(#pef_st_lo)"/>
+  <polygon points="47.29,14.59 48.20,13.74 45.10,10.42 44.19,11.26" fill="#cef8e8"/>
+  <path d="M 48.20,13.74 L 49.15,12.86 Q 50.56,11.54 49.01,9.88 Q 47.46,8.21 46.04,9.53 L 45.10,10.42 Z" fill="#d69132"/>
+  <line x1="47.76" y1="12.48" x2="48.91" y2="11.41" stroke="#fff1c8" stroke-width="0.62" stroke-linecap="round" stroke-opacity="0.72"/>
 </svg>

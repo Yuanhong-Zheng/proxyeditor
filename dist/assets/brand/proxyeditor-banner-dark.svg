@@ -1,39 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 120" width="680" height="120">
   <defs>
-    <linearGradient id="gbe_dark_bg" x1="166.25" y1="20.50" x2="166.25" y2="97.50" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gbe_dark_bg" x1="166.25" y1="21.00" x2="166.25" y2="97.00" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2ea888"/>
       <stop offset="100%" stop-color="#113931"/>
     </linearGradient>
-    <linearGradient id="gbe_dark_rim" x1="166.25" y1="20.50" x2="166.25" y2="97.50" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gbe_dark_rim" x1="166.25" y1="21.00" x2="166.25" y2="97.00" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#b4f8e0" stop-opacity="0.85"/>
       <stop offset="50%" stop-color="#38b896" stop-opacity="0.58"/>
       <stop offset="100%" stop-color="#2ea888" stop-opacity="0.58"/>
     </linearGradient>
-    <linearGradient id="gbe_dark_top" x1="141.23" y1="26.27" x2="191.28" y2="60.92" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gbe_dark_top" x1="141.55" y1="26.70" x2="190.95" y2="60.90" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#aaf6dc"/>
       <stop offset="54%" stop-color="#5cdab3"/>
       <stop offset="100%" stop-color="#31b490"/>
     </linearGradient>
-    <linearGradient id="gbe_dark_left" x1="135.45" y1="45.52" x2="166.25" y2="97.50" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gbe_dark_left" x1="135.85" y1="45.70" x2="166.25" y2="97.00" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#249882"/>
       <stop offset="100%" stop-color="#145e50"/>
     </linearGradient>
-    <linearGradient id="gbe_dark_right" x1="166.25" y1="45.52" x2="198.98" y2="91.72" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gbe_dark_right" x1="166.25" y1="45.70" x2="198.55" y2="91.30" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#1f6356"/>
       <stop offset="100%" stop-color="#154339"/>
     </linearGradient>
-    <linearGradient id="gbe_dark_play" x1="173.18" y1="56.69" x2="192.43" y2="80.56" gradientUnits="userSpaceOnUse">
+    <linearGradient id="gbe_dark_play" x1="173.09" y1="56.72" x2="192.09" y2="80.28" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#fde7ad"/>
       <stop offset="46%" stop-color="#ebb455"/>
       <stop offset="100%" stop-color="#cf8d30"/>
     </linearGradient>
-    <linearGradient id="div_dark" x1="222.60" y1="20" x2="222.60" y2="98" gradientUnits="userSpaceOnUse">
+    <clipPath id="gbe_dark_topclip"><path d="M 163.76,23.53 Q 166.25,22.09 168.75,23.53 L 194.78,38.56 Q 197.28,40.00 194.78,41.44 L 168.75,56.47 Q 166.25,57.91 163.76,56.47 L 137.73,41.44 Q 135.23,40.00 137.73,38.56 Z"/></clipPath>
+    <linearGradient id="gbe_dark_st_hi" x1="176.09" y1="44.52" x2="185.55" y2="25.85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff0c6"/>
+      <stop offset="100%" stop-color="#f0bd5c"/>
+    </linearGradient>
+    <linearGradient id="gbe_dark_st_lo" x1="176.09" y1="44.52" x2="185.55" y2="25.85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e3a43e"/>
+      <stop offset="100%" stop-color="#ba761d"/>
+    </linearGradient>
+    <linearGradient id="div_dark" x1="222.16" y1="20" x2="222.16" y2="98" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#8de8c5" stop-opacity="0.0"/>
       <stop offset="25%" stop-color="#8de8c5" stop-opacity="0.34"/>
       <stop offset="75%" stop-color="#8de8c5" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#8de8c5" stop-opacity="0.0"/>
     </linearGradient>
-    <linearGradient id="rule_dark" x1="247.60" y1="80.00" x2="547.09" y2="80.00" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rule_dark" x1="247.16" y1="80.00" x2="546.66" y2="80.00" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#8de8c5" stop-opacity="0.30"/>
       <stop offset="75%" stop-color="#8de8c5" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#8de8c5" stop-opacity="0.03"/>
@@ -94,98 +103,114 @@
 
   </defs>
 
-  <!-- ProxyEditor Three-Face Semantic 3D Proxy Emblem -->
+  <!-- ProxyEditor v3 Four-Pillar Semantic Emblem (Code + 3D Proxy + Video + Editing) -->
   <!-- Machined Isometric 3D Proxy Cube Silhouette -->
-  <path d="M 161.88,23.02 Q 166.25,20.50 170.62,23.02 L 195.23,37.23 Q 199.60,39.75 199.60,44.79 L 199.60,73.21 Q 199.60,78.25 195.23,80.77 L 170.62,94.98 Q 166.25,97.50 161.88,94.98 L 137.28,80.77 Q 132.91,78.25 132.91,73.21 L 132.91,44.79 Q 132.91,39.75 137.28,37.23 Z" fill="url(#gbe_dark_bg)" stroke="url(#gbe_dark_rim)" stroke-width="1.39"/>
+  <path d="M 161.94,23.49 Q 166.25,21.00 170.57,23.49 L 194.85,37.51 Q 199.16,40.00 199.16,44.98 L 199.16,73.02 Q 199.16,78.00 194.85,80.49 L 170.57,94.51 Q 166.25,97.00 161.94,94.51 L 137.66,80.49 Q 133.34,78.00 133.34,73.02 L 133.34,44.98 Q 133.34,40.00 137.66,37.51 Z" fill="url(#gbe_dark_bg)" stroke="url(#gbe_dark_rim)" stroke-width="1.38"/>
   <!-- Concentric Rounded Architectural Facets -->
-  <path d="M 163.72,23.06 Q 166.25,21.60 168.78,23.06 L 195.15,38.29 Q 197.68,39.75 195.15,41.21 L 168.78,56.44 Q 166.25,57.90 163.72,56.44 L 137.35,41.21 Q 134.82,39.75 137.35,38.29 Z" fill="url(#gbe_dark_top)"/>
-  <path d="M 133.87,44.33 Q 133.87,41.41 136.40,42.87 L 162.77,58.09 Q 165.30,59.55 165.30,62.47 L 165.30,92.92 Q 165.30,95.84 162.77,94.38 L 136.40,79.16 Q 133.87,77.70 133.87,74.78 Z" fill="url(#gbe_dark_left)"/>
-  <path d="M 167.21,62.47 Q 167.21,59.55 169.74,58.09 L 196.11,42.87 Q 198.64,41.41 198.64,44.33 L 198.64,74.78 Q 198.64,77.70 196.11,79.16 L 169.74,94.38 Q 167.21,95.84 167.21,92.92 Z" fill="url(#gbe_dark_right)"/>
+  <path d="M 163.76,23.53 Q 166.25,22.09 168.75,23.53 L 194.78,38.56 Q 197.28,40.00 194.78,41.44 L 168.75,56.47 Q 166.25,57.91 163.76,56.47 L 137.73,41.44 Q 135.23,40.00 137.73,38.56 Z" fill="url(#gbe_dark_top)"/>
+  <path d="M 134.29,44.52 Q 134.29,41.63 136.78,43.08 L 162.81,58.10 Q 165.31,59.54 165.31,62.43 L 165.31,92.48 Q 165.31,95.37 162.81,93.92 L 136.78,78.90 Q 134.29,77.46 134.29,74.57 Z" fill="url(#gbe_dark_left)"/>
+  <path d="M 167.20,62.43 Q 167.20,59.54 169.69,58.10 L 195.72,43.08 Q 198.22,41.63 198.22,44.52 L 198.22,74.57 Q 198.22,77.46 195.72,78.90 L 169.69,93.92 Q 167.20,95.37 167.20,92.48 Z" fill="url(#gbe_dark_right)"/>
   <!-- Parallel Edge Bevel Specular Highlights -->
-  <line x1="138.27" y1="43.95" x2="160.90" y2="57.01" stroke="#9cf0d2" stroke-width="1.13" stroke-linecap="round" stroke-opacity="0.38"/>
-  <line x1="171.61" y1="57.01" x2="194.24" y2="43.95" stroke="#8de8c5" stroke-width="1.13" stroke-linecap="round" stroke-opacity="0.30"/>
-  <!-- Top Face: Edit-Local 3D Proxy Reticle & Keyframe Vertices -->
-  <path d="M 165.10,31.94 Q 166.25,31.28 167.40,31.94 L 179.77,39.09 Q 180.92,39.75 179.77,40.41 L 167.40,47.56 Q 166.25,48.22 165.10,47.56 L 152.73,40.41 Q 151.58,39.75 152.73,39.09 Z" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-width="1.93" stroke-opacity="0.80"/>
-  <circle cx="166.25" cy="31.28" r="1.79" fill="#ffffff" fill-opacity="0.92"/>
-  <circle cx="180.92" cy="39.75" r="1.79" fill="#ffffff" fill-opacity="0.92"/>
-  <circle cx="151.58" cy="39.75" r="1.79" fill="#ffffff" fill-opacity="0.92"/>
-  <circle cx="166.25" cy="48.22" r="2.85" fill="#fae09e"/>
-  <circle cx="165.66" cy="47.62" r="1.00" fill="#fffaf0" fill-opacity="0.85"/>
+  <line x1="138.63" y1="44.14" x2="160.97" y2="57.04" stroke="#9cf0d2" stroke-width="1.11" stroke-linecap="round" stroke-opacity="0.38"/>
+  <line x1="171.54" y1="57.04" x2="193.88" y2="44.14" stroke="#8de8c5" stroke-width="1.11" stroke-linecap="round" stroke-opacity="0.30"/>
+  <!-- Top Face: Actively Edited 3D Proxy Reticle & Keyframe Vertices -->
+  <path d="M 165.12,31.92 Q 166.25,31.26 167.39,31.92 L 180.26,39.34 Q 181.39,40.00 180.26,40.66 L 167.39,48.08 Q 166.25,48.74 165.12,48.08 L 152.25,40.66 Q 151.12,40.00 152.25,39.34 Z" fill="#ffffff" fill-opacity="0.14"/>
+  <path d="M 151.12,40.00 L 166.25,31.26 L 181.39,40.00" fill="none" stroke="#ffffff" stroke-width="1.83" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.82"/>
+  <path d="M 151.12,40.00 L 166.25,48.74 L 181.39,40.00" fill="none" stroke="#fff4d2" stroke-width="1.90" stroke-dasharray="2.88,1.83" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <circle cx="166.25" cy="31.26" r="1.77" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="181.39" cy="40.00" r="1.77" fill="#ffffff" fill-opacity="0.92"/>
+  <circle cx="151.12" cy="40.00" r="1.77" fill="#ffffff" fill-opacity="0.92"/>
+  <!-- Glowing Active Edited Vertex Target Halo -->
+  <circle cx="166.25" cy="48.74" r="5.37" fill="#fde7ad" fill-opacity="0.36"/>
+  <circle cx="166.25" cy="48.74" r="2.82" fill="#fae09e"/>
+  <circle cx="165.66" cy="48.15" r="0.98" fill="#fffdf5" fill-opacity="0.90"/>
   <!-- Left Face: Executable Code (</>) -->
-  <path d="M 144.41,61.62 L 138.83,65.94 L 144.41,73.04 M 154.76,64.21 L 160.34,71.31 L 154.76,75.63" fill="none" stroke="#e8fef6" stroke-width="2.99" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 151.64,62.24 L 147.39,74.98" fill="none" stroke="#b5f7e0" stroke-width="2.75" stroke-linecap="round"/>
-  <!-- Right Face: Video Editing (Filmstrip Sprockets + Upright Golden Play + Timeline Scrubber) -->
-  <path d="M 170.92,61.08 Q 170.92,60.35 171.55,59.98 L 176.29,57.25 Q 176.92,56.88 176.92,57.61 L 176.92,59.23 Q 176.92,59.96 176.29,60.33 L 171.55,63.06 Q 170.92,63.43 170.92,62.70 Z" fill="#baf6e1" fill-opacity="0.54"/>
-  <path d="M 179.92,55.88 Q 179.92,55.15 180.56,54.78 L 185.29,52.05 Q 185.93,51.68 185.93,52.42 L 185.93,54.03 Q 185.93,54.77 185.29,55.13 L 180.56,57.86 Q 179.92,58.23 179.92,57.50 Z" fill="#baf6e1" fill-opacity="0.54"/>
-  <path d="M 188.93,50.68 Q 188.93,49.95 189.56,49.59 L 194.30,46.85 Q 194.93,46.49 194.93,47.22 L 194.93,48.84 Q 194.93,49.57 194.30,49.93 L 189.56,52.67 Q 188.93,53.03 188.93,52.30 Z" fill="#baf6e1" fill-opacity="0.54"/>
-  <line x1="170.92" y1="89.22" x2="194.93" y2="75.36" stroke="#baf6e1" stroke-width="1.99" stroke-linecap="round" stroke-opacity="0.36"/>
-  <line x1="170.92" y1="89.22" x2="184.26" y2="81.52" stroke="#f4c76e" stroke-width="1.99" stroke-linecap="round" stroke-opacity="0.90"/>
-  <line x1="184.26" y1="79.02" x2="184.26" y2="84.03" stroke="#fff5d8" stroke-width="1.93" stroke-linecap="round" stroke-opacity="0.96"/>
-  <path d="M 179.29,61.22 Q 177.22,60.18 177.22,62.50 L 177.22,74.19 Q 177.22,76.51 179.17,75.26 L 189.60,68.59 Q 191.55,67.34 189.48,66.30 Z" fill="url(#gbe_dark_play)"/>
+  <path d="M 144.69,61.59 L 139.19,65.85 L 144.69,72.86 M 154.91,64.14 L 160.41,71.15 L 154.91,75.41" fill="none" stroke="#e8fef6" stroke-width="2.95" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 151.83,62.19 L 147.64,74.77" fill="none" stroke="#b5f7e0" stroke-width="2.71" stroke-linecap="round"/>
+  <!-- Right Face: Video Editing (Filmstrip Sprockets + Upright Golden Play + Two-Segment NLE Cut Timeline) -->
+  <path d="M 170.86,60.72 Q 170.86,60.06 171.43,59.74 L 176.22,56.97 Q 176.78,56.64 176.78,57.30 L 176.78,58.80 Q 176.78,59.46 176.22,59.78 L 171.43,62.55 Q 170.86,62.88 170.86,62.22 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 179.75,55.59 Q 179.75,54.93 180.31,54.61 L 185.10,51.84 Q 185.67,51.51 185.67,52.17 L 185.67,53.67 Q 185.67,54.33 185.10,54.65 L 180.31,57.42 Q 179.75,57.75 179.75,57.09 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 188.63,50.46 Q 188.63,49.80 189.20,49.48 L 193.99,46.71 Q 194.56,46.38 194.56,47.04 L 194.56,48.54 Q 194.56,49.20 193.99,49.52 L 189.20,52.29 Q 188.63,52.62 188.63,51.96 Z" fill="#baf6e1" fill-opacity="0.54"/>
+  <path d="M 169.87,88.73 Q 169.87,87.88 170.61,87.45 L 180.49,81.75 Q 181.23,81.33 181.23,82.18 L 181.23,83.89 Q 181.23,84.75 180.49,85.17 L 170.61,90.87 Q 169.87,91.30 169.87,90.45 Z" fill="#8de8c5" fill-opacity="0.34" stroke="#baf6e1" stroke-width="0.98" stroke-opacity="0.68"/>
+  <path d="M 184.85,80.09 Q 184.85,79.23 185.58,78.81 L 194.81,73.49 Q 195.54,73.06 195.54,73.91 L 195.54,75.63 Q 195.54,76.48 194.81,76.91 L 185.58,82.23 Q 184.85,82.66 184.85,81.80 Z" fill="#f2bf60" fill-opacity="0.96"/>
+  <line x1="183.04" y1="78.19" x2="183.04" y2="85.26" stroke="#fff9e8" stroke-width="1.70" stroke-linecap="round"/>
+  <polygon points="183.04,76.69 184.68,78.19 183.04,79.69 181.40,78.19" fill="#fff9e8"/>
+  <path d="M 179.15,60.71 Q 177.20,59.76 177.20,61.93 L 177.20,73.06 Q 177.20,75.23 179.04,74.08 L 189.26,67.67 Q 191.09,66.52 189.15,65.58 Z" fill="url(#gbe_dark_play)"/>
+  <!-- Subtle Cast Shadow of Stylus Clipped to Top Plane -->
+  <polygon points="168.35,48.61 173.54,43.18 185.15,34.13 187.28,35.73" fill="#0d4237" fill-opacity="0.22" clip-path="url(#gbe_dark_topclip)"/>
+  <!-- Minimalist Warm-Amber Edit Stylus / Pencil with Crisp Emerald Separation Halo -->
+  <path d="M 167.70,47.43 L 176.09,44.52 L 193.40,28.38 Q 195.64,26.29 193.19,23.66 Q 190.73,21.02 188.49,23.11 L 171.18,39.25 Z" fill="#0e3129" stroke="#0e3129" stroke-width="2.10" stroke-linejoin="round"/>
+  <polygon points="167.70,47.43 176.09,44.52 171.18,39.25" fill="#fff5da"/>
+  <polygon points="167.70,47.43 170.68,46.40 168.93,44.53" fill="#103830"/>
+  <polygon points="176.09,44.52 190.47,31.12 188.01,28.48 173.64,41.89" fill="url(#gbe_dark_st_hi)"/>
+  <polygon points="173.64,41.89 188.01,28.48 185.55,25.85 171.18,39.25" fill="url(#gbe_dark_st_lo)"/>
+  <polygon points="190.47,31.12 191.91,29.78 186.99,24.51 185.55,25.85" fill="#cef8e8"/>
+  <path d="M 191.91,29.78 L 193.40,28.38 Q 195.64,26.29 193.19,23.66 Q 190.73,21.02 188.49,23.11 L 186.99,24.51 Z" fill="#d69132"/>
+  <line x1="191.20" y1="27.78" x2="193.02" y2="26.08" stroke="#fff1c8" stroke-width="0.98" stroke-linecap="round" stroke-opacity="0.72"/>
 
   <!-- Architectural Hairline Divider & Amber Precision Node -->
-  <line x1="222.60" y1="20" x2="222.60" y2="98" stroke="url(#div_dark)" stroke-width="1.2"/>
-  <rect x="220.50" y="56.90" width="4.2" height="4.2" rx="0.8" transform="rotate(45 222.60 59.00)" fill="#f0c475" fill-opacity="0.88"/>
+  <line x1="222.16" y1="20" x2="222.16" y2="98" stroke="url(#div_dark)" stroke-width="1.2"/>
+  <rect x="220.06" y="56.90" width="4.2" height="4.2" rx="0.8" transform="rotate(45 222.16 59.00)" fill="#f0c475" fill-opacity="0.88"/>
 
   <!-- Pure-Vector Outlined Wordmark ('Pr', 'xy', 'Editor') & Tagline -->
   <g>
-<use data-text="P" xlink:href="#gb_dark_font_1_1" transform="matrix(56,0,0,-56,243.35157,62.000978)" fill="#f5f8f4" />
-<use data-text="r" xlink:href="#gb_dark_font_1_2" transform="matrix(56,0,0,-56,278.63157,62.000978)" fill="#f5f8f4" />
-<use data-text="x" xlink:href="#gb_dark_font_1_3" transform="matrix(56,0,0,-56,336.87156,62.000978)" fill="#f5f8f4" />
-<use data-text="y" xlink:href="#gb_dark_font_1_4" transform="matrix(56,0,0,-56,368.45558,62.000978)" fill="#f5f8f4" />
-<use data-text="E" xlink:href="#gb_dark_font_2_1" transform="matrix(56,0,0,-56,398.83985,62.000978)" fill="#8de8c5" />
-<use data-text="d" xlink:href="#gb_dark_font_2_2" transform="matrix(56,0,0,-56,428.79985,62.000978)" fill="#8de8c5" />
-<use data-text="i" xlink:href="#gb_dark_font_2_3" transform="matrix(56,0,0,-56,460.88786,62.000978)" fill="#8de8c5" />
-<use data-text="t" xlink:href="#gb_dark_font_2_4" transform="matrix(56,0,0,-56,473.54386,62.000978)" fill="#8de8c5" />
-<use data-text="o" xlink:href="#gb_dark_font_2_5" transform="matrix(56,0,0,-56,494.59986,62.000978)" fill="#8de8c5" />
-<use data-text="r" xlink:href="#gb_dark_font_2_6" transform="matrix(56,0,0,-56,526.63186,62.000978)" fill="#8de8c5" />
-<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,260.10157,96.5)" fill="#9adcc5" />
-<use data-text="D" xlink:href="#gb_dark_font_3_2" transform="matrix(11.099609,0,0,-11.099609,269.16996,96.5)" fill="#9adcc5" />
-<use data-text="I" xlink:href="#gb_dark_font_3_3" transform="matrix(11.099609,0,0,-11.099609,278.22724,96.5)" fill="#9adcc5" />
-<use data-text="T" xlink:href="#gb_dark_font_3_4" transform="matrix(11.099609,0,0,-11.099609,287.29563,96.5)" fill="#9adcc5" />
-<use data-text="-" xlink:href="#gb_dark_font_3_5" transform="matrix(11.099609,0,0,-11.099609,296.3529,96.5)" fill="#9adcc5" />
-<use data-text="L" xlink:href="#gb_dark_font_3_6" transform="matrix(11.099609,0,0,-11.099609,305.4213,96.5)" fill="#9adcc5" />
-<use data-text="O" xlink:href="#gb_dark_font_3_7" transform="matrix(11.099609,0,0,-11.099609,314.47859,96.5)" fill="#9adcc5" />
-<use data-text="C" xlink:href="#gb_dark_font_3_8" transform="matrix(11.099609,0,0,-11.099609,323.54698,96.5)" fill="#9adcc5" />
-<use data-text="A" xlink:href="#gb_dark_font_3_9" transform="matrix(11.099609,0,0,-11.099609,332.60426,96.5)" fill="#9adcc5" />
-<use data-text="L" xlink:href="#gb_dark_font_3_6" transform="matrix(11.099609,0,0,-11.099609,341.67265,96.5)" fill="#9adcc5" />
-<use data-text=" " xlink:href="#gb_dark_font_3_10" transform="matrix(11.099609,0,0,-11.099609,350.74104,96.5)" fill="#9adcc5" />
-<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,359.7983,96.5)" fill="#9adcc5" />
-<use data-text="X" xlink:href="#gb_dark_font_3_11" transform="matrix(11.099609,0,0,-11.099609,368.8667,96.5)" fill="#9adcc5" />
-<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,377.92399,96.5)" fill="#9adcc5" />
-<use data-text="C" xlink:href="#gb_dark_font_3_8" transform="matrix(11.099609,0,0,-11.099609,386.99238,96.5)" fill="#9adcc5" />
-<use data-text="U" xlink:href="#gb_dark_font_3_12" transform="matrix(11.099609,0,0,-11.099609,396.04966,96.5)" fill="#9adcc5" />
-<use data-text="T" xlink:href="#gb_dark_font_3_4" transform="matrix(11.099609,0,0,-11.099609,405.11805,96.5)" fill="#9adcc5" />
-<use data-text="A" xlink:href="#gb_dark_font_3_9" transform="matrix(11.099609,0,0,-11.099609,414.17533,96.5)" fill="#9adcc5" />
-<use data-text="B" xlink:href="#gb_dark_font_3_13" transform="matrix(11.099609,0,0,-11.099609,423.2437,96.5)" fill="#9adcc5" />
-<use data-text="L" xlink:href="#gb_dark_font_3_6" transform="matrix(11.099609,0,0,-11.099609,432.3121,96.5)" fill="#9adcc5" />
-<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,441.3694,96.5)" fill="#9adcc5" />
-<use data-text=" " xlink:href="#gb_dark_font_3_10" transform="matrix(11.099609,0,0,-11.099609,450.43778,96.5)" fill="#9adcc5" />
-<use data-text="3" xlink:href="#gb_dark_font_3_14" transform="matrix(11.099609,0,0,-11.099609,459.49507,96.5)" fill="#9adcc5" />
-<use data-text="D" xlink:href="#gb_dark_font_3_2" transform="matrix(11.099609,0,0,-11.099609,468.56346,96.5)" fill="#9adcc5" />
-<use data-text=" " xlink:href="#gb_dark_font_3_10" transform="matrix(11.099609,0,0,-11.099609,477.62074,96.5)" fill="#9adcc5" />
-<use data-text="P" xlink:href="#gb_dark_font_3_15" transform="matrix(11.099609,0,0,-11.099609,486.68913,96.5)" fill="#9adcc5" />
-<use data-text="R" xlink:href="#gb_dark_font_3_16" transform="matrix(11.099609,0,0,-11.099609,495.7575,96.5)" fill="#9adcc5" />
-<use data-text="O" xlink:href="#gb_dark_font_3_7" transform="matrix(11.099609,0,0,-11.099609,504.8148,96.5)" fill="#9adcc5" />
-<use data-text="X" xlink:href="#gb_dark_font_3_11" transform="matrix(11.099609,0,0,-11.099609,513.8832,96.5)" fill="#9adcc5" />
-<use data-text="I" xlink:href="#gb_dark_font_3_3" transform="matrix(11.099609,0,0,-11.099609,522.9405,96.5)" fill="#9adcc5" />
-<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,532.0089,96.5)" fill="#9adcc5" />
-<use data-text="S" xlink:href="#gb_dark_font_3_17" transform="matrix(11.099609,0,0,-11.099609,541.0662,96.5)" fill="#9adcc5" />
+<use data-text="P" xlink:href="#gb_dark_font_1_1" transform="matrix(56,0,0,-56,242.91016,62.000978)" fill="#f5f8f4" />
+<use data-text="r" xlink:href="#gb_dark_font_1_2" transform="matrix(56,0,0,-56,278.19017,62.000978)" fill="#f5f8f4" />
+<use data-text="x" xlink:href="#gb_dark_font_1_3" transform="matrix(56,0,0,-56,336.48616,62.000978)" fill="#f5f8f4" />
+<use data-text="y" xlink:href="#gb_dark_font_1_4" transform="matrix(56,0,0,-56,368.01414,62.000978)" fill="#f5f8f4" />
+<use data-text="E" xlink:href="#gb_dark_font_2_1" transform="matrix(56,0,0,-56,398.41017,62.000978)" fill="#8de8c5" />
+<use data-text="d" xlink:href="#gb_dark_font_2_2" transform="matrix(56,0,0,-56,428.37016,62.000978)" fill="#8de8c5" />
+<use data-text="i" xlink:href="#gb_dark_font_2_3" transform="matrix(56,0,0,-56,460.45817,62.000978)" fill="#8de8c5" />
+<use data-text="t" xlink:href="#gb_dark_font_2_4" transform="matrix(56,0,0,-56,473.11418,62.000978)" fill="#8de8c5" />
+<use data-text="o" xlink:href="#gb_dark_font_2_5" transform="matrix(56,0,0,-56,494.17018,62.000978)" fill="#8de8c5" />
+<use data-text="r" xlink:href="#gb_dark_font_2_6" transform="matrix(56,0,0,-56,526.20217,62.000978)" fill="#8de8c5" />
+<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,259.66017,96.5)" fill="#9adcc5" />
+<use data-text="D" xlink:href="#gb_dark_font_3_2" transform="matrix(11.099609,0,0,-11.099609,268.72856,96.5)" fill="#9adcc5" />
+<use data-text="I" xlink:href="#gb_dark_font_3_3" transform="matrix(11.099609,0,0,-11.099609,277.78584,96.5)" fill="#9adcc5" />
+<use data-text="T" xlink:href="#gb_dark_font_3_4" transform="matrix(11.099609,0,0,-11.099609,286.85423,96.5)" fill="#9adcc5" />
+<use data-text="-" xlink:href="#gb_dark_font_3_5" transform="matrix(11.099609,0,0,-11.099609,295.9115,96.5)" fill="#9adcc5" />
+<use data-text="L" xlink:href="#gb_dark_font_3_6" transform="matrix(11.099609,0,0,-11.099609,304.9799,96.5)" fill="#9adcc5" />
+<use data-text="O" xlink:href="#gb_dark_font_3_7" transform="matrix(11.099609,0,0,-11.099609,314.03718,96.5)" fill="#9adcc5" />
+<use data-text="C" xlink:href="#gb_dark_font_3_8" transform="matrix(11.099609,0,0,-11.099609,323.10557,96.5)" fill="#9adcc5" />
+<use data-text="A" xlink:href="#gb_dark_font_3_9" transform="matrix(11.099609,0,0,-11.099609,332.16285,96.5)" fill="#9adcc5" />
+<use data-text="L" xlink:href="#gb_dark_font_3_6" transform="matrix(11.099609,0,0,-11.099609,341.23124,96.5)" fill="#9adcc5" />
+<use data-text=" " xlink:href="#gb_dark_font_3_10" transform="matrix(11.099609,0,0,-11.099609,350.29963,96.5)" fill="#9adcc5" />
+<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,359.3569,96.5)" fill="#9adcc5" />
+<use data-text="X" xlink:href="#gb_dark_font_3_11" transform="matrix(11.099609,0,0,-11.099609,368.4253,96.5)" fill="#9adcc5" />
+<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,377.48258,96.5)" fill="#9adcc5" />
+<use data-text="C" xlink:href="#gb_dark_font_3_8" transform="matrix(11.099609,0,0,-11.099609,386.55097,96.5)" fill="#9adcc5" />
+<use data-text="U" xlink:href="#gb_dark_font_3_12" transform="matrix(11.099609,0,0,-11.099609,395.60826,96.5)" fill="#9adcc5" />
+<use data-text="T" xlink:href="#gb_dark_font_3_4" transform="matrix(11.099609,0,0,-11.099609,404.67665,96.5)" fill="#9adcc5" />
+<use data-text="A" xlink:href="#gb_dark_font_3_9" transform="matrix(11.099609,0,0,-11.099609,413.73393,96.5)" fill="#9adcc5" />
+<use data-text="B" xlink:href="#gb_dark_font_3_13" transform="matrix(11.099609,0,0,-11.099609,422.8023,96.5)" fill="#9adcc5" />
+<use data-text="L" xlink:href="#gb_dark_font_3_6" transform="matrix(11.099609,0,0,-11.099609,431.8707,96.5)" fill="#9adcc5" />
+<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,440.92799,96.5)" fill="#9adcc5" />
+<use data-text=" " xlink:href="#gb_dark_font_3_10" transform="matrix(11.099609,0,0,-11.099609,449.99638,96.5)" fill="#9adcc5" />
+<use data-text="3" xlink:href="#gb_dark_font_3_14" transform="matrix(11.099609,0,0,-11.099609,459.05366,96.5)" fill="#9adcc5" />
+<use data-text="D" xlink:href="#gb_dark_font_3_2" transform="matrix(11.099609,0,0,-11.099609,468.12205,96.5)" fill="#9adcc5" />
+<use data-text=" " xlink:href="#gb_dark_font_3_10" transform="matrix(11.099609,0,0,-11.099609,477.17933,96.5)" fill="#9adcc5" />
+<use data-text="P" xlink:href="#gb_dark_font_3_15" transform="matrix(11.099609,0,0,-11.099609,486.2477,96.5)" fill="#9adcc5" />
+<use data-text="R" xlink:href="#gb_dark_font_3_16" transform="matrix(11.099609,0,0,-11.099609,495.3161,96.5)" fill="#9adcc5" />
+<use data-text="O" xlink:href="#gb_dark_font_3_7" transform="matrix(11.099609,0,0,-11.099609,504.37339,96.5)" fill="#9adcc5" />
+<use data-text="X" xlink:href="#gb_dark_font_3_11" transform="matrix(11.099609,0,0,-11.099609,513.4418,96.5)" fill="#9adcc5" />
+<use data-text="I" xlink:href="#gb_dark_font_3_3" transform="matrix(11.099609,0,0,-11.099609,522.4991,96.5)" fill="#9adcc5" />
+<use data-text="E" xlink:href="#gb_dark_font_3_1" transform="matrix(11.099609,0,0,-11.099609,531.5675,96.5)" fill="#9adcc5" />
+<use data-text="S" xlink:href="#gb_dark_font_3_17" transform="matrix(11.099609,0,0,-11.099609,540.6248,96.5)" fill="#9adcc5" />
 </g>
 
 
   <!-- Custom 3D Wireframe Cube + Play Glyph replacing 'o' in Pr[o]xyEditor -->
   <!-- Translucent 3D Proxy Facet Tints (Cleanly Inset Inside Outer Stroke — Zero ID Collisions) -->
-  <polygon points="319.52,33.90 331.65,40.64 319.52,47.38 307.38,40.64" fill="#8de8c5" fill-opacity="0.22"/>
-  <polygon points="307.38,40.64 319.52,47.38 319.52,60.85 307.38,54.11" fill="#8de8c5" fill-opacity="0.07"/>
+  <polygon points="319.08,33.90 331.22,40.64 319.08,47.38 306.95,40.64" fill="#8de8c5" fill-opacity="0.22"/>
+  <polygon points="306.95,40.64 319.08,47.38 319.08,60.85 306.95,54.11" fill="#8de8c5" fill-opacity="0.07"/>
   <!-- Internal Isometric Cube Y-Ribs with Precision Knockout Clearance Around Center Play Icon -->
-  <path d="M 307.38,40.64 L 312.87,43.68 M 331.65,40.64 L 325.59,44.00 M 319.52,60.85 L 319.52,54.32" fill="none" stroke="#8de8c5" stroke-width="1.52" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78"/>
+  <path d="M 306.95,40.64 L 312.43,43.68 M 331.22,40.64 L 325.16,44.00 M 319.08,60.85 L 319.08,54.32" fill="none" stroke="#8de8c5" stroke-width="1.52" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78"/>
   <!-- Outer Rounded Hexagonal Wireframe (Reads Effortlessly as Lowercase 'o') -->
-  <path d="M 317.01,34.44 Q 319.52,33.04 322.02,34.44 L 329.92,38.82 Q 332.42,40.21 332.42,43.08 L 332.42,51.67 Q 332.42,54.54 329.92,55.93 L 322.02,60.31 Q 319.52,61.71 317.01,60.31 L 309.12,55.93 Q 306.61,54.54 306.61,51.67 L 306.61,43.08 Q 306.61,40.21 309.12,38.82 Z" fill="none" stroke="#8de8c5" stroke-width="3.53" stroke-linejoin="round"/>
+  <path d="M 316.58,34.44 Q 319.08,33.04 321.59,34.44 L 329.49,38.82 Q 331.99,40.21 331.99,43.08 L 331.99,51.67 Q 331.99,54.54 329.49,55.93 L 321.59,60.31 Q 319.08,61.71 316.58,60.31 L 308.68,55.93 Q 306.18,54.54 306.18,51.67 L 306.18,43.08 Q 306.18,40.21 308.68,38.82 Z" fill="none" stroke="#8de8c5" stroke-width="3.53" stroke-linejoin="round"/>
   <!-- Optically Centered Upright Warm-Amber Video Play Icon -->
-  <path d="M 317.03,42.97 Q 315.90,42.40 315.90,43.67 L 315.90,51.08 Q 315.90,52.35 317.03,51.78 L 324.60,47.95 Q 325.73,47.38 324.60,46.80 Z" fill="#f0c475"/>
+  <path d="M 316.60,42.97 Q 315.46,42.40 315.46,43.67 L 315.46,51.08 Q 315.46,52.35 316.60,51.78 L 324.17,47.95 Q 325.30,47.38 324.17,46.80 Z" fill="#f0c475"/>
 
   <!-- Precision Accent Hairline & Tagline Keyframe Dot -->
-  <line x1="247.60" y1="80.00" x2="547.09" y2="80.00" stroke="url(#rule_dark)" stroke-width="1.0"/>
-  <circle cx="250.80" cy="93.09" r="2.6" fill="#f0c475"/>
+  <line x1="247.16" y1="80.00" x2="546.66" y2="80.00" stroke="url(#rule_dark)" stroke-width="1.0"/>
+  <circle cx="250.36" cy="93.09" r="2.6" fill="#f0c475"/>
 </svg>
