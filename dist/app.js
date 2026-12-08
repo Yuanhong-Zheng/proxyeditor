@@ -286,12 +286,15 @@ if ("IntersectionObserver" in window) {
 }
 scheduleViewportUpdate();
 
-const citation = `@misc{zheng2026proxyeditor,
+const citation = `@article{zheng2026proxyeditor,
   title = {ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies},
   author = {Zheng, Yuanhong},
+  journal = {arXiv preprint arXiv:2612.10888},
   year = {2026},
-  note = {Preprint},
-  url = {https://yuanhong-zheng.github.io/proxyeditor/}
+  eprint = {2612.10888},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.10888}
 }`;
 let toastTimer;
 function showToast(message) {

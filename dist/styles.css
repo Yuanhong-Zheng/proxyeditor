@@ -50,18 +50,12 @@ button{cursor:pointer}
 .nav-links{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:500}
 .nav-links>a{color:rgba(241,247,244,.86);transition:color .18s,background .18s,border-color .18s}
 .nav-links>a:hover{color:#9be8cb}
-.nav-links>.nav-paper{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.09);color:#f5faf7;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav-links>.nav-paper{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border:1px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.09);color:#f5faf7;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .nav-links>.nav-paper:hover{background:rgba(155,232,203,.16);border-color:rgba(155,232,203,.48);color:#fff}
-.nav-links>.nav-paper.is-coming-soon{cursor:default;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(241,247,244,.86)}
-.nav-links>.nav-paper.is-coming-soon:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(241,247,244,.86)}
-.nav-links>.nav-paper .nav-status{font-size:10px;line-height:1.35;font-weight:520;letter-spacing:.015em;padding:1.5px 7px;border-radius:99px;background:rgba(155,232,203,.12);border:1px solid rgba(155,232,203,.28);color:#c3f0de}
 .site-header.scrolled .nav-links>a{color:#32423d}
 .site-header.scrolled .nav-links>a:hover{color:var(--green)}
 .site-header.scrolled .nav-links>.nav-paper{background:#fff;border-color:var(--line);color:var(--ink);backdrop-filter:none}
 .site-header.scrolled .nav-links>.nav-paper:hover{border-color:#9bb3a5;color:var(--green)}
-.site-header.scrolled .nav-links>.nav-paper.is-coming-soon{background:#f5f8f6;border-color:var(--line);color:#485a54}
-.site-header.scrolled .nav-links>.nav-paper.is-coming-soon:hover{border-color:var(--line);color:#485a54}
-.site-header.scrolled .nav-links>.nav-paper .nav-status{background:var(--green-light);border-color:#c6dfd4;color:var(--green)}
 
 .language-switch{display:flex;gap:2px;align-items:center;padding:3px;border:1px solid rgba(255,255,255,.20);border-radius:7px;background:rgba(12,21,19,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap;transition:background .25s,border-color .25s}
 .language-switch a{display:block;min-width:36px;padding:4px 8px;text-align:center;border-radius:4px;font-size:11px;line-height:1.5;font-weight:550;color:rgba(240,245,242,.82);transition:background .15s,color .15s}
@@ -123,8 +117,6 @@ button{cursor:pointer}
 .hero .button-primary:hover{background:#b4f1da;border-color:#b4f1da;color:#071a15;transform:translateY(-2px);box-shadow:0 12px 30px rgba(155,232,203,.28)}
 .hero .button-paper,.hero .button-github{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#f3f8f5;box-shadow:0 6px 20px rgba(0,0,0,.22)}
 .hero .button-paper:hover,.hero .button-github:hover{background:rgba(255,255,255,.17);border-color:rgba(155,232,203,.50);color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
-.hero .button-paper.is-coming-soon{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(243,248,245,.88);cursor:default;box-shadow:0 4px 16px rgba(0,0,0,.18)}
-.hero .button-paper.is-coming-soon:hover,.hero .button-paper.is-coming-soon:active{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:rgba(243,248,245,.88);transform:none;box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .hero .button .button-status{background:rgba(155,232,203,.12);border-color:rgba(155,232,203,.28);color:#c3f0de}
 
 /* Method */
@@ -289,6 +281,8 @@ h2{font:500 38px/1.14 var(--serif);letter-spacing:-.022em;margin:0}
 .citation-section{padding:43px 0 47px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:40px;align-items:center}
 .citation-section h2{font-size:31px;margin-bottom:12px}
 .citation-section p:not(.eyebrow){font-size:12.5px;color:#68776b;max-width:900px;margin-bottom:0}
+.citation-section p a{color:var(--green);text-decoration:underline;text-decoration-color:#b8d4c8;text-underline-offset:3px}
+.citation-section p a:hover{text-decoration-color:var(--green)}
 .citation-section .button{white-space:nowrap}
 .site-footer{padding:35px 0 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:30px;align-items:flex-start}
 .footer-name{font:500 22px var(--serif)}

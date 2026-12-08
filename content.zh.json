@@ -5,6 +5,8 @@
   "affiliation": "北京大学",
   "canonical": "https://yuanhong-zheng.github.io/proxyeditor/",
   "repository": "https://github.com/Yuanhong-Zheng/proxyeditor",
+  "arxiv": "https://arxiv.org/abs/2612.10888",
+  "paper_pdf": "https://arxiv.org/pdf/2612.10888",
   "categories": [
     {
       "id": "temporal",

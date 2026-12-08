@@ -110,12 +110,19 @@ def main():
         require("ProxyEditor" in document and "Wan 3.0" in document and "H3-Open" in document, "Core ProxyEditor entities missing")
         require("INT8" not in document, "Raw INT8 label should be replaced with quantized wording")
         require("3.34" in document and "3.06" in document and "3.02" in document and "2.62" in document, "Core Table 1 numbers missing")
-        # Hero Paper is Coming soon (unlinked); GitHub hero button is live without Coming soon
-        paper_btn = re.search(r'<span class="button button-paper is-coming-soon"[^>]*>(.*?)</span>\s*<a class="button button-github"', document, re.S)
+        # Navbar & Hero arXiv/PDF and GitHub links are live without Coming soon
+        nav_paper = re.search(r'<a class="nav-paper"[^>]*href="https://arxiv\.org/abs/2612\.10888"[^>]*>(.*?)</a>', document, re.S)
+        arxiv_btn = re.search(r'<a class="button button-paper"[^>]*href="https://arxiv\.org/abs/2612\.10888"[^>]*>(.*?)</a>', document, re.S)
+        pdf_btn = re.search(r'<a class="button button-paper"[^>]*href="https://arxiv\.org/pdf/2612\.10888"[^>]*>(.*?)</a>', document, re.S)
         github_btn = re.search(r'<a class="button button-github"[^>]*>(.*?)</a>', document, re.S)
-        require(paper_btn and "Coming soon" in paper_btn.group(1), "Paper hero button must show Coming soon pill")
-        require("assets/paper.pdf" not in document, "Paper PDF must not be linked while marked Coming soon")
+        require(nav_paper and "Coming soon" not in nav_paper.group(1), "Navbar paper link must point to arXiv:2612.10888 without Coming soon")
+        require(arxiv_btn and "Coming soon" not in arxiv_btn.group(1), "Hero arXiv button must link to arXiv:2612.10888 without Coming soon")
+        require(pdf_btn and "Coming soon" not in pdf_btn.group(1), "Hero PDF button must link to arXiv PDF 2612.10888 without Coming soon")
+        require("is-coming-soon" not in document, "Stale is-coming-soon class still present on paper links")
+        require("assets/paper.pdf" not in document, "Paper links should point to arXiv rather than local assets/paper.pdf")
         require(github_btn and "Coming soon" not in github_btn.group(1), "GitHub hero button must not contain Coming soon pill")
+        require('name="citation_arxiv_id" content="2612.10888"' in document, "Citation arXiv meta tag missing")
+        require('name="citation_pdf_url" content="https://arxiv.org/pdf/2612.10888"' in document, "Citation PDF meta tag missing")
         require("https://github.com/Yuanhong-Zheng/proxyeditor" in document, "GitHub URL must point to proxyeditor repo")
         require("https://yuanhong-zheng.github.io/proxyeditor/" in document, "Canonical URL must point to proxyeditor page")
         require("code-guided-video-editing" not in document, "Old code-guided-video-editing URL still present")
@@ -123,6 +130,10 @@ def main():
     # Benchmark JSON sync
     require(benchmark == json.loads((DIST / "data/benchmark.json").read_text()), "Published benchmark differs from source")
     require(benchmark["benchmark"] == "OmniEdit-Bench" and benchmark["tasks_total"] == 690, "Wrong benchmark metadata")
+
+    # BibTeX clipboard sync
+    app_js = (DIST / "app.js").read_text()
+    require("arXiv preprint arXiv:2612.10888" in app_js and "https://arxiv.org/abs/2612.10888" in app_js, "app.js BibTeX must reference arXiv:2612.10888")
 
     # Media provenance integrity
     expected_roles = ["source", "proxy", "h3-open", "wan3", "proxyeditor"]
