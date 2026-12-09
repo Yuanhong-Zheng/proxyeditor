@@ -93,15 +93,6 @@
           "reference": null
         },
         {
-          "id": "kling-v3-omni",
-          "name": "KlingV3-Omni",
-          "overall": 1.89,
-          "spatial": 2.98,
-          "temporal": 0.93,
-          "reasoning": 1.15,
-          "reference": 2.5
-        },
-        {
           "id": "wan-2-7-edit",
           "name": "Wan2.7-Edit",
           "overall": 2.12,
@@ -109,6 +100,15 @@
           "temporal": 1.45,
           "reasoning": 1.23,
           "reference": 2.32
+        },
+        {
+          "id": "kling-v4-omni",
+          "name": "KlingV4-Omni",
+          "overall": 2.39,
+          "spatial": 3.44,
+          "temporal": 1.06,
+          "reasoning": 1.46,
+          "reference": 2.71
         },
         {
           "id": "seedance-2-5",

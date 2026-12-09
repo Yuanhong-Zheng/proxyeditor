@@ -66,8 +66,8 @@
         {"id": "grok-imagine", "name": "Grok Imagine", "overall": 1.22, "spatial": 2.59, "temporal": 0.75, "reasoning": 0.90, "reference": 0.66},
         {"id": "runway-aleph", "name": "Runway Aleph", "overall": 1.33, "spatial": 2.71, "temporal": 0.83, "reasoning": 1.02, "reference": 0.76},
         {"id": "seedance-2-0", "name": "Seedance 2.0", "overall": 1.87, "spatial": 2.85, "temporal": 1.26, "reasoning": 1.49, "reference": null},
-        {"id": "kling-v3-omni", "name": "KlingV3-Omni", "overall": 1.89, "spatial": 2.98, "temporal": 0.93, "reasoning": 1.15, "reference": 2.50},
         {"id": "wan-2-7-edit", "name": "Wan2.7-Edit", "overall": 2.12, "spatial": 3.49, "temporal": 1.45, "reasoning": 1.23, "reference": 2.32},
+        {"id": "kling-v4-omni", "name": "KlingV4-Omni", "overall": 2.39, "spatial": 3.44, "temporal": 1.06, "reasoning": 1.46, "reference": 2.71},
         {"id": "seedance-2-5", "name": "Seedance 2.5", "overall": 2.56, "spatial": 3.72, "temporal": 1.31, "reasoning": 1.60, "reference": 2.63},
         {"id": "wan-3-0", "name": "Wan 3.0", "overall": 3.02, "spatial": 4.09, "temporal": 2.09, "reasoning": 1.67, "reference": 3.00},
         {"id": "h3-proprietary", "name": "H3-Proprietary", "overall": 3.06, "spatial": 3.94, "temporal": 2.00, "reasoning": 2.50, "reference": 3.37}

@@ -51,8 +51,8 @@ Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temp
 | Grok Imagine | 1.22 | 2.59 | 0.75 | 0.90 | 0.66 |
 | Runway Aleph | 1.33 | 2.71 | 0.83 | 1.02 | 0.76 |
 | Seedance 2.0 | 1.87 | 2.85 | 1.26 | 1.49 | – |
-| KlingV3-Omni | 1.89 | 2.98 | 0.93 | 1.15 | 2.50 |
 | Wan2.7-Edit | 2.12 | 3.49 | 1.45 | 1.23 | 2.32 |
+| KlingV4-Omni | 2.39 | 3.44 | 1.06 | 1.46 | 2.71 |
 | Seedance 2.5 | 2.56 | 3.72 | 1.31 | 1.60 | 2.63 |
 | Wan 3.0 | 3.02 | **4.09** | <u>2.09</u> | 1.67 | 3.00 |
 | H3-Proprietary | <u>3.06</u> | 3.94 | 2.00 | <u>2.50</u> | <u>3.37</u> |
