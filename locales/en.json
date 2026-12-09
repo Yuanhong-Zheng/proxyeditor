@@ -19,7 +19,6 @@
   "HERO_DESCRIPTION_HTML": "Decouple open-world spatio-temporal planning from pixel synthesis.<br class=\"desktop-break\"> An Edit-Local Proxy Compiler turns instructions into minimal 3D proxies at 20× lower cost, while a quantized MiniMax-H3 renderer trained solely on temporal clips transfers zero-shot across unseen tracks—surpassing closed-source editors.",
   "EXPLORE_RESULTS": "Explore the results",
   "READ_PAPER": "arXiv",
-  "READ_PDF": "PDF",
   "METHOD_EYEBROW": "METHOD OVERVIEW",
   "METHOD_TITLE_HTML": "Plan in 3D code.<br>Render once across tasks.",
   "METHOD_PARAGRAPH": "In Stage 1, our Edit-Local Proxy Compiler models strictly the structural delta over a neutral canvas—instantiating only edited actors, physical contacts, and target geometry through a plan-compile-verify-patch pipeline. This cuts proxy synthesis cost 20.2× below full-scene reconstruction ($5.65 → $0.28 per clip) with a 92.9% visual verification pass rate.",

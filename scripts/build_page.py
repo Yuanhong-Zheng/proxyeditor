@@ -259,7 +259,6 @@ def edition(content, media, benchmark, ui, lang, output):
         "ZH_CANONICAL": content["canonical"] + "zh.html",
         "REPO_URL": content["repository"],
         "ARXIV_URL": content["arxiv"],
-        "PAPER_PDF_URL": content["paper_pdf"],
         "CATEGORY_COUNT": str(len(content["categories"])),
         "CASE_COUNT": str(case_count),
         "SHOWCASES": "\n".join(sections),

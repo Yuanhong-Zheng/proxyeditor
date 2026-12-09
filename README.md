@@ -13,9 +13,6 @@
   <a href="https://arxiv.org/abs/2612.10888" style="margin-right: 10px;">
     <img src="https://img.shields.io/badge/arXiv-2612.10888-b31b1b.svg?logo=arXiv" alt="arXiv:2612.10888">
   </a>
-  <a href="https://arxiv.org/pdf/2612.10888" style="margin-right: 10px;">
-    <img src="https://img.shields.io/badge/Paper-PDF-496588" alt="Paper PDF">
-  </a>
   <a href="https://huggingface.co/zyh200727" style="margin-right: 10px;">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Coming%20Soon-ffd21e" alt="Hugging Face Models Coming Soon">
   </a>
@@ -84,7 +81,7 @@ Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temp
 ## Release Plan
 
 - [x] Interactive bilingual project page & OmniEdit-Bench results
-- [x] arXiv preprint ([arXiv:2612.10888](https://arxiv.org/abs/2612.10888) · [PDF](https://arxiv.org/pdf/2612.10888))
+- [x] arXiv preprint ([arXiv:2612.10888](https://arxiv.org/abs/2612.10888))
 - [ ] Trained structural renderer LoRA weights on **Hugging Face** & **ModelScope**
 - [ ] Stage 1 Edit-Local Proxy Compiler & Stage 2 inference code
 
