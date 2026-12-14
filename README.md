@@ -33,6 +33,15 @@
 
 > **ProxyEditor** decouples open-world spatio-temporal planning from pixel synthesis via **edit-local executable 3D proxies**. A structured Stage 1 *Edit-Local Proxy Compiler* synthesizes minimal structural-delta 3D proxies at **20× lower cost** than full-scene reconstruction, while a Stage 2 structural flow renderer trained exclusively on **ProxyTemp-5K** transfers zero-shot across Reasoning, Reference, and Spatial tracks on **OmniEdit-Bench**, surpassing closed-source commercial editors.
 
+<p align="center">
+  <a href="dist/assets/teaser.pdf">
+    <img src="dist/assets/teaser.webp" alt="ProxyEditor teaser overview" width="98%">
+  </a>
+</p>
+<p align="center">
+  <em>Decoupling planning from rendering via edit-local 3D proxies unlocks zero-shot video editing across unseen reasoning, reference, and spatial tracks.</em>
+</p>
+
 ## Method Architecture
 
 <p align="center">
