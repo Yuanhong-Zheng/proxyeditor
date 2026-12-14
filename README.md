@@ -55,27 +55,39 @@
 
 Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temporal `200`, Reasoning `50`, Reference `200`; `0–5` scale, Gemini-3.1-Pro). **Bold** and <u>underline</u> denote the best and second-best scores.
 
-| Method | Overall | Spatial | Temporal | Reasoning | Reference |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| *Closed-Source End-to-End Editors* | | | | | |
-| Grok Imagine | 1.22 | 2.59 | 0.75 | 0.90 | 0.66 |
-| Runway Aleph | 1.33 | 2.71 | 0.83 | 1.02 | 0.76 |
-| Seedance 2.0 | 1.87 | 2.85 | 1.26 | 1.49 | – |
-| Wan2.7-Edit | 2.12 | 3.49 | 1.45 | 1.23 | 2.32 |
-| Kling 4.0 | 2.39 | 3.44 | 1.06 | 1.46 | 2.71 |
-| Seedance 2.5 | 2.56 | 3.72 | 1.31 | 1.60 | 2.63 |
-| Wan 3.0 | 3.02 | **4.09** | 2.09 | 1.67 | 3.00 |
-| H3-Proprietary | <u>3.06</u> | 3.94 | 2.00 | <u>2.50</u> | <u>3.37</u> |
-| *Open-Source End-to-End Editors* | | | | | |
-| VideoCoF | 0.91 | 1.28 | 0.58 | 0.45 | – |
-| Kiwi-Edit | 1.45 | 2.15 | 0.82 | 0.66 | 1.39 |
-| JoyAI-Video-Edit 1.1 | 2.03 | 3.02 | 0.85 | 1.36 | 2.57 |
-| *2D Keyframe-Proxy Editors* | | | | | |
-| NovaEdit | 1.18 | 1.63 | 0.58 | 0.70 | 1.37 |
-| AVE (H3-Open) | 2.90 | 3.52 | <u>2.28</u> | 1.98 | 3.01 |
-| *Open-Weight Backbone (Quantized MiniMax-H3)* | | | | | |
-| H3-Open (Quantized) | 2.62 | 3.76 | 1.30 | 1.98 | 2.77 |
-| **ProxyEditor (Ours)** | **3.34** | <u>4.03</u> | **2.51** | **2.88** | **3.47** |
+<table>
+  <thead>
+    <tr>
+      <th align="left">Method</th>
+      <th align="center">Overall</th>
+      <th align="center">Spatial</th>
+      <th align="center">Temporal</th>
+      <th align="center">Reasoning</th>
+      <th align="center">Reference</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="6" align="center"><em>Closed-Source End-to-End Editors</em></td></tr>
+    <tr><td align="left">Grok Imagine</td><td align="center">1.22</td><td align="center">2.59</td><td align="center">0.75</td><td align="center">0.90</td><td align="center">0.66</td></tr>
+    <tr><td align="left">Runway Aleph</td><td align="center">1.33</td><td align="center">2.71</td><td align="center">0.83</td><td align="center">1.02</td><td align="center">0.76</td></tr>
+    <tr><td align="left">Seedance 2.0</td><td align="center">1.87</td><td align="center">2.85</td><td align="center">1.26</td><td align="center">1.49</td><td align="center">–</td></tr>
+    <tr><td align="left">Wan2.7-Edit</td><td align="center">2.12</td><td align="center">3.49</td><td align="center">1.45</td><td align="center">1.23</td><td align="center">2.32</td></tr>
+    <tr><td align="left">Kling 4.0</td><td align="center">2.39</td><td align="center">3.44</td><td align="center">1.06</td><td align="center">1.46</td><td align="center">2.71</td></tr>
+    <tr><td align="left">Seedance 2.5</td><td align="center">2.56</td><td align="center">3.72</td><td align="center">1.31</td><td align="center">1.60</td><td align="center">2.63</td></tr>
+    <tr><td align="left">Wan 3.0</td><td align="center">3.02</td><td align="center"><strong>4.09</strong></td><td align="center">2.09</td><td align="center">1.67</td><td align="center">3.00</td></tr>
+    <tr><td align="left">H3-Proprietary</td><td align="center"><u>3.06</u></td><td align="center">3.94</td><td align="center">2.00</td><td align="center"><u>2.50</u></td><td align="center"><u>3.37</u></td></tr>
+    <tr><td colspan="6" align="center"><em>Open-Source End-to-End Editors</em></td></tr>
+    <tr><td align="left">VideoCoF</td><td align="center">0.91</td><td align="center">1.28</td><td align="center">0.58</td><td align="center">0.45</td><td align="center">–</td></tr>
+    <tr><td align="left">Kiwi-Edit</td><td align="center">1.45</td><td align="center">2.15</td><td align="center">0.82</td><td align="center">0.66</td><td align="center">1.39</td></tr>
+    <tr><td align="left">JoyAI-Video-Edit 1.1</td><td align="center">2.03</td><td align="center">3.02</td><td align="center">0.85</td><td align="center">1.36</td><td align="center">2.57</td></tr>
+    <tr><td colspan="6" align="center"><em>2D Keyframe-Proxy Editors</em></td></tr>
+    <tr><td align="left">NovaEdit</td><td align="center">1.18</td><td align="center">1.63</td><td align="center">0.58</td><td align="center">0.70</td><td align="center">1.37</td></tr>
+    <tr><td align="left">AVE (H3-Open)</td><td align="center">2.90</td><td align="center">3.52</td><td align="center"><u>2.28</u></td><td align="center">1.98</td><td align="center">3.01</td></tr>
+    <tr><td colspan="6" align="center"><em>Open-Weight Backbone (Quantized MiniMax-H3)</em></td></tr>
+    <tr><td align="left">H3-Open (Quantized)</td><td align="center">2.62</td><td align="center">3.76</td><td align="center">1.30</td><td align="center">1.98</td><td align="center">2.77</td></tr>
+    <tr><td align="left"><strong>ProxyEditor (Ours)</strong></td><td align="center"><strong>3.34</strong></td><td align="center"><u>4.03</u></td><td align="center"><strong>2.51</strong></td><td align="center"><strong>2.88</strong></td><td align="center"><strong>3.47</strong></td></tr>
+  </tbody>
+</table>
 
 > Interactive 5-way synchronized video comparisons across all four OmniEdit-Bench tracks are available on the **[Project Page](https://yuanhong-zheng.github.io/proxyeditor/)**.
 
