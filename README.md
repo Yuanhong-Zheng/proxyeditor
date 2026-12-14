@@ -77,23 +77,6 @@ Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temp
 | H3-Open (Quantized) | 2.62 | 3.76 | 1.30 | 1.98 | 2.77 |
 | **ProxyEditor (Ours)** | **3.34** | <u>4.03</u> | **2.51** | **2.88** | **3.47** |
 
-## Sample-Efficiency Scaling & Controlled Ablations
-
-<p align="center">
-  <img src="dist/assets/scaling.webp" alt="Sample-efficiency scaling curves" width="96%">
-</p>
-<p align="center">
-  <em>With only 1,008 temporal clips (1k), ProxyEditor reaches 3.23 overall—already surpassing full-data (5.3k) No-Proxy LoRA (3.03) across Temporal, zero-shot Reasoning, and zero-shot Reference (>5.3× sample efficiency).</em>
-</p>
-
-| Setting | Overall | Spatial | Temporal | Reasoning | Reference | $/Clip |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| H3-Open (Unadapted, No Proxy) | 2.62 | 3.76 | 1.30 | 1.98 | 2.77 | $0.00 |
-| H3-Open + Proxy (Training-Free) | 2.77 | 3.66 | 1.92 | 1.98 | 3.07 | $0.28 |
-| No-Proxy LoRA (ProxyTemp-5K) | 3.03 | 3.95 | 2.12 | 2.18 | 3.04 | $0.00 |
-| Full-Scene 3D Proxy (Unconstrained) | 3.37 | 4.07 | 2.60 | 2.33 | 3.58 | $5.65 |
-| **ProxyEditor (Edit-Local Proxy + LoRA, Ours)** | **3.34** | **4.03** | **2.51** | **2.88** | **3.47** | **$0.28** |
-
 > Interactive 5-way synchronized video comparisons across all four OmniEdit-Bench tracks are available on the **[Project Page](https://yuanhong-zheng.github.io/proxyeditor/)**.
 
 ## Release Plan
