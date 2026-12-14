@@ -108,6 +108,8 @@ button{cursor:pointer}
 .button-paper svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.45}
 .button-github{background:#24292f;border-color:#24292f;color:#fff}
 .button-github svg{width:17px;height:17px;flex:0 0 17px;fill:currentColor}
+.button .btn-icon{width:18px;height:17px;flex:0 0 auto;display:block}
+.button .btn-icon-ms{width:20px;height:12px}
 .button .button-status{font-size:10.5px;line-height:1.4;font-weight:520;letter-spacing:.015em;padding:2px 8px;background:#ffffff15;border:1px solid #ffffff24;border-radius:99px;color:#d5e1d9}
 
 /* Dark Hero Frosted-Glass Buttons */
@@ -115,8 +117,8 @@ button{cursor:pointer}
 .hero .button:focus-visible{outline:2px solid #9be8cb;outline-offset:4px}
 .hero .button-primary{background:#9be8cb;border-color:#9be8cb;color:#0a221c;font-weight:640;box-shadow:0 8px 26px rgba(155,232,203,.20)}
 .hero .button-primary:hover{background:#b4f1da;border-color:#b4f1da;color:#071a15;transform:translateY(-2px);box-shadow:0 12px 30px rgba(155,232,203,.28)}
-.hero .button-paper,.hero .button-github{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#f3f8f5;box-shadow:0 6px 20px rgba(0,0,0,.22)}
-.hero .button-paper:hover,.hero .button-github:hover{background:rgba(255,255,255,.17);border-color:rgba(155,232,203,.50);color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.hero .button-paper,.hero .button-github,.hero .button-model{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#f3f8f5;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.hero .button-paper:hover,.hero .button-github:hover,.hero .button-model:hover{background:rgba(255,255,255,.17);border-color:rgba(155,232,203,.50);color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.28)}
 .hero .button .button-status{background:rgba(155,232,203,.12);border-color:rgba(155,232,203,.28);color:#c3f0de}
 
 /* Method */
@@ -274,6 +276,8 @@ h2{font:500 38px/1.14 var(--serif);letter-spacing:-.022em;margin:0}
 .release-note .eyebrow{font-size:9.5px;margin-bottom:6px}
 .release-note h3{font:550 27px/1.2 var(--serif);letter-spacing:-.02em;margin:0;color:#204c3a}
 .release-note p:not(.eyebrow){font-size:12.5px;line-height:1.7;margin:7px 0 0;color:#5f7462}
+.release-note a{color:var(--green);font-weight:580;text-decoration:underline;text-underline-offset:3px}
+.release-note a:hover{color:#0f4c3f}
 .release-status{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border:1px solid #ceddca;border-radius:99px;background:#f8fbf4;font-size:11px;font-weight:600;color:#3a684a;white-space:nowrap}
 .release-status i{width:6px;height:6px;background:#59885c;border-radius:50%}
 

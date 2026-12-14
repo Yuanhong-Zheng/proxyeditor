@@ -13,10 +13,10 @@
   <a href="https://arxiv.org/abs/2612.10888" style="margin-right: 10px;">
     <img src="https://img.shields.io/badge/arXiv-2612.10888-b31b1b.svg?logo=arXiv" alt="arXiv:2612.10888">
   </a>
-  <a href="https://huggingface.co/zyh200727" style="margin-right: 10px;">
+  <a href="https://huggingface.co/zyh200727/ProxyEditor" style="margin-right: 10px;">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Coming%20Soon-ffd21e" alt="Hugging Face Models Coming Soon">
   </a>
-  <a href="https://www.modelscope.cn/profile/YuanhongZheng">
+  <a href="https://www.modelscope.cn/models/YuanhongZheng/ProxyEditor">
     <img src="https://img.shields.io/badge/ModelScope%20Models-Coming%20Soon-624aff?logo=data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxNCIgdmlld0JveD0iMCAwIDI0IDE0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8dGl0bGU+TW9kZWxTY29wZSBCYWRnZTwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CjxnIGZpbGw9Im5vbnplcm8iPgo8cGF0aCBkPSJtMCAyLjY2N2gyLjY2N3YyLjY2N2gtMi42Njd2LTIuNjY3em04IDIuNjY2aDIuNjY3djIuNjY3aC0yLjY2N3YtMi42Njd6IiBmaWxsPSIjMzZDRUQwIi8+CjxwYXRoIGQ9Im0wIDUuMzMzaDIuNjY3djIuNjY3aC0yLjY2N3YtMi42Njd6bTIuNjY3IDIuNjY3aDIuNjY2djIuNjY3aDIuNjY3djIuNjY2aC01LjMzM3YtNS4zMzN6bTAtOGg1LjMzM3YyLjY2N2gtMi42Njd2Mi42NjZoLTIuNjY2di01LjMzM3ptOCA4aDIuNjY3djIuNjY3aC0yLjY2N3YtMi42Njd6IiBmaWxsPSIjNjI0QUZGIi8+CjxwYXRoIGQ9Im0yNCAyLjY2N2gtMi42Njd2Mi42NjdoMi42Njd2LTIuNjY3em0tOCAyLjY2NmgtMi42Njd2Mi42NjdoMi42Njd2LTIuNjY3eiIgZmlsbD0iIzM2Q0VEMCIvPgo8cGF0aCBkPSJtMjQgNS4zMzNoLTIuNjY3djIuNjY3aDIuNjY3di0yLjY2N3ptLTIuNjY3IDIuNjY3aC0yLjY2NnYyLjY2N2gtMi42Njd2Mi42NjZoNS4zMzN2LTUuMzMzem0wLThoLTUuMzMzdjIuNjY3aDIuNjY3djIuNjY2aDIuNjY2di01LjMzM3oiIGZpbGw9IiM2MjRBRkYiLz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="ModelScope Models Coming Soon">
   </a>
 </p>
@@ -83,7 +83,7 @@ Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temp
 
 - [x] Interactive bilingual project page & OmniEdit-Bench results
 - [x] arXiv preprint ([arXiv:2612.10888](https://arxiv.org/abs/2612.10888))
-- [ ] Trained structural renderer LoRA weights on **Hugging Face** & **ModelScope**
+- [ ] Trained structural renderer LoRA weights on [**Hugging Face**](https://huggingface.co/zyh200727/ProxyEditor) & [**ModelScope**](https://www.modelscope.cn/models/YuanhongZheng/ProxyEditor)
 - [ ] Stage 1 Edit-Local Proxy Compiler & Stage 2 inference code
 
 ## Citation
