@@ -10,9 +10,6 @@
   <a href="https://yuanhong-zheng.github.io/proxyeditor/" style="margin-right: 10px;">
     <img src="https://img.shields.io/badge/Project%20Page-ProxyEditor-176c5c" alt="Project Page">
   </a>
-  <a href="https://arxiv.org/abs/2612.10888" style="margin-right: 10px;">
-    <img src="https://img.shields.io/badge/arXiv-2612.10888-b31b1b.svg?logo=arXiv" alt="arXiv:2612.10888">
-  </a>
   <a href="https://huggingface.co/zyh200727/ProxyEditor" style="margin-right: 10px;">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Coming%20Soon-ffd21e" alt="Hugging Face Models Coming Soon">
   </a>
@@ -94,21 +91,17 @@ Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temp
 ## Release Plan
 
 - [x] Interactive bilingual project page & OmniEdit-Bench results
-- [x] arXiv preprint ([arXiv:2612.10888](https://arxiv.org/abs/2612.10888))
+- [ ] arXiv preprint
 - [ ] Trained structural renderer LoRA weights on [**Hugging Face**](https://huggingface.co/zyh200727/ProxyEditor) & [**ModelScope**](https://www.modelscope.cn/models/YuanhongZheng/ProxyEditor)
 - [ ] Stage 1 Edit-Local Proxy Compiler & Stage 2 inference code
 
 ## Citation
 
 ```bibtex
-@article{zheng2026proxyeditor,
-  title         = {ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies},
-  author        = {Zheng, Yuanhong},
-  journal       = {arXiv preprint arXiv:2612.10888},
-  year          = {2026},
-  eprint        = {2612.10888},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  url           = {https://arxiv.org/abs/2612.10888}
+@misc{zheng2026proxyeditor,
+  title  = {ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies},
+  author = {Zheng, Yuanhong},
+  year   = {2026},
+  note   = {Preprint}
 }
 ```

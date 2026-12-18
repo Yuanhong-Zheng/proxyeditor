@@ -258,7 +258,6 @@ def edition(content, media, benchmark, ui, lang, output):
         "EN_CANONICAL": content["canonical"],
         "ZH_CANONICAL": content["canonical"] + "zh.html",
         "REPO_URL": content["repository"],
-        "ARXIV_URL": content["arxiv"],
         "HF_URL": content["huggingface"],
         "MODELSCOPE_URL": content["modelscope"],
         "CATEGORY_COUNT": str(len(content["categories"])),
@@ -302,7 +301,6 @@ def edition(content, media, benchmark, ui, lang, output):
         raise ValueError("Unresolved template token")
 
     for name, attribute in [
-        ("assets/paper.pdf", "href"),
         ("assets/method-overview.pdf", "href"),
         ("assets/method-overview.webp", "src"),
         ("assets/scaling.pdf", "href"),

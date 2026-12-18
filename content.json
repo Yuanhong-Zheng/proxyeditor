@@ -5,7 +5,6 @@
   "affiliation": "Peking University",
   "canonical": "https://yuanhong-zheng.github.io/proxyeditor/",
   "repository": "https://github.com/Yuanhong-Zheng/proxyeditor",
-  "arxiv": "https://arxiv.org/abs/2612.10888",
   "huggingface": "https://huggingface.co/zyh200727/ProxyEditor",
   "modelscope": "https://www.modelscope.cn/models/YuanhongZheng/ProxyEditor",
   "categories": [
