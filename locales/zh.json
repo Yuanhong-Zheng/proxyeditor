@@ -88,7 +88,7 @@
   "RELEASE_EYEBROW": "代码与权重发布",
   "RELEASE_NAME": "ProxyEditor 开源发布",
   "RELEASE_STATUS": "Coming soon",
-  "RELEASE_DESCRIPTION_HTML": "编辑局部代理编译器与训练好的 MiniMax-H3 结构渲染器权重将在 <a href=\"https://github.com/Yuanhong-Zheng/proxyeditor\" target=\"_blank\" rel=\"noopener\">GitHub</a>、<a href=\"https://huggingface.co/zyh200727/ProxyEditor\" target=\"_blank\" rel=\"noopener\">Hugging Face</a> 与 <a href=\"https://www.modelscope.cn/models/YuanhongZheng/ProxyEditor\" target=\"_blank\" rel=\"noopener\">ModelScope</a> 开源发布。",
+  "RELEASE_DESCRIPTION_HTML": "编辑局部代理编译器与训练好的 MiniMax-H3 结构渲染器权重将在 <a href=\"https://github.com/Yuanhong-Zheng/proxyeditor\" target=\"_blank\" rel=\"noopener\">GitHub</a> 与 <a href=\"https://huggingface.co/zyh200727/ProxyEditor\" target=\"_blank\" rel=\"noopener\">Hugging Face</a> 开源发布。",
   "CITATION_EYEBROW": "参考文献",
   "CITATION_TITLE": "引用本工作",
   "CITATION_HTML": "Yuanhong Zheng. <em>ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies.</em> 预印本，2026。",

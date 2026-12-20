@@ -123,7 +123,7 @@ def main():
         require('name="citation_pdf_url"' not in document, "Citation PDF meta tag must be removed")
         require("https://github.com/Yuanhong-Zheng/proxyeditor" in document, "GitHub URL must point to proxyeditor repo")
         require("https://huggingface.co/zyh200727/ProxyEditor" in document, "Hugging Face URL must point to zyh200727/ProxyEditor")
-        require("https://www.modelscope.cn/models/YuanhongZheng/ProxyEditor" in document, "ModelScope URL must point to YuanhongZheng/ProxyEditor")
+        require("modelscope" not in document.lower(), "ModelScope link must be removed")
         require("https://yuanhong-zheng.github.io/proxyeditor/" in document, "Canonical URL must point to proxyeditor page")
         require("code-guided-video-editing" not in document, "Old code-guided-video-editing URL still present")
 

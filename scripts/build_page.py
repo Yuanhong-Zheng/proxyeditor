@@ -259,7 +259,6 @@ def edition(content, media, benchmark, ui, lang, output):
         "ZH_CANONICAL": content["canonical"] + "zh.html",
         "REPO_URL": content["repository"],
         "HF_URL": content["huggingface"],
-        "MODELSCOPE_URL": content["modelscope"],
         "CATEGORY_COUNT": str(len(content["categories"])),
         "CASE_COUNT": str(case_count),
         "SHOWCASES": "\n".join(sections),
@@ -309,7 +308,6 @@ def edition(content, media, benchmark, ui, lang, output):
         ("app.js", "src"),
         ("assets/project-logo.svg", "src"),
         ("assets/hf-logo.svg", "src"),
-        ("assets/modelscope-logo.svg", "src"),
         ("assets/favicon.svg", "href"),
     ]:
         version = sha256((DIST / name).read_bytes()).hexdigest()[:12]

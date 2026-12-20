@@ -109,7 +109,6 @@ button{cursor:pointer}
 .button-github{background:#24292f;border-color:#24292f;color:#fff}
 .button-github svg{width:17px;height:17px;flex:0 0 17px;fill:currentColor}
 .button .btn-icon{width:18px;height:17px;flex:0 0 auto;display:block}
-.button .btn-icon-ms{width:20px;height:12px}
 .button .button-status{font-size:10.5px;line-height:1.4;font-weight:520;letter-spacing:.015em;padding:2px 8px;background:#ffffff15;border:1px solid #ffffff24;border-radius:99px;color:#d5e1d9}
 
 /* Dark Hero Frosted-Glass Buttons */
