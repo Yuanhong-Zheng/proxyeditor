@@ -1,8 +1,8 @@
 {
   "title": "ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies",
   "short_title": "ProxyEditor",
-  "author": "Yuanhong Zheng",
-  "affiliation": "Peking University",
+  "author": "Yuanhong Zheng et al.",
+  "affiliation": "PKU · Kling AI Research · HKUST (GZ) · HKU · CASIA",
   "canonical": "https://yuanhong-zheng.github.io/proxyeditor/",
   "repository": "https://github.com/Yuanhong-Zheng/proxyeditor",
   "huggingface": "https://huggingface.co/zyh200727/ProxyEditor",

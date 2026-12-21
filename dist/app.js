@@ -288,7 +288,7 @@ scheduleViewportUpdate();
 
 const citation = `@misc{zheng2026proxyeditor,
   title = {ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies},
-  author = {Zheng, Yuanhong},
+  author = {Zheng, Yuanhong and Xia, Boyang and Wang, Rui and An, Ruichuan and Li, Jungang and Li, Shujie and Zhang, Yifan and Qian, Siyi and Zhang, Yuanxing and Zhang, Wentao},
   year = {2026},
   note = {Preprint}
 }`;

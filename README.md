@@ -18,11 +18,21 @@
 <h1 align="center">ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies</h1>
 
 <p align="center">
-  <a href="https://github.com/Yuanhong-Zheng">Yuanhong Zheng</a><sup>1</sup>
+  <a href="https://github.com/Yuanhong-Zheng">Yuanhong Zheng</a><sup>1,2,*</sup>,
+  Boyang Xia<sup>2,*,♠</sup>,
+  Rui Wang<sup>2,*</sup>,
+  Ruichuan An<sup>1</sup>,
+  Jungang Li<sup>3</sup>,<br>
+  Shujie Li<sup>2,4</sup>,
+  Yifan Zhang<sup>5</sup>,
+  Siyi Qian<sup>1</sup>,
+  Yuanxing Zhang<sup>2,♠</sup>,
+  Wentao Zhang<sup>1,†</sup>
 </p>
 
 <p align="center">
-  <sup>1</sup>Peking University
+  <sup>1</sup>PKU &nbsp;&nbsp; <sup>2</sup>Kling AI Research &nbsp;&nbsp; <sup>3</sup>HKUST (GZ) &nbsp;&nbsp; <sup>4</sup>HKU &nbsp;&nbsp; <sup>5</sup>CASIA<br>
+  <sub><sup>*</sup>Equal Contribution &nbsp;&nbsp; <sup>♠</sup>Project Lead &nbsp;&nbsp; <sup>†</sup>Corresponding Author</sub>
 </p>
 
 > **ProxyEditor** decouples open-world spatio-temporal planning from pixel synthesis via **edit-local executable 3D proxies**. A structured Stage 1 *Edit-Local Proxy Compiler* synthesizes minimal structural-delta 3D proxies at **20× lower cost** than full-scene reconstruction, while a Stage 2 structural flow renderer trained exclusively on **ProxyTemp-5K** transfers zero-shot across Reasoning, Reference, and Spatial tracks on **OmniEdit-Bench**, surpassing closed-source commercial editors.
@@ -97,7 +107,7 @@ Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temp
 ```bibtex
 @misc{zheng2026proxyeditor,
   title  = {ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies},
-  author = {Zheng, Yuanhong},
+  author = {Zheng, Yuanhong and Xia, Boyang and Wang, Rui and An, Ruichuan and Li, Jungang and Li, Shujie and Zhang, Yifan and Qian, Siyi and Zhang, Yuanxing and Zhang, Wentao},
   year   = {2026},
   note   = {Preprint}
 }

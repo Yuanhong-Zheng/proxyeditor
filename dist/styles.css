@@ -89,11 +89,14 @@ button{cursor:pointer}
 .hero-mark .cube-vertex{stroke:#0b1714;stroke-width:1.6}
 .paper-title{display:block;font-family:var(--sans);font-size:clamp(1.22rem,2.05vw,1.76rem);font-weight:440;line-height:1.42;letter-spacing:-.018em;color:#eef4f0;max-width:840px;margin:24px auto 0;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 
-.author-line{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto 0;font-size:14.5px;color:rgba(226,236,231,.88);text-shadow:0 2px 14px rgba(0,0,0,.45)}
-.author-line>a{font-weight:600;color:#f7fbf8;transition:color .18s}
-.author-line>a:hover{color:#9be8cb}
-.author-line>.author-sep{color:rgba(155,232,203,.65);font-weight:600}
-.author-line>span:last-child{color:rgba(212,226,219,.82)}
+.author-block{margin:20px auto 0;max-width:860px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.author-list{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 18px;font-size:14.5px;line-height:1.58;font-weight:540;color:#f2f7f4}
+.author-list a{font-weight:620;color:#f7fbf8;transition:color .18s}
+.author-list a:hover{color:#9be8cb}
+.author-list sup,.affiliation-list sup,.author-notes sup{font-size:.70em;color:#9be8cb;font-weight:600;margin-left:1px}
+.affiliation-list sup,.author-notes sup{margin-left:0;margin-right:2px}
+.affiliation-list{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 18px;margin-top:8px;font-size:13px;color:rgba(214,228,221,.86)}
+.author-notes{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 16px;margin-top:5px;font-size:11.5px;color:rgba(196,214,205,.72)}
 
 .hero-description{font-size:14.5px;line-height:1.72;color:rgba(218,231,224,.84);max-width:830px;margin:18px auto 30px;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.48)}
 .hero-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
@@ -334,7 +337,10 @@ h2{font:500 38px/1.14 var(--serif);letter-spacing:-.022em;margin:0}
   .hero-eyebrow>span{width:22px}
   .hero-mark{font-size:clamp(2.85rem,13vw,4.2rem)}
   .paper-title{font-size:clamp(1.08rem,4.6vw,1.35rem);line-height:1.45;margin-top:18px;text-wrap:balance}
-  .author-line{font-size:13px;gap:9px;margin-top:16px}
+  .author-block{margin-top:16px}
+  .author-list{font-size:13px;gap:3px 12px}
+  .affiliation-list{font-size:11.5px;gap:3px 12px}
+  .author-notes{font-size:10.5px;gap:3px 12px}
   .hero-description{font-size:13.5px;line-height:1.68;max-width:348px;margin:16px auto 24px}
   .desktop-break{display:none}
   .hero-actions{gap:9px}

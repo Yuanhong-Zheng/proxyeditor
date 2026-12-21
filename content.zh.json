@@ -1,8 +1,8 @@
 {
   "title": "ProxyEditor：基于编辑局部可执行三维代理的任务无关视频编辑",
   "short_title": "ProxyEditor",
-  "author": "Yuanhong Zheng",
-  "affiliation": "北京大学",
+  "author": "Yuanhong Zheng 等",
+  "affiliation": "PKU · Kling AI Research · HKUST (GZ) · HKU · CASIA",
   "canonical": "https://yuanhong-zheng.github.io/proxyeditor/",
   "repository": "https://github.com/Yuanhong-Zheng/proxyeditor",
   "huggingface": "https://huggingface.co/zyh200727/ProxyEditor",

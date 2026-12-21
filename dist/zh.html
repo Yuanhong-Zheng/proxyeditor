@@ -17,13 +17,22 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies">
   <meta name="citation_author" content="Zheng, Yuanhong">
-  <meta name="citation_publication_date" content="2026/12/07">
+  <meta name="citation_author" content="Xia, Boyang">
+  <meta name="citation_author" content="Wang, Rui">
+  <meta name="citation_author" content="An, Ruichuan">
+  <meta name="citation_author" content="Li, Jungang">
+  <meta name="citation_author" content="Li, Shujie">
+  <meta name="citation_author" content="Zhang, Yifan">
+  <meta name="citation_author" content="Qian, Siyi">
+  <meta name="citation_author" content="Zhang, Yuanxing">
+  <meta name="citation_author" content="Zhang, Wentao">
+  <meta name="citation_publication_date" content="2026/12">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=759908f61dcd">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=b3082759e78b">
+  <link rel="stylesheet" href="styles.css?v=37e70a10d228">
   <script type="application/json" id="ui-copy">{"play": "播放", "pause": "暂停", "loading": "加载中…", "playAll": "播放全部五路视频", "pauseAll": "暂停全部五路视频", "timeUnit": "秒", "clipboardSuccess": "BibTeX 已复制到剪贴板", "clipboardError": "当前浏览器无法访问剪贴板"}</script>
-  <script src="app.js?v=f408acd797c9" defer></script>
+  <script src="app.js?v=e7055eb9fdaa" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#results">跳至视频对比</a>
@@ -49,7 +58,30 @@
           <span class="logo-lockup hero-mark" role="img" aria-label="ProxyEditor"><span class="logo-proxy" aria-hidden="true">Pr<span class="glyph-o" aria-hidden="true"><svg class="proxy-cube-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><polygon points="32.00,7.55 54.02,19.77 32.00,32.00 9.98,19.77" fill="currentColor" fill-opacity="0.22"/><polygon points="9.98,19.77 32.00,32.00 32.00,56.45 9.98,44.23" fill="currentColor" fill-opacity="0.07"/><path d="M 9.98,19.77 L 19.93,25.30 M 54.02,19.77 L 43.02,25.88 M 32.00,56.45 L 32.00,44.60" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.78"/><path d="M 27.45,8.52 Q 32.00,6.00 36.55,8.52 L 50.87,16.48 Q 55.42,19.00 55.42,24.20 L 55.42,39.80 Q 55.42,45.00 50.87,47.52 L 36.55,55.48 Q 32.00,58.00 27.45,55.48 L 13.13,47.52 Q 8.58,45.00 8.58,39.80 L 8.58,24.20 Q 8.58,19.00 13.13,16.48 Z" fill="none" stroke="currentColor" stroke-width="6.40" stroke-linejoin="round"/><path d="M 27.49,24.01 Q 25.43,22.97 25.43,25.28 L 25.43,38.72 Q 25.43,41.03 27.49,39.99 L 41.22,33.04 Q 43.28,32.00 41.22,30.96 Z" fill="var(--pe-o-node, #f0c475)"/></svg></span>xy</span><span class="logo-editor" aria-hidden="true">Editor</span></span>
           <span class="paper-title">基于编辑局部可执行三维代理的任务无关视频编辑</span>
         </h1>
-        <div class="author-line"><a href="https://github.com/Yuanhong-Zheng" target="_blank" rel="noopener">Yuanhong Zheng</a><span class="author-sep" aria-hidden="true">·</span><span>北京大学</span></div>
+        <div class="author-block">
+          <div class="author-list">
+            <a href="https://github.com/Yuanhong-Zheng" target="_blank" rel="noopener">Yuanhong Zheng<sup>1,2,*</sup></a>
+            <span>Boyang Xia<sup>2,*,♠</sup></span>
+            <span>Rui Wang<sup>2,*</sup></span>
+            <span>Ruichuan An<sup>1</sup></span>
+            <span>Jungang Li<sup>3</sup></span>
+          </div>
+          <div class="author-list">
+            <span>Shujie Li<sup>2,4</sup></span>
+            <span>Yifan Zhang<sup>5</sup></span>
+            <span>Siyi Qian<sup>1</sup></span>
+            <span>Yuanxing Zhang<sup>2,♠</sup></span>
+            <span>Wentao Zhang<sup>1,†</sup></span>
+          </div>
+          <div class="affiliation-list">
+            <span><sup>1</sup>PKU</span>
+            <span><sup>2</sup>Kling AI Research</span>
+            <span><sup>3</sup>HKUST (GZ)</span>
+            <span><sup>4</sup>HKU</span>
+            <span><sup>5</sup>CASIA</span>
+          </div>
+          <div class="author-notes"><span><sup>*</sup>共同一作</span><span><sup>♠</sup>项目负责人</span><span><sup>†</sup>通讯作者</span></div>
+        </div>
         <p class="hero-description">将开放世界时空规划与像素合成解耦。<br class="desktop-break"> 编辑局部代理编译器将三维代理合成成本降低 20 倍；仅在时序数据集 ProxyTemp-5K 上微调的量化版开源 MiniMax-H3 即可零样本泛化至推理、参考图与空间任务，并超越闭源商业编辑模型。</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#results">查看对比案例 <span aria-hidden="true">↓</span></a>
@@ -849,7 +881,7 @@
       </div>
 
       <div class="ablation-grid">
-        <div class="benchmark-table-wrap"><table class="benchmark-table"><caption>表 3. 同数据受控消融实验（OmniEdit-Bench，Gemini-3.1-Pro，0–5 分）。</caption><thead><tr><th scope="col">方法</th><th scope="col">综合</th><th scope="col">空间</th><th scope="col">时序</th><th scope="col">推理</th><th scope="col">参考</th><th scope="col">成本/条</th></tr></thead><tbody><tr class="group-row"><td colspan="7">(a) 2 × 2 适配消融</td></tr><tr data-ablation="ab-base"><th scope="row">H3-Open (Unadapted, No Proxy)</th><td>2.62</td><td>3.76</td><td>1.30</td><td>1.98</td><td>2.77</td><td>$0.00</td></tr><tr data-ablation="ab-tf"><th scope="row">H3-Open + Proxy (Training-Free)</th><td>2.77</td><td>3.66</td><td>1.92</td><td>1.98</td><td>3.07</td><td>$0.28</td></tr><tr data-ablation="ab-lora"><th scope="row">No-Proxy LoRA (ProxyTemp-5K)</th><td>3.03</td><td>3.95</td><td>2.12</td><td>2.18</td><td>3.04</td><td>$0.00</td></tr><tr class="ours-row" data-ablation="ab-ours"><th scope="row">ProxyEditor (LoRA + Proxy, Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr><tr class="group-row"><td colspan="7">(b) 代理建模范围与成本对比</td></tr><tr data-ablation="ab-fullscene"><th scope="row">Full-Scene 3D Proxy (Unconstrained)</th><td>3.37</td><td>4.07</td><td>2.60</td><td>2.33</td><td>3.58</td><td>$5.65</td></tr><tr class="ours-row" data-ablation="ab-editlocal"><th scope="row">Edit-Local 3D Proxy (Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr></tbody></table></div>
+        <div class="benchmark-table-wrap"><table class="benchmark-table"><caption>表 2. 同数据受控消融实验（OmniEdit-Bench，Gemini-3.1-Pro，0–5 分）。</caption><thead><tr><th scope="col">方法</th><th scope="col">综合</th><th scope="col">空间</th><th scope="col">时序</th><th scope="col">推理</th><th scope="col">参考</th><th scope="col">成本/条</th></tr></thead><tbody><tr class="group-row"><td colspan="7">(a) 2 × 2 适配消融</td></tr><tr data-ablation="ab-base"><th scope="row">H3-Open (Unadapted, No Proxy)</th><td>2.62</td><td>3.76</td><td>1.30</td><td>1.98</td><td>2.77</td><td>$0.00</td></tr><tr data-ablation="ab-tf"><th scope="row">H3-Open + Proxy (Training-Free)</th><td>2.77</td><td>3.66</td><td>1.92</td><td>1.98</td><td>3.07</td><td>$0.28</td></tr><tr data-ablation="ab-lora"><th scope="row">No-Proxy LoRA (ProxyTemp-5K)</th><td>3.03</td><td>3.95</td><td>2.12</td><td>2.18</td><td>3.04</td><td>$0.00</td></tr><tr class="ours-row" data-ablation="ab-ours"><th scope="row">ProxyEditor (LoRA + Proxy, Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr><tr class="group-row"><td colspan="7">(b) 代理建模范围与成本对比</td></tr><tr data-ablation="ab-fullscene"><th scope="row">Full-Scene 3D Proxy (Unconstrained)</th><td>3.37</td><td>4.07</td><td>2.60</td><td>2.33</td><td>3.58</td><td>$5.65</td></tr><tr class="ours-row" data-ablation="ab-editlocal"><th scope="row">Edit-Local 3D Proxy (Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr></tbody></table></div>
       </div>
 
       <aside class="release-note" aria-labelledby="release-title">
@@ -859,12 +891,12 @@
     </section>
 
     <section class="citation-section container">
-      <div><p class="eyebrow">参考文献</p><h2>引用本工作</h2><p>Yuanhong Zheng. <em>ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies.</em> 预印本，2026。</p></div>
+      <div><p class="eyebrow">参考文献</p><h2>引用本工作</h2><p>Yuanhong Zheng, Boyang Xia, Rui Wang, Ruichuan An, Jungang Li, Shujie Li, Yifan Zhang, Siyi Qian, Yuanxing Zhang, and Wentao Zhang. <em>ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies.</em> 预印本，2026。</p></div>
       <button type="button" class="button button-paper" id="copy-citation">复制 BibTeX <span aria-hidden="true">↗</span></button>
     </section>
   </main>
   <footer class="site-footer container">
-    <div><a class="footer-name" href="#top">ProxyEditor</a><p>Yuanhong Zheng · 北京大学</p></div>
+    <div><a class="footer-name" href="#top">ProxyEditor</a><p>Yuanhong Zheng 等 · PKU · Kling AI Research · HKUST (GZ) · HKU · CASIA</p></div>
     <div class="credits"><p>评测基准与视觉任务： <a href="https://arxiv.org/abs/2608.05049" target="_blank" rel="noopener">OmniEdit-Bench</a></p><p>开源视频基座模型： <a href="https://github.com/MiniMax-AI/MiniMax-H3" target="_blank" rel="noopener">MiniMax-H3</a>.</p></div>
     <a class="back-top" href="#top">返回顶部 ↑</a>
   </footer>
