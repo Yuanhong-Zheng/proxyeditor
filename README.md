@@ -154,8 +154,6 @@ scripts/
   run_stage2.py            # Stage 2 ComfyUI renderer CLI (single clip or batch JSONL -> <task_id>.mp4)
   run_end2end.py           # One-command Stage 1 -> Stage 2 pipeline
   run_curation.py          # Offline target-aligned curation CLI
-tests/
-  test_equivalence.py      # Equivalence, workflow, curation, and privacy tests
 project_page/              # Static bilingual project page & gallery assets (deployed via GitHub Pages)
 ```
 
