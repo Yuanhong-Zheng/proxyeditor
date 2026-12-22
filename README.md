@@ -58,6 +58,111 @@
   <em>Two-stage ProxyEditor architecture: (Stage 1) Edit-Local Proxy Compiler synthesizes minimal 3D proxies through plan–compile–verify–patch refinement; (Stage 2) Task-Agnostic Structural Flow Renderer adapts quantized open-weight MiniMax-H3 exclusively on ProxyTemp-5K and transfers zero-shot across unseen tracks.</em>
 </p>
 
+## Model Weights
+
+Stage 2 builds on the official quantized **MiniMax-H3** base model ([MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), ComfyUI INT8 release at [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)) paired with our trained rank-32 LoRA ([zyh200727/ProxyEditor](https://huggingface.co/zyh200727/ProxyEditor)):
+
+| Component | Official Source | ComfyUI Target Path | Size |
+| --- | --- | --- | :---: |
+| Base DiT (INT8) | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) | `models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors` | 19.5 GiB |
+| Text Encoder (Qwen3-VL-32B INT8) | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors) | `models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | 25.3 GiB |
+| Video VAE (FP16) | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_video_vae_fp16.safetensors) | `models/vae/minimax_h3_video_vae_fp16.safetensors` | 4.9 GiB |
+| Audio VAE (FP32) | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors) | `models/vae/minimax_h3_audio_vae_fp32.safetensors` | 0.6 GiB |
+| **ProxyEditor LoRA (Ours)** | [zyh200727/ProxyEditor](https://huggingface.co/zyh200727/ProxyEditor/blob/main/proxyeditor_minimax_h3_int8_lora.safetensors) | `models/loras/proxyeditor_minimax_h3_int8_lora.safetensors` | 592 MiB |
+
+Download all five files (plus optional official MiniMax-H3 prompt guides) directly into your ComfyUI `models/` directory:
+
+```bash
+python scripts/download_models.py --models-dir /path/to/ComfyUI/models --verify-sha256
+```
+
+## Quick Start
+
+### 1. Environment & ComfyUI Setup
+
+Requires Python 3.10+, `ffmpeg`/`ffprobe`, `node` (for Stage 1 JS syntax checks), headless Chromium via Playwright, and [ComfyUI](https://github.com/comfyanonymous/ComfyUI) with MiniMax-H3 support for Stage 2.
+
+```bash
+pip install -r requirements.txt
+playwright install --with-deps chromium
+
+# Install the ProxyEditor Early-Step Guider node into ComfyUI
+ln -s "$(pwd)/comfyui_nodes/proxyeditor_early_step" /path/to/ComfyUI/custom_nodes/proxyeditor_early_step
+```
+
+### 2. Stage 1 — Edit-Local 3D Proxy Compiler (Test-Time)
+
+Compiles a minimal Three.js 3D proxy strictly from `(source_video, editing_instruction)` (plus optional `--reference` image/video), verifies WebGL scope/chroma/motion/gaze guardrails, and patches deterministically. Supports `openai`, `anthropic`, and `gemini` via standard environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`).
+
+```bash
+export OPENAI_API_KEY="..."
+python scripts/run_stage1.py \
+  --source input.mp4 \
+  --instruction "Delay the girl raising her hand by two seconds." \
+  --output runs/stage1_demo \
+  --provider openai --model gpt-5.2
+```
+
+### 3. Stage 2 — Structural Flow Rendering (Early-Step `k=5/20`)
+
+With ComfyUI running (e.g. `http://127.0.0.1:8188`), enhance the MiniMax-H3 Ref2VA prompt (via `GEMINI_API_KEY`, or pass `--prompt-file` / `--skip-enhance`) and render the final video with early-step proxy conditioning (`keep_steps=5`, shifted Euler `shift=12.0/3.0`, exact 20-step `ManualSigmas`):
+
+```bash
+export GEMINI_API_KEY="..."
+python scripts/run_stage2.py \
+  --source input.mp4 \
+  --proxy runs/stage1_demo/cases/case_0001/attempt_01/review_01/candidate.mp4 \
+  --plan-json runs/stage1_demo/cases/case_0001/attempt_01/scene/edit_plan.json \
+  --instruction "Delay the girl raising her hand by two seconds." \
+  --output runs/stage2_demo/edited.mp4 \
+  --comfy-url http://127.0.0.1:8188
+```
+
+Or run Stage 1 → Prompt Enhancement → Stage 2 in one command:
+
+```bash
+python scripts/run_end2end.py \
+  --source input.mp4 \
+  --instruction "Delay the girl raising her hand by two seconds." \
+  --output-dir runs/e2e_demo \
+  --provider openai --model gpt-5.2 \
+  --comfy-url http://127.0.0.1:8188
+```
+
+### 4. Offline Target-Aligned Data Curation
+
+Our training curation pipeline (Appendix B.3) differs from test-time Stage 1 inference: Stage A compiles target-aligned 3D proxies from paired `(V_src, V_tgt, c)` (`inference=False`) for faithful geometric supervision, Stage B pairs structural prompts strictly from target-free `(V_src, P, c)` (never exposing `V_tgt`), and Stage C enforces `17n+5` framing and Union-Find hash-grouped zero-leakage train/val splits. *No training datasets or ProxyTemp-5K videos are distributed in this repository.*
+
+```bash
+python scripts/run_curation.py \
+  --pairs-jsonl your_pairs.jsonl \
+  --output-dir runs/curated \
+  --provider openai --model gpt-5.2 \
+  --workers 4
+```
+
+### 5. Evaluation
+
+For OmniEdit-Bench evaluation (690 visual tasks across Spatial, Temporal, Reasoning, and Reference tracks, scored on a `0–5` scale with Gemini-3.1-Pro), batch-render predictions as `<task_id>.mp4` via `python scripts/run_stage2.py --input-jsonl tasks.jsonl --output-dir preds/` and run the official OmniEdit-Bench evaluator.
+
+## Repository Structure
+
+```text
+proxyeditor/
+  engine/       # Headless Playwright Three.js renderer, WebGL scope audit, 17n+5 video checks
+  compiler/     # Stage 1 Edit-Local Proxy Compiler (prompts, guardrails, diff-patch controller, multi-provider VLM client)
+  stage2/       # MiniMax-H3 Ref2VA structural prompt enhancer, ComfyUI workflow builder, video export
+  curation/     # Offline target-aligned proxy compilation, target-free prompt pairing, hash-grouped leak-free split
+comfyui_nodes/
+  proxyeditor_early_step/  # ComfyUI custom nodes (ProxyEditorEarlyStepGuider & ProxyEditorSamplingAudit)
+scripts/
+  download_models.py       # Verified downloader for Comfy-Org/MiniMax-H3 base weights & ProxyEditor LoRA
+  run_stage1.py            # Stage 1 test-time proxy compiler CLI (single clip or batch JSONL)
+  run_stage2.py            # Stage 2 ComfyUI renderer CLI (single clip or batch JSONL -> <task_id>.mp4)
+  run_end2end.py           # One-command Stage 1 -> Stage 2 pipeline
+  run_curation.py          # Offline target-aligned curation CLI
+```
+
 ## Main Results on OmniEdit-Bench
 
 Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temporal `200`, Reasoning `50`, Reference `200`; `0–5` scale, Gemini-3.1-Pro). **Bold** and <u>underline</u> denote the best and second-best scores.
@@ -103,7 +208,7 @@ Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temp
 - [x] Interactive bilingual project page & OmniEdit-Bench results
 - [x] arXiv preprint ([arXiv:2612.10888](https://arxiv.org/abs/2612.10888))
 - [x] Trained structural renderer LoRA weights on [**Hugging Face**](https://huggingface.co/zyh200727/ProxyEditor)
-- [ ] Stage 1 Edit-Local Proxy Compiler & Stage 2 inference code
+- [x] Stage 1 Edit-Local Proxy Compiler, Stage 2 inference, and offline data curation code
 
 ## Citation
 
