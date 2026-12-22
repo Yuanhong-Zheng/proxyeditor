@@ -60,17 +60,10 @@
 
 ## Model Weights
 
-Stage 2 builds on the official quantized **MiniMax-H3** base model ([MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), ComfyUI INT8 release at [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)) paired with our trained rank-32 LoRA ([zyh200727/ProxyEditor](https://huggingface.co/zyh200727/ProxyEditor)):
+- **Base Model:** Official quantized **MiniMax-H3** ([MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), ComfyUI INT8 release at [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)) — Ref2VA INT8 DiT, Qwen3-VL-32B INT8 text encoder, and Video/Audio VAEs.
+- **ProxyEditor LoRA:** Trained rank-32 adapter at [zyh200727/ProxyEditor](https://huggingface.co/zyh200727/ProxyEditor) (`proxyeditor_minimax_h3_int8_lora.safetensors`).
 
-| Component | Official Source | ComfyUI Target Path | Size |
-| --- | --- | --- | :---: |
-| Base DiT (INT8) | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) | `models/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors` | 19.5 GiB |
-| Text Encoder (Qwen3-VL-32B INT8) | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors) | `models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | 25.3 GiB |
-| Video VAE (FP16) | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_video_vae_fp16.safetensors) | `models/vae/minimax_h3_video_vae_fp16.safetensors` | 4.9 GiB |
-| Audio VAE (FP32) | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors) | `models/vae/minimax_h3_audio_vae_fp32.safetensors` | 0.6 GiB |
-| **ProxyEditor LoRA (Ours)** | [zyh200727/ProxyEditor](https://huggingface.co/zyh200727/ProxyEditor/blob/main/proxyeditor_minimax_h3_int8_lora.safetensors) | `models/loras/proxyeditor_minimax_h3_int8_lora.safetensors` | 592 MiB |
-
-Download all five files (plus optional official MiniMax-H3 prompt guides) directly into your ComfyUI `models/` directory:
+Download and SHA256-verify all required weights directly into your ComfyUI `models/` directory:
 
 ```bash
 python scripts/download_models.py --models-dir /path/to/ComfyUI/models --verify-sha256
