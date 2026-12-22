@@ -887,11 +887,6 @@
       <div class="ablation-grid">
         <div class="benchmark-table-wrap"><table class="benchmark-table"><caption>Table 2. Controlled identical-data ablations on OmniEdit-Bench (0–5 scale, Gemini-3.1-Pro).</caption><thead><tr><th scope="col">Method</th><th scope="col">Overall</th><th scope="col">Spatial</th><th scope="col">Temporal</th><th scope="col">Reasoning</th><th scope="col">Reference</th><th scope="col">$/Clip</th></tr></thead><tbody><tr class="group-row"><td colspan="7">(a) 2 × 2 Adaptation</td></tr><tr data-ablation="ab-base"><th scope="row">H3-Open (Unadapted, No Proxy)</th><td>2.62</td><td>3.76</td><td>1.30</td><td>1.98</td><td>2.77</td><td>$0.00</td></tr><tr data-ablation="ab-tf"><th scope="row">H3-Open + Proxy (Training-Free)</th><td>2.77</td><td>3.66</td><td>1.92</td><td>1.98</td><td>3.07</td><td>$0.28</td></tr><tr data-ablation="ab-lora"><th scope="row">No-Proxy LoRA (ProxyTemp-5K)</th><td>3.03</td><td>3.95</td><td>2.12</td><td>2.18</td><td>3.04</td><td>$0.00</td></tr><tr class="ours-row" data-ablation="ab-ours"><th scope="row">ProxyEditor (LoRA + Proxy, Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr><tr class="group-row"><td colspan="7">(b) Proxy Scope &amp; Synthesis Cost</td></tr><tr data-ablation="ab-fullscene"><th scope="row">Full-Scene 3D Proxy (Unconstrained)</th><td>3.37</td><td>4.07</td><td>2.60</td><td>2.33</td><td>3.58</td><td>$5.65</td></tr><tr class="ours-row" data-ablation="ab-editlocal"><th scope="row">Edit-Local 3D Proxy (Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr></tbody></table></div>
       </div>
-
-      <aside class="release-note" aria-labelledby="release-title">
-        <div><p class="eyebrow">CODE &amp; CHECKPOINTS</p><h3 id="release-title">ProxyEditor Open Release</h3><p>Trained MiniMax-H3 structural renderer weights are available on <a href="https://huggingface.co/zyh200727/ProxyEditor" target="_blank" rel="noopener">Hugging Face</a>; Edit-Local Proxy Compiler and inference code will be released on <a href="https://github.com/Yuanhong-Zheng/proxyeditor" target="_blank" rel="noopener">GitHub</a>.</p></div>
-        <span class="release-status"><i aria-hidden="true"></i>Weights live · Code soon</span>
-      </aside>
     </section>
 
     <section class="citation-section container">

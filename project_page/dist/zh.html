@@ -887,11 +887,6 @@
       <div class="ablation-grid">
         <div class="benchmark-table-wrap"><table class="benchmark-table"><caption>表 2. 同数据受控消融实验（OmniEdit-Bench，Gemini-3.1-Pro，0–5 分）。</caption><thead><tr><th scope="col">方法</th><th scope="col">综合</th><th scope="col">空间</th><th scope="col">时序</th><th scope="col">推理</th><th scope="col">参考</th><th scope="col">成本/条</th></tr></thead><tbody><tr class="group-row"><td colspan="7">(a) 2 × 2 适配消融</td></tr><tr data-ablation="ab-base"><th scope="row">H3-Open (Unadapted, No Proxy)</th><td>2.62</td><td>3.76</td><td>1.30</td><td>1.98</td><td>2.77</td><td>$0.00</td></tr><tr data-ablation="ab-tf"><th scope="row">H3-Open + Proxy (Training-Free)</th><td>2.77</td><td>3.66</td><td>1.92</td><td>1.98</td><td>3.07</td><td>$0.28</td></tr><tr data-ablation="ab-lora"><th scope="row">No-Proxy LoRA (ProxyTemp-5K)</th><td>3.03</td><td>3.95</td><td>2.12</td><td>2.18</td><td>3.04</td><td>$0.00</td></tr><tr class="ours-row" data-ablation="ab-ours"><th scope="row">ProxyEditor (LoRA + Proxy, Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr><tr class="group-row"><td colspan="7">(b) 代理建模范围与成本对比</td></tr><tr data-ablation="ab-fullscene"><th scope="row">Full-Scene 3D Proxy (Unconstrained)</th><td>3.37</td><td>4.07</td><td>2.60</td><td>2.33</td><td>3.58</td><td>$5.65</td></tr><tr class="ours-row" data-ablation="ab-editlocal"><th scope="row">Edit-Local 3D Proxy (Ours)</th><td>3.34</td><td>4.03</td><td>2.51</td><td>2.88</td><td>3.47</td><td>$0.28</td></tr></tbody></table></div>
       </div>
-
-      <aside class="release-note" aria-labelledby="release-title">
-        <div><p class="eyebrow">代码与权重发布</p><h3 id="release-title">ProxyEditor 开源发布</h3><p>训练好的 MiniMax-H3 结构渲染器权重已在 <a href="https://huggingface.co/zyh200727/ProxyEditor" target="_blank" rel="noopener">Hugging Face</a> 公开；编辑局部代理编译器与推理代码将在 <a href="https://github.com/Yuanhong-Zheng/proxyeditor" target="_blank" rel="noopener">GitHub</a> 开源发布。</p></div>
-        <span class="release-status"><i aria-hidden="true"></i>权重已开源 · 代码即将发布</span>
-      </aside>
     </section>
 
     <section class="citation-section container">
