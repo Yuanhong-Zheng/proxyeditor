@@ -536,12 +536,12 @@ class ClaudeCodeRuntime:
         ]
         env = dict(
             os.environ,
-            CLAUDE_CONFIG_DIR=str(config_dir),
             DISABLE_AUTO_COMPACT="1",
             CLAUDE_CODE_MAX_OUTPUT_TOKENS=str(max_output_tokens),
         )
         env.pop("MAX_THINKING_TOKENS", None)
         if self.api_key:
+            env["CLAUDE_CONFIG_DIR"] = str(config_dir)
             env["ANTHROPIC_API_KEY"] = self.api_key
         if self.base_url:
             env["ANTHROPIC_BASE_URL"] = self.base_url

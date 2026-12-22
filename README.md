@@ -23,24 +23,6 @@
 
 <h1 align="center">ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies</h1>
 
-<p align="center">
-  <a href="https://github.com/Yuanhong-Zheng">Yuanhong Zheng</a><sup>1,2,*</sup>,
-  Boyang Xia<sup>2,*,♠</sup>,
-  Rui Wang<sup>2,*</sup>,
-  Ruichuan An<sup>1</sup>,
-  Jungang Li<sup>3</sup>,<br>
-  Shujie Li<sup>2,4</sup>,
-  Yifan Zhang<sup>5</sup>,
-  Siyi Qian<sup>1</sup>,
-  Yuanxing Zhang<sup>2,♠</sup>,
-  Wentao Zhang<sup>1,†</sup>
-</p>
-
-<p align="center">
-  <sup>1</sup>PKU &nbsp;&nbsp; <sup>2</sup>Kling AI Research &nbsp;&nbsp; <sup>3</sup>HKUST (GZ) &nbsp;&nbsp; <sup>4</sup>HKU &nbsp;&nbsp; <sup>5</sup>CASIA<br>
-  <sub><sup>*</sup>Equal Contribution &nbsp;&nbsp; <sup>♠</sup>Project Lead &nbsp;&nbsp; <sup>†</sup>Corresponding Author</sub>
-</p>
-
 > **ProxyEditor** decouples open-world spatio-temporal planning from pixel synthesis via **edit-local executable 3D proxies**. Trained exclusively on single-track temporal edits (**ProxyTemp-5K**), a single rank-32 LoRA transfers **zero-shot** across Reasoning, Reference, and Spatial tracks on **OmniEdit-Bench**, surpassing closed-source commercial editors.
 
 <p align="center">
@@ -196,8 +178,8 @@ Enhance the prompt with **Gemini-3.1-Pro** (`gemini-3.1-pro-preview`, default) a
 export GEMINI_API_KEY="..."
 python scripts/run_stage2.py \
   --source input.mp4 \
-  --proxy runs/stage1_demo/cases/case_0001/attempt_01/review_01/candidate.mp4 \
-  --plan-json runs/stage1_demo/cases/case_0001/attempt_01/scene/edit_plan.json \
+  --proxy runs/stage1_demo/cases/case_0001/proxy.mp4 \
+  --plan-json runs/stage1_demo/cases/case_0001/scene/edit_plan.json \
   --instruction "Delay the girl raising her hand by two seconds." \
   --output runs/stage2_demo/edited.mp4 \
   --comfy-url http://127.0.0.1:8188

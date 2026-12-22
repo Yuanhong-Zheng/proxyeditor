@@ -28,6 +28,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
+import shutil
 import sys
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -139,11 +140,17 @@ def main(argv: list[str] | None = None) -> int:
             factory,
             inference=True,
         )
+        proxy_export = None
+        if result.get("status") == "passed" and result.get("video"):
+            dst = case_dir / "proxy.mp4"
+            shutil.copyfile(result["video"], dst)
+            proxy_export = str(dst)
         return dict(
             result,
             case_id=row["case_id"],
             source_video=row["source_video"],
             editing_instruction=row["original_prompt_en"],
+            proxy_video=proxy_export or result.get("video"),
             result_receipt=str(case_dir / "result.json"),
             plan_json=str(case_dir / "scene/edit_plan.json"),
         )

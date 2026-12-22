@@ -135,8 +135,8 @@ def main(argv: list[str] | None = None) -> int:
                 "track": row["track"],
                 "category_key": row["category_key"],
                 "editing_instruction": args.instruction,
-                "source_path": src_meta["source_video"],
-                "source_audio_present": bool(src_meta.get("raw_has_audio")),
+                "source_path": src_meta["condition_path"],
+                "source_audio_present": bool(src_meta.get("condition_has_audio", False)),
                 "reference_path": row["reference"],
                 "reference_kind": ref_kind,
                 "reference_audio_present": bool(

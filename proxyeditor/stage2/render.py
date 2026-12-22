@@ -160,9 +160,22 @@ def prepare_source_condition(
 
     fd, tmp_cond = tempfile.mkstemp(prefix=f".{raw_sha}_cond.", suffix=".mp4", dir=str(dest_dir))
     os.close(fd)
+    keep_audio = bool(info["has_audio"] and not time_compressed)
     try:
-        subprocess.run(
-            [
+        if keep_audio:
+            cmd = [
+                "ffmpeg", "-y", "-v", "error", "-nostdin", "-threads", "1",
+                "-i", str(vis_path), "-i", str(raw_source),
+                "-map", "0:v:0", "-map", "1:a:0?",
+                "-vf", cond_vf, "-filter_threads", "1",
+                "-af", "apad", "-shortest",
+                "-c:a", "aac", "-b:a", "192k", "-sn", "-dn",
+                "-c:v", "libx264", "-threads:v", "2", "-crf", "18", "-preset", "fast",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                tmp_cond,
+            ]
+        else:
+            cmd = [
                 "ffmpeg", "-y", "-v", "error", "-nostdin", "-threads", "1",
                 "-i", str(vis_path), "-map", "0:v:0",
                 "-vf", cond_vf, "-filter_threads", "1",
@@ -170,11 +183,9 @@ def prepare_source_condition(
                 "-c:v", "libx264", "-threads:v", "2", "-crf", "18", "-preset", "fast",
                 "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                 tmp_cond,
-            ],
-            check=True,
-            capture_output=True,
-            timeout=240,
-        )
+            ]
+        subprocess.run(cmd, check=True, capture_output=True, timeout=240)
+        cond_info = probe_video_stream(tmp_cond)
         os.replace(tmp_cond, cond_path)
     except BaseException:
         Path(tmp_cond).unlink(missing_ok=True)
@@ -187,6 +198,7 @@ def prepare_source_condition(
         "raw_height": info["height"],
         "raw_duration": dur,
         "raw_has_audio": info["has_audio"],
+        "condition_has_audio": cond_info["has_audio"],
         "time_compressed": time_compressed,
         "active_rect": rect,
         "source_video": str(vis_path),

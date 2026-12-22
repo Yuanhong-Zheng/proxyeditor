@@ -4,7 +4,8 @@
 Single-clip example:
     python scripts/run_stage2.py \\
       --source examples/clip.mp4 \\
-      --proxy runs/demo_stage1/cases/case_0001/attempt_01/review_01/candidate.mp4 \\
+      --proxy runs/demo_stage1/cases/case_0001/proxy.mp4 \\
+      --plan-json runs/demo_stage1/cases/case_0001/scene/edit_plan.json \\
       --instruction "Delay the girl raising her hand by two seconds." \\
       --output runs/demo_stage2/edited.mp4 \\
       --comfy-url http://127.0.0.1:8188
@@ -75,8 +76,8 @@ def _resolve_prompt(item: dict, src_meta: dict, args) -> tuple[str, dict | None]
         "track": item.get("track", "general"),
         "category_key": item.get("category_key", item.get("track", "general")),
         "editing_instruction": item["editing_instruction"],
-        "source_path": src_meta["source_video"],
-        "source_audio_present": bool(src_meta.get("raw_has_audio")),
+        "source_path": src_meta["condition_path"],
+        "source_audio_present": bool(src_meta.get("condition_has_audio", False)),
         "reference_path": ref_path,
         "reference_kind": ref_kind,
         "reference_audio_present": bool(ref_path and ref_kind == "video" and has_audio_stream(ref_path)),

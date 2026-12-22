@@ -977,7 +977,7 @@ def _write_scene_seed(scene, settings, case, runtime, geometry):
 
 def _verify_staged_scene(media, identity):
     if any(media.prepared[key] != value for key, value in identity.items()):
-        raise ValueError("Existing staged inputs belong to another frozen cohort")
+        raise ValueError("Existing staged inputs do not match the current case")
     trusted = {"vendor/stage_runtime.js": identity["stage_runtime_sha256"],
                **{f"vendor/{name}": sha256 for name, sha256 in identity["geometry_sha256"].items()}}
     if any(media.prepared["fixed"].get(name) != sha256 for name, sha256 in trusted.items()):
