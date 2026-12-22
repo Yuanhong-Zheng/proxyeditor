@@ -148,25 +148,6 @@ python scripts/run_curation.py \
 
 Batch-render `<task_id>.mp4` predictions with `python scripts/run_stage2.py --input-jsonl tasks.jsonl --output-dir preds/` and evaluate with the official OmniEdit-Bench evaluator.
 
-## Repository Structure
-
-```text
-proxyeditor/
-  engine/       # Headless Three.js renderer, scope audit, and video checks
-  compiler/     # Stage 1 Edit-Local Proxy Compiler and VLM clients
-  stage2/       # Prompt enhancer, ComfyUI workflow builder, and video export
-  curation/     # Offline target-aligned proxy compilation and split utilities
-comfyui_nodes/
-  proxyeditor_early_step/  # ComfyUI early-step guider and audit nodes
-scripts/
-  download_models.py       # Download MiniMax-H3 base weights and LoRA
-  run_stage1.py            # Stage 1 proxy compiler CLI
-  run_stage2.py            # Stage 2 ComfyUI renderer CLI
-  run_end2end.py           # End-to-end Stage 1 -> Stage 2 CLI
-  run_curation.py          # Offline data curation CLI
-project_page/              # Static bilingual project page (GitHub Pages)
-```
-
 ## Main Results on OmniEdit-Bench
 
 Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temporal `200`, Reasoning `50`, Reference `200`; `0–5` scale, Gemini-3.1-Pro). **Bold** and <u>underline</u> denote the best and second-best scores.
