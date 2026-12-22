@@ -108,7 +108,7 @@ python scripts/run_stage1.py \
 
 ### 3. Stage 2 — Structural Flow Rendering
 
-Enhance the prompt with **Gemini-3.1-Pro** (`gemini-3.1-pro-preview`, default) and render via ComfyUI with early-step proxy conditioning (`keep_steps=5/20`; pass `--prompt-file` or `--skip-enhance` to skip enhancement):
+Enhance the prompt with **Gemini-3.1-Pro** (`gemini-3.1-pro-preview`, default) and render via ComfyUI with early-step proxy conditioning (`keep_steps=5`; pass `--prompt-file` or `--skip-enhance` to skip enhancement):
 
 ```bash
 export GEMINI_API_KEY="..."

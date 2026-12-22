@@ -194,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--comfy-url", default="http://127.0.0.1:8188", help="Running ComfyUI server URL.")
     parser.add_argument("--comfy-input-dir", type=Path, default=None, help="Optional local ComfyUI input/ dir for zero-copy staging.")
     parser.add_argument("--comfy-output-dir", type=Path, default=None, help="Optional local ComfyUI output/ dir.")
-    parser.add_argument("--keep-steps", type=int, default=5, help="Early-step proxy conditioning steps (default: 5 of 20).")
+    parser.add_argument("--keep-steps", type=int, default=5, help="Early-step proxy conditioning steps (default: 5).")
     parser.add_argument("--seed", type=int, default=42, help="Sampling noise seed.")
     parser.add_argument("--lora-name", default=DEFAULT_LORA, help="LoRA filename inside ComfyUI/models/loras/.")
     parser.add_argument("--no-lora", action="store_true", help="Run early-step proxy workflow without LoRA.")

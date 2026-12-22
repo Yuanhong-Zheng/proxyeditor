@@ -1,6 +1,6 @@
 """ComfyUI custom nodes for ProxyEditor early-step structural proxy conditioning.
 
-During the first ``keep_steps`` Euler steps (default 5 of 20), the denoiser attends
+During the first ``keep_steps`` Euler steps (default: 5), the denoiser attends
 to the full conditioning set (persistent source + optional reference assets + silent
 3D proxy). For the remaining steps, the appended silent proxy is dropped while all
 persistent references and their latents remain bit-identical.
