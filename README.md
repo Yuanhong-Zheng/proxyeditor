@@ -97,7 +97,7 @@ Click any preview to watch the edited video or its 3D proxy. Visit the **[Projec
 
 ## 🚀 Main Results & Scaling
 
-Evaluated across all **690 visual tasks** on OmniEdit-Bench (Spatial `240`, Temporal `200`, Reasoning `50`, Reference `200`; `0–5` scale, Gemini-3.1-Pro). **Bold** and <u>underline</u> denote the best and second-best scores.
+Evaluated across all **690 visual tasks** on [OmniEdit-Bench](https://huggingface.co/datasets/OmniEdit-Bench/OmniEdit-Bench) (Spatial `240`, Temporal `200`, Reasoning `50`, Reference `200`; `0–5` scale, Gemini-3.1-Pro). **Bold** and <u>underline</u> denote the best and second-best scores.
 
 <table>
   <thead>
@@ -228,7 +228,7 @@ python scripts/run_curation.py \
 
 ### 5. Evaluation
 
-Batch-render `<task_id>.mp4` predictions with `python scripts/run_stage2.py --input-jsonl tasks.jsonl --output-dir preds/` and evaluate with the official OmniEdit-Bench evaluator.
+Batch-render `<task_id>.mp4` predictions with `python scripts/run_stage2.py --input-jsonl tasks.jsonl --output-dir preds/` and evaluate with the official [OmniEdit-Bench](https://huggingface.co/datasets/OmniEdit-Bench/OmniEdit-Bench) evaluator ([Project Page](https://omniedit-bench.github.io) · [Paper](https://arxiv.org/abs/2608.05049)).
 
 ## ✒️ Citation
 
