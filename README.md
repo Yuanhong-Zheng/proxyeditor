@@ -71,21 +71,19 @@ python scripts/download_models.py --models-dir /path/to/ComfyUI/models --verify-
 
 ## Quick Start
 
-### 1. Environment & ComfyUI Setup
+### 1. Installation
 
-Requires Python 3.10+, `ffmpeg`/`ffprobe`, `node` (for Stage 1 JS syntax checks), headless Chromium via Playwright, and [ComfyUI](https://github.com/comfyanonymous/ComfyUI) with MiniMax-H3 support for Stage 2.
+Requires Python 3.10+, `ffmpeg`, `node`, Playwright Chromium, and [ComfyUI](https://github.com/comfyanonymous/ComfyUI) (with MiniMax-H3 support).
 
 ```bash
 pip install -r requirements.txt
 playwright install --with-deps chromium
-
-# Install the ProxyEditor Early-Step Guider node into ComfyUI
 ln -s "$(pwd)/comfyui_nodes/proxyeditor_early_step" /path/to/ComfyUI/custom_nodes/proxyeditor_early_step
 ```
 
-### 2. Stage 1 — Edit-Local 3D Proxy Compiler (Test-Time)
+### 2. Stage 1 — Edit-Local 3D Proxy Compiler
 
-Compiles a minimal Three.js 3D proxy strictly from `(source_video, editing_instruction)` (plus optional `--reference` image/video), verifies WebGL scope/chroma/motion/gaze guardrails, and patches deterministically. Supports `openai`, `anthropic`, and `gemini` via standard environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`).
+Compile an edit-local 3D proxy from a source video and editing instruction (plus optional `--reference`; supports `openai`, `anthropic`, and `gemini`):
 
 ```bash
 export OPENAI_API_KEY="..."
@@ -96,9 +94,9 @@ python scripts/run_stage1.py \
   --provider openai --model gpt-5.2
 ```
 
-### 3. Stage 2 — Structural Flow Rendering (Early-Step `k=5/20`)
+### 3. Stage 2 — Structural Flow Rendering
 
-With ComfyUI running (e.g. `http://127.0.0.1:8188`), enhance the MiniMax-H3 Ref2VA prompt (via `GEMINI_API_KEY`, or pass `--prompt-file` / `--skip-enhance`) and render the final video with early-step proxy conditioning (`keep_steps=5`, shifted Euler `shift=12.0/3.0`, exact 20-step `ManualSigmas`):
+Render the edited video through a running ComfyUI server using early-step proxy conditioning (`keep_steps=5/20`; set `GEMINI_API_KEY` for prompt enhancement, or pass `--prompt-file` / `--skip-enhance`):
 
 ```bash
 export GEMINI_API_KEY="..."
@@ -111,7 +109,7 @@ python scripts/run_stage2.py \
   --comfy-url http://127.0.0.1:8188
 ```
 
-Or run Stage 1 → Prompt Enhancement → Stage 2 in one command:
+Or run Stage 1 and Stage 2 together:
 
 ```bash
 python scripts/run_end2end.py \
@@ -122,9 +120,9 @@ python scripts/run_end2end.py \
   --comfy-url http://127.0.0.1:8188
 ```
 
-### 4. Offline Target-Aligned Data Curation
+### 4. Offline Data Curation
 
-Our training curation pipeline (Appendix B.3) differs from test-time Stage 1 inference: Stage A compiles target-aligned 3D proxies from paired `(V_src, V_tgt, c)` (`inference=False`) for faithful geometric supervision, Stage B pairs structural prompts strictly from target-free `(V_src, P, c)` (never exposing `V_tgt`), and Stage C enforces `17n+5` framing and Union-Find hash-grouped zero-leakage train/val splits. *No training datasets or ProxyTemp-5K videos are distributed in this repository.*
+Generate target-aligned 3D proxies, target-free structural prompts, and leak-free train/val splits from your own paired `(source, target, instruction)` videos (*no training data is included*):
 
 ```bash
 python scripts/run_curation.py \
@@ -136,25 +134,25 @@ python scripts/run_curation.py \
 
 ### 5. Evaluation
 
-For OmniEdit-Bench evaluation (690 visual tasks across Spatial, Temporal, Reasoning, and Reference tracks, scored on a `0–5` scale with Gemini-3.1-Pro), batch-render predictions as `<task_id>.mp4` via `python scripts/run_stage2.py --input-jsonl tasks.jsonl --output-dir preds/` and run the official OmniEdit-Bench evaluator.
+Batch-render `<task_id>.mp4` predictions with `python scripts/run_stage2.py --input-jsonl tasks.jsonl --output-dir preds/` and evaluate with the official OmniEdit-Bench evaluator.
 
 ## Repository Structure
 
 ```text
 proxyeditor/
-  engine/       # Headless Playwright Three.js renderer, WebGL scope audit, 17n+5 video checks
-  compiler/     # Stage 1 Edit-Local Proxy Compiler (prompts, guardrails, diff-patch controller, multi-provider VLM client)
-  stage2/       # MiniMax-H3 Ref2VA structural prompt enhancer, ComfyUI workflow builder, video export
-  curation/     # Offline target-aligned proxy compilation, target-free prompt pairing, hash-grouped leak-free split
+  engine/       # Headless Three.js renderer, scope audit, and video checks
+  compiler/     # Stage 1 Edit-Local Proxy Compiler and VLM clients
+  stage2/       # Prompt enhancer, ComfyUI workflow builder, and video export
+  curation/     # Offline target-aligned proxy compilation and split utilities
 comfyui_nodes/
-  proxyeditor_early_step/  # ComfyUI custom nodes (ProxyEditorEarlyStepGuider & ProxyEditorSamplingAudit)
+  proxyeditor_early_step/  # ComfyUI early-step guider and audit nodes
 scripts/
-  download_models.py       # Verified downloader for Comfy-Org/MiniMax-H3 base weights & ProxyEditor LoRA
-  run_stage1.py            # Stage 1 test-time proxy compiler CLI (single clip or batch JSONL)
-  run_stage2.py            # Stage 2 ComfyUI renderer CLI (single clip or batch JSONL -> <task_id>.mp4)
-  run_end2end.py           # One-command Stage 1 -> Stage 2 pipeline
-  run_curation.py          # Offline target-aligned curation CLI
-project_page/              # Static bilingual project page & gallery assets (deployed via GitHub Pages)
+  download_models.py       # Download MiniMax-H3 base weights and LoRA
+  run_stage1.py            # Stage 1 proxy compiler CLI
+  run_stage2.py            # Stage 2 ComfyUI renderer CLI
+  run_end2end.py           # End-to-end Stage 1 -> Stage 2 CLI
+  run_curation.py          # Offline data curation CLI
+project_page/              # Static bilingual project page (GitHub Pages)
 ```
 
 ## Main Results on OmniEdit-Bench
