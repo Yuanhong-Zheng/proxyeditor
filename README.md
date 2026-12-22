@@ -61,7 +61,7 @@
 ## Model Weights
 
 - **Base Model:** Official quantized **MiniMax-H3** ([MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), ComfyUI INT8 release at [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)) — Ref2VA INT8 DiT, Qwen3-VL-32B INT8 text encoder, and Video/Audio VAEs.
-- **ProxyEditor LoRA:** Trained rank-32 adapter at [zyh200727/ProxyEditor](https://huggingface.co/zyh200727/ProxyEditor) (`proxyeditor_minimax_h3_int8_lora.safetensors`).
+- **ProxyEditor LoRA:** Trained rank-32 adapter on [**Hugging Face**](https://huggingface.co/zyh200727/ProxyEditor) (`proxyeditor_minimax_h3_int8_lora.safetensors`).
 
 Download and SHA256-verify all required weights directly into your ComfyUI `models/` directory:
 
