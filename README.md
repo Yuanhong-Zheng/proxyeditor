@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="dist/assets/brand/proxyeditor-banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="dist/assets/brand/proxyeditor-banner-light.svg">
-    <img alt="ProxyEditor" src="dist/assets/brand/proxyeditor-banner-light.svg" width="64%">
+    <source media="(prefers-color-scheme: dark)" srcset="project_page/dist/assets/brand/proxyeditor-banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="project_page/dist/assets/brand/proxyeditor-banner-light.svg">
+    <img alt="ProxyEditor" src="project_page/dist/assets/brand/proxyeditor-banner-light.svg" width="64%">
   </picture>
 </p>
 
@@ -41,8 +41,8 @@
 > **ProxyEditor** decouples open-world spatio-temporal planning from pixel synthesis via **edit-local executable 3D proxies**. A structured Stage 1 *Edit-Local Proxy Compiler* synthesizes minimal structural-delta 3D proxies at **20× lower cost** than full-scene reconstruction, while a Stage 2 structural flow renderer trained exclusively on **ProxyTemp-5K** transfers zero-shot across Reasoning, Reference, and Spatial tracks on **OmniEdit-Bench**, surpassing closed-source commercial editors.
 
 <p align="center">
-  <a href="dist/assets/teaser.pdf">
-    <img src="dist/assets/teaser.webp" alt="ProxyEditor teaser overview" width="98%">
+  <a href="project_page/dist/assets/teaser.pdf">
+    <img src="project_page/dist/assets/teaser.webp" alt="ProxyEditor teaser overview" width="98%">
   </a>
 </p>
 <p align="center">
@@ -52,7 +52,7 @@
 ## Method Architecture
 
 <p align="center">
-  <img src="dist/assets/method-overview.webp" alt="ProxyEditor architecture overview" width="98%">
+  <img src="project_page/dist/assets/method-overview.webp" alt="ProxyEditor architecture overview" width="98%">
 </p>
 <p align="center">
   <em>Two-stage ProxyEditor architecture: (Stage 1) Edit-Local Proxy Compiler synthesizes minimal 3D proxies through plan–compile–verify–patch refinement; (Stage 2) Task-Agnostic Structural Flow Renderer adapts quantized open-weight MiniMax-H3 exclusively on ProxyTemp-5K and transfers zero-shot across unseen tracks.</em>
@@ -154,6 +154,9 @@ scripts/
   run_stage2.py            # Stage 2 ComfyUI renderer CLI (single clip or batch JSONL -> <task_id>.mp4)
   run_end2end.py           # One-command Stage 1 -> Stage 2 pipeline
   run_curation.py          # Offline target-aligned curation CLI
+tests/
+  test_equivalence.py      # Equivalence, workflow, curation, and privacy tests
+project_page/              # Static bilingual project page & gallery assets (deployed via GitHub Pages)
 ```
 
 ## Main Results on OmniEdit-Bench

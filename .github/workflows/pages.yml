@@ -23,13 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build static gallery
-        run: python3 scripts/build_page.py
+        run: python3 project_page/scripts/build_page.py
       - name: Check page and published media
-        run: python3 scripts/check_site.py
+        run: python3 project_page/scripts/check_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: project_page/dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
