@@ -6,7 +6,7 @@ Example:
       --source examples/clip.mp4 \\
       --instruction "Delay the girl raising her hand by two seconds." \\
       --output-dir runs/demo_e2e \\
-      --provider openai --model gpt-5.2 \\
+      --runtime codex --model kimi-k3.1-pro \\
       --comfy-url http://127.0.0.1:8188
 """
 
@@ -55,18 +55,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--case-id", default="demo_0001", help="Identifier for this editing run.")
     parser.add_argument("--output-dir", type=Path, required=True, help="Output directory for all stages.")
 
-    # Stage 1 VLM options
-    parser.add_argument("--provider", choices=("openai", "anthropic", "gemini"), default="openai")
-    parser.add_argument("--model", default=None, help="Stage 1 VLM model.")
-    parser.add_argument("--api-key", default=None, help="Stage 1 VLM API key.")
-    parser.add_argument("--base-url", default=None, help="Optional Stage 1 VLM base URL.")
+    # Stage 1 coding-agent runtime options
+    parser.add_argument(
+        "--runtime", "--provider", dest="runtime",
+        choices=("codex", "claude-code", "openai", "anthropic", "gemini"),
+        default="codex",
+    )
+    parser.add_argument("--model", default=None, help="Stage 1 model (default: kimi-k3.1-pro for codex, claude-opus-5-5 for claude-code).")
+    parser.add_argument("--api-key", default=None, help="Stage 1 API key.")
+    parser.add_argument("--base-url", default=None, help="Optional Stage 1 base URL.")
+    parser.add_argument("--effort", default=None, help="Reasoning effort (default: high for codex, medium for claude-code).")
 
     # Stage 1.5 prompt enhancer options
-    parser.add_argument("--enhancer-model", default=None, help="Gemini model for Stage 1.5 enhancement.")
+    parser.add_argument("--enhancer-model", default="gemini-3.1-pro-preview", help="Gemini model for prompt enhancement.")
     parser.add_argument("--gemini-api-key", default=None, help="Gemini API key (defaults to GEMINI_API_KEY).")
     parser.add_argument("--gemini-base-url", default=None, help="Optional custom Gemini base URL.")
     parser.add_argument("--guides-dir", type=Path, default=None, help="Directory with MiniMax-H3 prompt guides.")
-    parser.add_argument("--auto-fetch-guides", action="store_true", help="Auto-download official MiniMax-H3 prompt guides.")
+    parser.add_argument("--no-fetch-guides", action="store_true", help="Disable auto-downloading official MiniMax-H3 prompt guides.")
     parser.add_argument("--skip-enhance", action="store_true", help="Skip Stage 1.5 enhancement and pass raw instruction.")
 
     # Stage 2 ComfyUI options
@@ -96,10 +101,11 @@ def main(argv: list[str] | None = None) -> int:
         "reference_kind": ref_kind,
     }
     factory = make_runtime_factory(
-        provider=args.provider,
+        runtime=args.runtime,
         model=args.model,
         api_key=args.api_key,
         base_url=args.base_url,
+        reasoning_effort=args.effort,
     )
     print(f"[1/3] Running Stage 1 Edit-Local Proxy Compiler for {args.case_id}...", flush=True)
     stage1_dir = out_dir / "stage1"
@@ -146,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
             api_key=args.gemini_api_key,
             base_url=args.gemini_base_url,
             guides_dir=args.guides_dir,
-            auto_fetch_guides=args.auto_fetch_guides,
+            auto_fetch_guides=not args.no_fetch_guides,
             include_proxy=True,
         )
         prompt_text = enh_res["prompt"]

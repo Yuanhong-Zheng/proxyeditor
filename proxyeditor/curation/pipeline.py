@@ -124,7 +124,7 @@ def pair_structural_prompts(
     api_key: str | None = None,
     base_url: str | None = None,
     guides_dir: Path | None = None,
-    auto_fetch_guides: bool = False,
+    auto_fetch_guides: bool = True,
     enhancer_fn=None,
     concurrency: int = 8,
     verify_videos: bool = True,

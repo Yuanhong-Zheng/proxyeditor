@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """Stage 1 CLI: Run the ProxyEditor Edit-Local 3D Proxy Compiler (test-time inference).
 
-Single-clip example:
+Single-clip example (Codex CLI + Kimi K3.1 Pro, paper default):
     python scripts/run_stage1.py \\
       --source examples/clip.mp4 \\
       --instruction "Delay the girl raising her hand by two seconds." \\
       --output runs/demo_stage1 \\
-      --provider openai --model gpt-5.2
+      --runtime codex --model kimi-k3.1-pro
+
+Zero-retraining alternative (Claude Code CLI + Claude Opus 5.5):
+    python scripts/run_stage1.py \\
+      --source examples/clip.mp4 \\
+      --instruction "Delay the girl raising her hand by two seconds." \\
+      --output runs/demo_stage1 \\
+      --runtime claude-code --model claude-opus-5-5
 
 Batch JSONL example (each line: {"case_id", "source_video", "editing_instruction", optional "reference"}):
     python scripts/run_stage1.py \\
@@ -95,11 +102,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--case-id", default="case_0001", help="Case ID for single-clip runs.")
     parser.add_argument("--track", default=None, help="Optional editing track label (spatial/temporal/reasoning/reference).")
     parser.add_argument("--output", type=Path, required=True, help="Output directory for Stage 1 proxies & receipts.")
-    parser.add_argument("--provider", choices=("openai", "anthropic", "gemini"), default="openai")
-    parser.add_argument("--model", default=None, help="VLM model name (or set PROXYEDITOR_VLM_MODEL).")
-    parser.add_argument("--api-key", default=None, help="API key (defaults to provider environment variable).")
+    parser.add_argument(
+        "--runtime", "--provider", dest="runtime",
+        choices=("codex", "claude-code", "openai", "anthropic", "gemini"),
+        default="codex",
+        help="Stage 1 agent runtime (default: codex; paper also evaluates claude-code).",
+    )
+    parser.add_argument("--model", default=None, help="Model name (defaults: kimi-k3.1-pro for codex, claude-opus-5-5 for claude-code).")
+    parser.add_argument("--api-key", default=None, help="API key (defaults to provider environment variable or CLI login).")
     parser.add_argument("--base-url", default=None, help="Optional custom OpenAI/Anthropic/Gemini base URL.")
-    parser.add_argument("--reasoning-effort", default=None, help="Optional reasoning effort (e.g. high).")
+    parser.add_argument("--effort", default=None, help="Reasoning effort (defaults: high for codex, medium for claude-code).")
     parser.add_argument("--workers", type=int, default=1, help="Number of concurrent cases for batch mode.")
     args = parser.parse_args(argv)
 
@@ -111,11 +123,11 @@ def main(argv: list[str] | None = None) -> int:
     output_root.mkdir(parents=True, exist_ok=True)
 
     factory = make_runtime_factory(
-        provider=args.provider,
+        runtime=args.runtime,
         model=args.model,
         api_key=args.api_key,
         base_url=args.base_url,
-        reasoning_effort=args.reasoning_effort,
+        reasoning_effort=args.effort,
     )
 
     def _run_one(row: dict) -> dict:

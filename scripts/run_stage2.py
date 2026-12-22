@@ -92,7 +92,7 @@ def _resolve_prompt(item: dict, src_meta: dict, args) -> tuple[str, dict | None]
         api_key=args.gemini_api_key,
         base_url=args.gemini_base_url,
         guides_dir=args.guides_dir,
-        auto_fetch_guides=args.auto_fetch_guides,
+        auto_fetch_guides=not args.no_fetch_guides,
         include_proxy=not args.base_only,
     )
     return res["prompt"], res
@@ -200,11 +200,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-lora", action="store_true", help="Run early-step proxy workflow without LoRA.")
     parser.add_argument("--base-only", action="store_true", help="Run no-proxy H3-Open INT8 baseline workflow.")
     parser.add_argument("--use-dense-cudnn", action="store_true", help="Enable optional MiniMaxH3DenseCudnn node.")
-    parser.add_argument("--enhancer-model", default=None, help="Gemini model for Stage 1.5 prompt enhancement.")
+    parser.add_argument("--enhancer-model", default="gemini-3.1-pro-preview", help="Gemini model for prompt enhancement.")
     parser.add_argument("--gemini-api-key", default=None, help="Gemini API key (defaults to GEMINI_API_KEY).")
     parser.add_argument("--gemini-base-url", default=None, help="Optional custom Gemini REST base URL.")
     parser.add_argument("--guides-dir", type=Path, default=None, help="Directory with MiniMax-H3 prompt guides.")
-    parser.add_argument("--auto-fetch-guides", action="store_true", help="Auto-download official MiniMax-H3 prompt guides.")
+    parser.add_argument("--no-fetch-guides", action="store_true", help="Disable auto-downloading official MiniMax-H3 prompt guides.")
     parser.add_argument("--timeout", type=int, default=2400, help="Per-clip ComfyUI timeout in seconds.")
     parser.add_argument("--dump-workflow", action="store_true", help="Only write ComfyUI workflow.json without calling ComfyUI.")
     args = parser.parse_args(argv)

@@ -75,7 +75,7 @@ python scripts/download_models.py --models-dir /path/to/ComfyUI/models --verify-
 
 ### 1. Installation
 
-Requires Python 3.10+, `ffmpeg`, `node`, Playwright Chromium, and [ComfyUI](https://github.com/comfyanonymous/ComfyUI) (with MiniMax-H3 support).
+Requires Python 3.10+, `ffmpeg`, `node`, Playwright Chromium, [Codex CLI](https://github.com/openai/codex) or [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code) (Stage 1), and [ComfyUI](https://github.com/comfyanonymous/ComfyUI) with MiniMax-H3 support (Stage 2).
 
 ```bash
 pip install -r requirements.txt
@@ -85,20 +85,30 @@ ln -s "$(pwd)/comfyui_nodes/proxyeditor_early_step" /path/to/ComfyUI/custom_node
 
 ### 2. Stage 1 — Edit-Local 3D Proxy Compiler
 
-Compile an edit-local 3D proxy from a source video and editing instruction (plus optional `--reference`; supports `openai`, `anthropic`, and `gemini`):
+Uses **Codex CLI** (`--runtime codex`) or **Claude Code CLI** (`--runtime claude-code`) as the agent runtime (any compatible multimodal coding model works via `--model`; recommended paper settings: **Kimi K3.1 Pro** default, **Claude Opus 5.5** zero-retraining swap; add `--reference` for reference-guided edits):
 
 ```bash
+# Paper default: Codex CLI + Kimi K3.1 Pro (OpenAI-compatible Responses endpoint)
 export OPENAI_API_KEY="..."
+export OPENAI_BASE_URL="..."
 python scripts/run_stage1.py \
   --source input.mp4 \
   --instruction "Delay the girl raising her hand by two seconds." \
   --output runs/stage1_demo \
-  --provider openai --model gpt-5.2
+  --runtime codex --model kimi-k3.1-pro
+
+# Zero-retraining alternative: Claude Code CLI + Claude Opus 5.5
+export ANTHROPIC_API_KEY="..."
+python scripts/run_stage1.py \
+  --source input.mp4 \
+  --instruction "Delay the girl raising her hand by two seconds." \
+  --output runs/stage1_demo \
+  --runtime claude-code --model claude-opus-5-5
 ```
 
 ### 3. Stage 2 — Structural Flow Rendering
 
-Render the edited video through a running ComfyUI server using early-step proxy conditioning (`keep_steps=5/20`; set `GEMINI_API_KEY` for prompt enhancement, or pass `--prompt-file` / `--skip-enhance`):
+Enhance the prompt with **Gemini-3.1-Pro** (`gemini-3.1-pro-preview`, default) and render via ComfyUI with early-step proxy conditioning (`keep_steps=5/20`; pass `--prompt-file` or `--skip-enhance` to skip enhancement):
 
 ```bash
 export GEMINI_API_KEY="..."
@@ -118,19 +128,19 @@ python scripts/run_end2end.py \
   --source input.mp4 \
   --instruction "Delay the girl raising her hand by two seconds." \
   --output-dir runs/e2e_demo \
-  --provider openai --model gpt-5.2 \
+  --runtime codex --model kimi-k3.1-pro \
   --comfy-url http://127.0.0.1:8188
 ```
 
 ### 4. Offline Data Curation
 
-Generate target-aligned 3D proxies, target-free structural prompts, and leak-free train/val splits from your own paired `(source, target, instruction)` videos (*no training data is included*):
+Generate target-aligned 3D proxies (**Codex CLI + Kimi K3.1 Pro**), target-free structural prompts (**Gemini-3.1-Pro**), and leak-free train/val splits from your own paired `(source, target, instruction)` videos (*no training data is included*):
 
 ```bash
 python scripts/run_curation.py \
   --pairs-jsonl your_pairs.jsonl \
   --output-dir runs/curated \
-  --provider openai --model gpt-5.2 \
+  --runtime codex --model kimi-k3.1-pro \
   --workers 4
 ```
 

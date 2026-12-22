@@ -223,19 +223,22 @@ def load_h3_prompt_guides(
 
     if auto_fetch:
         target = Path(guides_dir) if guides_dir is not None else cache_dir
-        loaded: dict[str, str] = {}
-        for rel, url in UPSTREAM_H3_GUIDE_URLS.items():
-            resp = requests.get(url, timeout=30)
-            resp.raise_for_status()
-            dest = target / rel
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(resp.text, encoding="utf-8")
-            loaded[rel] = resp.text
-        return {
-            "skill": loaded["SKILL.md"],
-            "reference_guide": loaded["references/ref-en.txt"],
-            "base_guide": loaded["references/base-en.txt"],
-        }
+        try:
+            loaded: dict[str, str] = {}
+            for rel, url in UPSTREAM_H3_GUIDE_URLS.items():
+                resp = requests.get(url, timeout=30)
+                resp.raise_for_status()
+                dest = target / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_text(resp.text, encoding="utf-8")
+                loaded[rel] = resp.text
+            return {
+                "skill": loaded["SKILL.md"],
+                "reference_guide": loaded["references/ref-en.txt"],
+                "base_guide": loaded["references/base-en.txt"],
+            }
+        except Exception:
+            pass
 
     return {
         "skill": _FALLBACK_SKILL,
@@ -439,7 +442,7 @@ def enhance_prompt(
     api_key: str | None = None,
     base_url: str | None = None,
     guides_dir: str | Path | None = None,
-    auto_fetch_guides: bool = False,
+    auto_fetch_guides: bool = True,
     include_proxy: bool = True,
     max_attempts: int = 4,
     timeout: int = 180,
