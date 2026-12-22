@@ -110,17 +110,19 @@ def main():
         require("ProxyEditor" in document and "Wan 3.0" in document and "H3-Open" in document, "Core ProxyEditor entities missing")
         require("INT8" not in document, "Raw INT8 label should be replaced with quantized wording")
         require("3.34" in document and "3.06" in document and "3.02" in document and "2.62" in document, "Core Table 1 numbers missing")
-        # arXiv and paper links are temporarily removed across navbar, hero, metadata, and BibTeX
+        # Navbar & Hero arXiv and GitHub links are live without Coming soon (no separate PDF button)
+        nav_paper = re.search(r'<a class="nav-paper"[^>]*href="https://arxiv\.org/abs/2612\.10888"[^>]*>(.*?)</a>', document, re.S)
+        arxiv_btn = re.search(r'<a class="button button-paper"[^>]*href="https://arxiv\.org/abs/2612\.10888"[^>]*>(.*?)</a>', document, re.S)
+        pdf_btn = re.search(r'<a class="button button-paper"[^>]*href="https://arxiv\.org/pdf/2612\.10888"[^>]*>(.*?)</a>', document, re.S)
         github_btn = re.search(r'<a class="button button-github"[^>]*>(.*?)</a>', document, re.S)
-        require("nav-paper" not in document, "Navbar paper link must be removed")
-        require(re.search(r'<a class="button button-paper"', document) is None, "Hero paper/arXiv button must be removed")
-        require("2612.10888" not in document, "Stale arXiv ID 2612.10888 still present")
-        require("is-coming-soon" not in document, "Stale is-coming-soon class still present")
-        require("assets/paper.pdf" not in document, "Paper PDF must not be linked")
-        require(not (DIST / "assets/paper.pdf").exists(), "dist/assets/paper.pdf must be removed while paper link is hidden")
+        require(nav_paper and "Coming soon" not in nav_paper.group(1), "Navbar paper link must point to arXiv:2612.10888 without Coming soon")
+        require(arxiv_btn and "Coming soon" not in arxiv_btn.group(1), "Hero arXiv button must link to arXiv:2612.10888 without Coming soon")
+        require(pdf_btn is None, "Hero PDF button should be removed since arXiv already provides the PDF")
+        require("is-coming-soon" not in document, "Stale is-coming-soon class still present on paper links")
+        require("assets/paper.pdf" not in document, "Paper links should point to arXiv rather than local assets/paper.pdf")
         require(github_btn and "Coming soon" not in github_btn.group(1), "GitHub hero button must not contain Coming soon pill")
-        require('name="citation_arxiv_id"' not in document, "Citation arXiv meta tag must be removed")
-        require('name="citation_pdf_url"' not in document, "Citation PDF meta tag must be removed")
+        require('name="citation_arxiv_id" content="2612.10888"' in document, "Citation arXiv meta tag missing")
+        require('name="citation_pdf_url" content="https://arxiv.org/pdf/2612.10888"' in document, "Citation PDF meta tag missing")
         require("https://github.com/Yuanhong-Zheng/proxyeditor" in document, "GitHub URL must point to proxyeditor repo")
         require("https://huggingface.co/zyh200727/ProxyEditor" in document, "Hugging Face URL must point to zyh200727/ProxyEditor")
         require("modelscope" not in document.lower(), "ModelScope link must be removed")
@@ -131,9 +133,9 @@ def main():
     require(benchmark == json.loads((DIST / "data/benchmark.json").read_text()), "Published benchmark differs from source")
     require(benchmark["benchmark"] == "OmniEdit-Bench" and benchmark["tasks_total"] == 690, "Wrong benchmark metadata")
 
-    # BibTeX clipboard sync (arXiv link temporarily removed)
+    # BibTeX clipboard sync
     app_js = (DIST / "app.js").read_text()
-    require("2612.10888" not in app_js and "arxiv.org" not in app_js, "app.js BibTeX must not reference arXiv while temporarily hidden")
+    require("arXiv preprint arXiv:2612.10888" in app_js and "https://arxiv.org/abs/2612.10888" in app_js, "app.js BibTeX must reference arXiv:2612.10888")
 
     # Media provenance integrity
     expected_roles = ["source", "proxy", "h3-open", "wan3", "proxyeditor"]
