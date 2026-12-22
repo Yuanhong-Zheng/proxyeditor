@@ -57,11 +57,16 @@
 - **[2026/12]** 🔥 **Code & Weights Released!** Stage 1 Edit-Local Proxy Compiler, Stage 2 ComfyUI inference, offline curation pipeline, and trained LoRA weights ([**Hugging Face**](https://huggingface.co/zyh200727/ProxyEditor)) are now open-sourced.
 - **[2026/12]** 🔥 **Paper & Interactive Showcase Live!** Preprint available on [arXiv:2612.10888](https://arxiv.org/abs/2612.10888) with 5-way synchronized video comparisons on the [Project Page](https://yuanhong-zheng.github.io/proxyeditor/).
 
+## 💡 Motivation
+
+End-to-end video editors entangle open-world spatio-temporal planning with pixel-level synthesis—demanding costly paired data for every edit type while still struggling with temporal timing, physical causality, and fine-grained reference control. Existing proxy approaches either rely on sparse 2D keyframes that miss continuous 3D motion and occlusion, or reconstruct the entire scene in 3D at high cost and with severe background leakage.
+
+**ProxyEditor** resolves this tension by compiling only the **edit-local structural delta** into an executable 3D proxy over a neutral backdrop. By decoupling *what changes* (solved in verifiable 3D code) from *how it looks* (rendered from the source video), diverse spatial, temporal, reasoning, and reference edits unify into a single task-agnostic structural rendering interface that transfers zero-shot from single-track temporal supervision alone.
+
 ## ✨ Highlights
 
 - 🧊 **Edit-Local 3D Proxies (20× Lower Cost):** Compiles only the edited subjects, interaction partners, and landmarks into minimal Three.js 3D proxies over a neutral backdrop—avoiding costly full-scene reconstruction while eliminating background leakage.
 - 🌍 **Zero-Shot Cross-Track Transfer:** Trained solely on single-track temporal edits (**ProxyTemp-5K**, 5.3k clips, 1 epoch), the renderer transfers zero-shot to unseen **Spatial**, **Reasoning**, and **Reference** editing tracks as well as external benchmarks (PhyCoVE & CoVEBench).
-- ⚡ **Early-Step Structural Conditioning (`keep_steps=5`):** Injects the 3D proxy during the first 5 shifted Euler steps to establish layout and motion, then drops it for the remaining steps so the source video restores photorealistic detail.
 - 🔌 **Modular Harness & Backbone:** Works out-of-the-box across coding-agent planners (**Kimi K3.1 Pro** via Codex CLI, zero-retraining swap to **Claude Opus 5.5** via Claude Code CLI) and video backbones (**MiniMax-H3**, **Wan2.2-VACE**).
 
 ## 🧩 Method Architecture
