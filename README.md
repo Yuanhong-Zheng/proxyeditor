@@ -54,8 +54,8 @@
 
 ## 📜 News
 
-- **[2026/12]** 🔥 **Code & Weights Released!** Stage 1 Edit-Local Proxy Compiler, Stage 2 ComfyUI inference, offline curation pipeline, and trained LoRA weights ([**Hugging Face**](https://huggingface.co/zyh200727/ProxyEditor)) are now open-sourced.
-- **[2026/12]** 🔥 **Paper & Interactive Showcase Live!** Preprint available on [arXiv:2612.10888](https://arxiv.org/abs/2612.10888) with 5-way synchronized video comparisons on the [Project Page](https://yuanhong-zheng.github.io/proxyeditor/).
+- **[2026/12]** 🔥 **Code & Weights Released!** Stage 1 Edit-Local Proxy Compiler, Stage 2 inference, offline curation pipeline, and trained LoRA weights are now open-sourced.
+- **[2026/12]** 🔥 **Paper & Project Page Live!** Preprint and interactive 5-way OmniEdit-Bench comparisons are now available.
 
 ## 💡 Motivation
 
