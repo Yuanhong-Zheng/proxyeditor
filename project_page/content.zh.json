@@ -91,7 +91,7 @@
           "benchmark_id": "Ref_Reference_texture_change_09",
           "title": "将参考图的大象皮肤纹理迁移至行进中的龟壳",
           "edit": "将视频中乌龟背壳的纹理修改为参考图中大象皮肤的质感。",
-          "observation": "H3-Open（量化版）与 Wan 3.0 均完全未改变龟壳外观；在贴合龟壳运动的三维代理引导下，ProxyEditor 将灰褐色褶皱象皮纹理精准附着于龟壳表面，同时完整保留四肢、头部与草地背景。"
+          "observation": "H3-Open（量化版）未改变龟壳，Wan 3.0 仅微调了色泽、仍保留原有龟甲纹路；三维代理引导 ProxyEditor 将褶皱象皮自然贴合到龟壳上，并保留头部、四肢与地面。"
         }
       ]
     },
