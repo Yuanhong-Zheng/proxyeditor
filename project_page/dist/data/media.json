@@ -643,64 +643,64 @@
         }
       ]
     },
-    "sp-boat": {
-      "benchmark_id": "Sp_Object_location_change_01",
+    "sp-mercedes": {
+      "benchmark_id": "Sp_Object_location_change_09",
       "track": "spatial",
       "category": "Subject-Level/Object_location_change",
       "fps": 24,
-      "duration": 7.666666666666667,
+      "duration": 10.0,
       "media": [
         {
           "role": "source",
-          "src": "assets/cases/sp-boat/source.mp4",
-          "poster": "assets/cases/sp-boat/source.jpg",
+          "src": "assets/cases/sp-mercedes/source.mp4",
+          "poster": "assets/cases/sp-mercedes/source.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667
+          "frames": 240,
+          "duration": 10.0
         },
         {
           "role": "proxy",
-          "src": "assets/cases/sp-boat/proxy.mp4",
-          "poster": "assets/cases/sp-boat/proxy.jpg",
+          "src": "assets/cases/sp-mercedes/proxy.mp4",
+          "poster": "assets/cases/sp-mercedes/proxy.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667
+          "frames": 240,
+          "duration": 10.0
         },
         {
           "role": "h3-open",
-          "src": "assets/cases/sp-boat/h3-open.mp4",
-          "poster": "assets/cases/sp-boat/h3-open.jpg",
+          "src": "assets/cases/sp-mercedes/h3-open.mp4",
+          "poster": "assets/cases/sp-mercedes/h3-open.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667,
-          "score": 0.0
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.79
         },
         {
           "role": "wan3",
-          "src": "assets/cases/sp-boat/wan3.mp4",
-          "poster": "assets/cases/sp-boat/wan3.jpg",
+          "src": "assets/cases/sp-mercedes/wan3.mp4",
+          "poster": "assets/cases/sp-mercedes/wan3.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667,
-          "score": 1.64
+          "frames": 240,
+          "duration": 10.0,
+          "score": 0.79
         },
         {
           "role": "proxyeditor",
-          "src": "assets/cases/sp-boat/proxyeditor.mp4",
-          "poster": "assets/cases/sp-boat/proxyeditor.jpg",
+          "src": "assets/cases/sp-mercedes/proxyeditor.mp4",
+          "poster": "assets/cases/sp-mercedes/proxyeditor.jpg",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667,
+          "frames": 240,
+          "duration": 10.0,
           "score": 4.5
         }
       ]

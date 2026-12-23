@@ -1383,8 +1383,8 @@
         }
       ]
     },
-    "sp-boat": {
-      "benchmark_id": "Sp_Object_location_change_01",
+    "sp-mercedes": {
+      "benchmark_id": "Sp_Object_location_change_09",
       "track": "spatial",
       "category": "Subject-Level/Object_location_change",
       "proxy_schedule": {
@@ -1422,99 +1422,99 @@
         "shift": 12.0
       },
       "scores_gemini_3_1_pro": {
-        "h3-open": 0.0,
-        "wan3": 1.64,
+        "h3-open": 0.79,
+        "wan3": 0.79,
         "proxyeditor": 4.5
       },
       "media": [
         {
           "role": "source",
-          "src": "assets/cases/sp-boat/source.mp4",
+          "src": "assets/cases/sp-mercedes/source.mp4",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667,
-          "bytes": 1159235,
-          "published_file_sha256": "69b55fe92f9c61789a8c11f84eae6810bdc5152402b36937d3fbe2a8e3bfc98e",
-          "source_file_sha256": "d40207fa2d4498210215f30545f4144a8d2e9abd990a1d5f09ecdbd3931d441e",
+          "frames": 240,
+          "duration": 10.0,
+          "bytes": 1364894,
+          "published_file_sha256": "98a882ad03e506ad75621624bfddebfaed92c0f79281c54b8d284bc50eea9979",
+          "source_file_sha256": "8ebead85b2cb77e8b6554e4733dd6749ad58c6bbd7dcc9304f52a0511302e052",
           "faststart": true,
           "poster": {
-            "src": "assets/cases/sp-boat/source.jpg",
-            "bytes": 36397,
-            "sha256": "4b78e5552f745dc4b4027000837aadc7aaabe30829a487938bf30e4c21312f8c"
+            "src": "assets/cases/sp-mercedes/source.jpg",
+            "bytes": 85949,
+            "sha256": "64e8b601833496d63a2d61a72f14f84822d1cc7d18bf389c1deca6ea9dac7edd"
           }
         },
         {
           "role": "proxy",
-          "src": "assets/cases/sp-boat/proxy.mp4",
+          "src": "assets/cases/sp-mercedes/proxy.mp4",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667,
-          "bytes": 49216,
-          "published_file_sha256": "d993b9feed9fc7c83b3f673a999af137157c7de8a1a6aaccebfd737ccd6ba9f4",
-          "source_file_sha256": "9a43357330faa6f1d9d4d87c226f4dbe1e57a0c625ef5bcb288cf16f55e306d1",
+          "frames": 240,
+          "duration": 10.0,
+          "bytes": 184921,
+          "published_file_sha256": "12642c317fd1b6fc1d5a006ca778ea4424ebb273630f98186afe026e973bd2dd",
+          "source_file_sha256": "a720efe79e384c0c22918632091cc53d55c17cff5e61c43cd9764f084ad3032f",
           "faststart": true,
           "poster": {
-            "src": "assets/cases/sp-boat/proxy.jpg",
-            "bytes": 8500,
-            "sha256": "59dd1f3ff0a0806d2b238d11cd40c618f986887013c19ce471ce7731c35d927a"
+            "src": "assets/cases/sp-mercedes/proxy.jpg",
+            "bytes": 14795,
+            "sha256": "c6211d81cf38b9c068a6d7c98dfc8d04ee4aa7d498850698864229f22891c553"
           }
         },
         {
           "role": "h3-open",
-          "src": "assets/cases/sp-boat/h3-open.mp4",
+          "src": "assets/cases/sp-mercedes/h3-open.mp4",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667,
-          "bytes": 1191770,
-          "published_file_sha256": "06ebb52d2f06e563a9d5a4ea7be4f40363461a20ff493c16e5c071942f4b0f30",
-          "source_file_sha256": "52409d44580474b48eb2cb7545138118e205504f91e118368d66b95a009274e8",
+          "frames": 240,
+          "duration": 10.0,
+          "bytes": 2763385,
+          "published_file_sha256": "558a1ed459642c7877e1f7de3527fe07a2c09154f22aba1aedb5aa7abc396f25",
+          "source_file_sha256": "590a8e3745a3d2313ba9cd2f28158a260673f480938b8d7f8ba5f7f9d3aa4d95",
           "faststart": true,
           "poster": {
-            "src": "assets/cases/sp-boat/h3-open.jpg",
-            "bytes": 32449,
-            "sha256": "a5eb3230c6ad7df91914853b4b3b43fdba6e5656be1a79bfcd03b6b58f1e58c4"
+            "src": "assets/cases/sp-mercedes/h3-open.jpg",
+            "bytes": 74596,
+            "sha256": "c9bb4b24c4d8e4558cb2de6eb013353b5e77e3b61a53bd8474193dc9c97115f3"
           }
         },
         {
           "role": "wan3",
-          "src": "assets/cases/sp-boat/wan3.mp4",
+          "src": "assets/cases/sp-mercedes/wan3.mp4",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667,
-          "bytes": 1124670,
-          "published_file_sha256": "cc627ed591f15905cae09536f3cea4aa92bf8f26b1df6a9b3afb5401782f8fdd",
-          "source_file_sha256": "779435fe2b7170cfd1420e28a51f2666ffdc4e61adbdb8c78caa16d7e86c7bad",
+          "frames": 240,
+          "duration": 10.0,
+          "bytes": 1258959,
+          "published_file_sha256": "cd64ad0393bdf3848206804b619af92285a55d67b759026bd21c9db6efaf7f79",
+          "source_file_sha256": "634a2155969c530364c8a3adb1b0e6b468e75aff7e3eb860b2c61cbf8c63de1d",
           "faststart": true,
           "poster": {
-            "src": "assets/cases/sp-boat/wan3.jpg",
-            "bytes": 36567,
-            "sha256": "dba63589f7ced96ac88e491a2fcd7f7fd7586c52b671b3ef7dc2d807e2a7dabb"
+            "src": "assets/cases/sp-mercedes/wan3.jpg",
+            "bytes": 90141,
+            "sha256": "20fdb96631e0099c5be5077e6f141cbba54fd5b587cab62b203cc9f6a469c5d1"
           }
         },
         {
           "role": "proxyeditor",
-          "src": "assets/cases/sp-boat/proxyeditor.mp4",
+          "src": "assets/cases/sp-mercedes/proxyeditor.mp4",
           "width": 960,
           "height": 544,
           "fps": 24,
-          "frames": 184,
-          "duration": 7.666667,
-          "bytes": 1167387,
-          "published_file_sha256": "35f0b0f2be4da5237ba53ef650f20e20cb40b8e2c7a9428b682d742bf13a5585",
-          "source_file_sha256": "c386fd359d370643afdd2e2639fe85240ebcbf92739517a5f5f954ead3779170",
+          "frames": 240,
+          "duration": 10.0,
+          "bytes": 2558519,
+          "published_file_sha256": "2323d3461ae1339ae225748e21f6d05b5dcb32474566e4c955d7113ee0d56570",
+          "source_file_sha256": "bbd23f48aadfde610041f8d26cd34c0d04eb3418701b7309d16bb25f14634291",
           "faststart": true,
           "poster": {
-            "src": "assets/cases/sp-boat/proxyeditor.jpg",
-            "bytes": 33313,
-            "sha256": "e5679365563ff96ba94e83ec5a56ad4f272ae8b17f2d212f1e3cfaf1b5320065"
+            "src": "assets/cases/sp-mercedes/proxyeditor.jpg",
+            "bytes": 59562,
+            "sha256": "685d0423e40241850666f2a2d868681535ff6e45ef33f69350d9c4e2233af633"
           }
         }
       ]

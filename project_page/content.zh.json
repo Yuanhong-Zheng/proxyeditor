@@ -55,7 +55,7 @@
           "benchmark_id": "Re_Spatial_reasoning_editing_09",
           "title": "将球道上的保龄球瓶全部击倒",
           "edit": "所有保龄球瓶都已被击倒。",
-          "observation": "H3-Open（量化版）的球瓶形变且一致性较差，Wan 3.0 则直接抹除了主球道球瓶；三维接触代理引导 ProxyEditor 渲染出散落倒地的球瓶与真实球道倒影。"
+          "observation": "H3-Open（量化版）开场球瓶未倒且右侧球道球瓶全程直立，Wan 3.0 则抹除了主球道球瓶并遗漏右侧球道；三维代理引导 ProxyEditor 将两条球道的所有球瓶准确击倒并保留自然倒影。"
         },
         {
           "id": "re-hourglass",
@@ -106,14 +106,14 @@
           "benchmark_id": "Sp_Color_change_03",
           "title": "仅将一朵郁金香的单片花瓣改为粉色",
           "edit": "将这朵花的其中一片花瓣变为粉色。",
-          "observation": "H3-Open（量化版）将整朵花染粉，Wan 3.0 则出现跨帧漂移；在单片花瓣三维代理的定位下，ProxyEditor 精准只对前景单片花瓣换色，其余黄色花瓣与绿叶完整保留。"
+          "observation": "H3-Open（量化版）将整朵郁金香染成粉色，Wan 3.0 虽改变了单片花瓣，但相邻花瓣也被微微染粉；在单片花瓣三维代理引导下，ProxyEditor 精准只将前景一片花瓣改为粉色，其余红色花瓣完全不受影响。"
         },
         {
-          "id": "sp-boat",
-          "benchmark_id": "Sp_Object_location_change_01",
-          "title": "将画面中央的船只移动至远处海湾",
-          "edit": "将视频中央的船只移到远处。",
-          "observation": "H3-Open（量化版）仍将船体停留在近景原处，Wan 3.0 则替换为形态不符的帆船；ProxyEditor 跟随缩放后的远景三维船体代理，自然呈现透视缩小与水面波纹。"
+          "id": "sp-mercedes",
+          "benchmark_id": "Sp_Object_location_change_09",
+          "title": "将黑色奔驰车移至后方草坪上",
+          "edit": "将画面中的黑色奔驰车移到草坪上。",
+          "observation": "H3-Open（量化版）与 Wan 3.0 均未移动车辆，而是投机取巧地把车下方的柏油地面改成了草地；在三维代理引导下，ProxyEditor 将黑色奔驰车完整移至原有草坪上，并干净保留前景空柏油路面。"
         }
       ]
     }

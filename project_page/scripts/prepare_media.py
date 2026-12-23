@@ -30,7 +30,7 @@ SELECTED_CASES = [
     ("ref-turtle", "Ref_Reference_texture_change_09", 0.55),
     # Spatial (Zero-Shot OOD)
     ("sp-petal", "Sp_Color_change_03", 0.50),
-    ("sp-boat", "Sp_Object_location_change_01", 0.55),
+    ("sp-mercedes", "Sp_Object_location_change_09", 0.50),
 ]
 
 TARGET_W = 960

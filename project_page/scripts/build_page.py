@@ -49,7 +49,7 @@ HERO_WALL_TILES = [
     ("te-growth", "proxy"),
     ("te-growth", "proxyeditor"),
     ("re-bowling", "proxy"),
-    ("sp-boat", "proxyeditor"),
+    ("sp-mercedes", "proxyeditor"),
 ]
 
 
