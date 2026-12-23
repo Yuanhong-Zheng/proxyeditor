@@ -91,7 +91,7 @@
           "benchmark_id": "Ref_Reference_texture_change_09",
           "title": "Transferring elephant-hide texture onto a walking tortoise shell",
           "edit": "Modify the turtle's shell texture to look like the texture of elephant in the reference image.",
-          "observation": "Both H3-Open (Quantized) and Wan 3.0 leave the tortoise shell completely unchanged. Anchored to the moving shell proxy, ProxyEditor wraps wrinkled grey elephant hide cleanly onto the carapace while keeping the legs, head, and garden path intact."
+          "observation": "H3-Open (Quantized) leaves the shell unchanged, and Wan 3.0 only slightly dulls its color while keeping the tortoise scutes. Guided by the shell proxy, ProxyEditor wraps wrinkled elephant hide onto the carapace while preserving the head, legs, and ground."
         }
       ]
     },
