@@ -99,15 +99,8 @@
       "id": "spatial",
       "badge": "Zero-Shot OOD · Unseen in ProxyTemp-5K",
       "title": "Spatial & Appearance Editing",
-      "description": "Even on conventional spatial edits unseen during training, explicit screen-anchored 3D proxies tighten subject isolation, fine-grained color localization, and perspective-correct repositioning.",
+      "description": "Even on conventional spatial edits unseen during training, explicit screen-anchored 3D proxies tighten fine-grained color localization and perspective-correct repositioning.",
       "cases": [
-        {
-          "id": "sp-sketch",
-          "benchmark_id": "Sp_Object_style_change_06",
-          "title": "Subject-local hand-drawn sketch over a photorealistic valley",
-          "edit": "Transform the man in the video into the style of hand-drawn sketches.",
-          "observation": "H3-Open (Quantized) keeps the man photographic, whereas Wan 3.0 leaks the sketch filter globally across the entire mountain landscape. The edit-local subject proxy isolates the pencil sketch cleanly to the man alone."
-        },
         {
           "id": "sp-petal",
           "benchmark_id": "Sp_Color_change_03",

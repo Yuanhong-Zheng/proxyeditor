@@ -99,15 +99,8 @@
       "id": "spatial",
       "badge": "零样本跨域 · 训练集中从未出现",
       "title": "空间与外观编辑（Spatial）",
-      "description": "即使在训练未见的常规空间编辑上，屏幕锚定的三维代理也能显著提升主体隔离、精细局部换色与透视位移精度。",
+      "description": "即使在训练未见的常规空间编辑上，屏幕锚定的三维代理也能显著提升精细局部换色与透视位移精度。",
       "cases": [
-        {
-          "id": "sp-sketch",
-          "benchmark_id": "Sp_Object_style_change_06",
-          "title": "仅将人物转为手绘素描，保留真实山谷背景",
-          "edit": "将视频中的男子转换为手绘素描风格。",
-          "observation": "H3-Open（量化版）保持人物写实外观，Wan 3.0 则将素描滤镜泄漏至整片山谷背景；编辑局部人物代理使 ProxyEditor 精准只对人物应用手绘笔触。"
-        },
         {
           "id": "sp-petal",
           "benchmark_id": "Sp_Color_change_03",

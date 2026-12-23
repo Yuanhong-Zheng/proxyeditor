@@ -39,13 +39,13 @@ def main():
     cases = [case for category in categories for case in category["cases"]]
     ids = [attrs["id"] for _, attrs in page.elements if "id" in attrs]
     require(len(ids) == len(set(ids)), "Duplicate HTML IDs")
-    require(len(categories) == 4 and len(cases) == 12, "Expected 4 OmniEdit-Bench tracks and 12 curated cases")
+    require(len(categories) == 4 and len(cases) == 11, "Expected 4 OmniEdit-Bench tracks and 11 curated cases")
     require(len({case["id"] for case in cases}) == len(cases), "Duplicate selected cases")
     require(set(media["cases"]) == {case["id"] for case in cases}, "Media case mismatch")
     require(set(provenance["cases"]) == set(media["cases"]), "Provenance selection mismatch")
 
     for category in categories:
-        require(len(category["cases"]) == 3, f"Expected 3 cases in track {category['id']}")
+        require(len(category["cases"]) >= 2, f"Expected at least 2 cases in track {category['id']}")
         require(category["id"] in ids, f"Track section missing: {category['id']}")
         for case in category["cases"]:
             require(f"case-{case['id']}" in ids, f"Expanded case missing: {case['id']}")

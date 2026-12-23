@@ -581,68 +581,6 @@
         "height": 480
       }
     },
-    "sp-sketch": {
-      "benchmark_id": "Sp_Object_style_change_06",
-      "track": "spatial",
-      "category": "Subject-Level/Object_style_change",
-      "fps": 24,
-      "duration": 10.0,
-      "media": [
-        {
-          "role": "source",
-          "src": "assets/cases/sp-sketch/source.mp4",
-          "poster": "assets/cases/sp-sketch/source.jpg",
-          "width": 960,
-          "height": 544,
-          "fps": 24,
-          "frames": 240,
-          "duration": 10.0
-        },
-        {
-          "role": "proxy",
-          "src": "assets/cases/sp-sketch/proxy.mp4",
-          "poster": "assets/cases/sp-sketch/proxy.jpg",
-          "width": 960,
-          "height": 544,
-          "fps": 24,
-          "frames": 240,
-          "duration": 10.0
-        },
-        {
-          "role": "h3-open",
-          "src": "assets/cases/sp-sketch/h3-open.mp4",
-          "poster": "assets/cases/sp-sketch/h3-open.jpg",
-          "width": 960,
-          "height": 544,
-          "fps": 24,
-          "frames": 240,
-          "duration": 10.0,
-          "score": 0.9
-        },
-        {
-          "role": "wan3",
-          "src": "assets/cases/sp-sketch/wan3.mp4",
-          "poster": "assets/cases/sp-sketch/wan3.jpg",
-          "width": 960,
-          "height": 544,
-          "fps": 24,
-          "frames": 240,
-          "duration": 10.0,
-          "score": 2.43
-        },
-        {
-          "role": "proxyeditor",
-          "src": "assets/cases/sp-sketch/proxyeditor.mp4",
-          "poster": "assets/cases/sp-sketch/proxyeditor.jpg",
-          "width": 960,
-          "height": 544,
-          "fps": 24,
-          "frames": 240,
-          "duration": 10.0,
-          "score": 5.0
-        }
-      ]
-    },
     "sp-petal": {
       "benchmark_id": "Sp_Color_change_03",
       "track": "spatial",

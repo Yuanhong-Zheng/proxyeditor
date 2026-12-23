@@ -38,7 +38,7 @@ HERO_WALL_TILES = [
     ("ref-starry", "proxy"),
     ("sp-petal", "proxyeditor"),
     ("re-knots", "proxy"),
-    ("sp-sketch", "proxy"),
+    ("sp-petal", "proxy"),
     ("te-delay", "proxyeditor"),
     ("ref-cube", "proxy"),
     ("ref-starry", "proxyeditor"),
@@ -47,7 +47,7 @@ HERO_WALL_TILES = [
     ("te-trajectory", "proxyeditor"),
     ("ref-turtle", "proxy"),
     ("te-growth", "proxy"),
-    ("sp-sketch", "proxyeditor"),
+    ("te-growth", "proxyeditor"),
     ("re-bowling", "proxy"),
     ("sp-boat", "proxyeditor"),
 ]

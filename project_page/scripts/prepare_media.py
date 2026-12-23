@@ -29,7 +29,6 @@ SELECTED_CASES = [
     ("ref-starry", "Ref_Reference_global_style_change_04", 0.55),
     ("ref-turtle", "Ref_Reference_texture_change_09", 0.55),
     # Spatial (Zero-Shot OOD)
-    ("sp-sketch", "Sp_Object_style_change_06", 0.50),
     ("sp-petal", "Sp_Color_change_03", 0.50),
     ("sp-boat", "Sp_Object_location_change_01", 0.55),
 ]
