@@ -62,19 +62,11 @@ End-to-end video editors entangle open-world spatio-temporal planning with pixel
 
 ## 🎞️ Qualitative Examples
 
-Click any preview to watch the edited video or its 3D proxy. Visit the **[Project Page](https://yuanhong-zheng.github.io/proxyeditor/#results)** for full 5-way synchronized comparisons across all 12 curated cases.
-
-| Temporal *(In-Domain)* | Reasoning *(Zero-Shot)* | Reference *(Zero-Shot)* | Spatial *(Zero-Shot)* |
-| :---: | :---: | :---: | :---: |
-| [![Delayed hand raise](project_page/dist/assets/cases/te-delay/proxyeditor.jpg)](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/te-delay/proxyeditor.mp4) | [![Tying two physical knots](project_page/dist/assets/cases/re-knots/proxyeditor.jpg)](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/re-knots/proxyeditor.mp4) | [![Reshaping Unisphere into cube](project_page/dist/assets/cases/ref-cube/proxyeditor.jpg)](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/ref-cube/proxyeditor.mp4) | [![Subject-local pencil sketch](project_page/dist/assets/cases/sp-sketch/proxyeditor.jpg)](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/sp-sketch/proxyeditor.mp4) |
-| Delay hand raise & answer | Tie two knots in the rope | Reshape sphere into steel cube | Sketch style on person only |
-| [▶ Video](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/te-delay/proxyeditor.mp4) · [🧊 Proxy](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/te-delay/proxy.mp4) | [▶ Video](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/re-knots/proxyeditor.mp4) · [🧊 Proxy](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/re-knots/proxy.mp4) | [▶ Video](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/ref-cube/proxyeditor.mp4) · [🧊 Proxy](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/ref-cube/proxy.mp4) | [▶ Video](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/sp-sketch/proxyeditor.mp4) · [🧊 Proxy](https://yuanhong-zheng.github.io/proxyeditor/assets/cases/sp-sketch/proxy.mp4) |
-
 <p align="center">
   <img src="project_page/dist/assets/qualitative.webp" alt="Qualitative comparisons across Temporal, Spatial, Reference, and Reasoning tracks on OmniEdit-Bench" width="98%">
 </p>
 <p align="center">
-  <em>Qualitative comparisons across Temporal (in-domain) and unseen zero-shot Spatial, Reference, and Reasoning edits on OmniEdit-Bench.</em>
+  <em>Qualitative comparisons across Temporal (in-domain) and unseen zero-shot Spatial, Reference, and Reasoning edits on OmniEdit-Bench. Visit the <a href="https://yuanhong-zheng.github.io/proxyeditor/#results">Project Page</a> for interactive 5-way synchronized video comparisons.</em>
 </p>
 
 ## 🚀 Main Results & Scaling
